@@ -173,4 +173,13 @@
       {% endif %}      
     </ul>
   </div>
+
+  {% if page.permalink == "/" %}
+  <link rel="stylesheet" href="{{ '/assets/css/edu.css' | relative_url }}">
+  <div class="author__edu" aria-label="Education">
+    <a href="https://twin-cities.umn.edu/" title="University of Minnesota"><img src="{{ '/images/edu/umn.svg' | relative_url }}" alt="University of Minnesota"></a>
+    <a href="https://www.cmu.edu/" title="Carnegie Mellon University"><img src="{{ '/images/edu/cmu.svg' | relative_url }}" alt="Carnegie Mellon University"></a>
+    <a href="https://www.tamu.edu/" title="Texas A&amp;M University"><img src="{{ '/images/edu/tamu.svg' | relative_url }}" alt="Texas A&amp;M University"></a>
+  </div>
+  {% endif %}
 </div>

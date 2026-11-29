@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="{{ '/assets/css/news.css' | relative_url }}">
+<section class="news" aria-labelledby="news-heading">
+  <h1 id="news-heading">News</h1>
+  <div class="news-box" tabindex="0" aria-label="News, scrollable">
+    <ul class="news-list">
+      {% for item in site.data.news %}
+      <li class="news-item">
+        <time class="news-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %Y" }}</time>
+        <span class="news-text">{{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

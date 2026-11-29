@@ -1,0 +1,20 @@
+/* Three school logos under the profile in the left sidebar (home page only), no captions.
+   One light tile keeps the maroon logos readable in dark mode; logos shrink to fit the sidebar. */
+.author__edu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 100%;
+  margin: 1.1em 0 0.5em;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--global-border-color);
+}
+.author__edu a { flex: 0 1 auto; min-width: 0; display: flex; transition: transform 0.2s ease; }
+.author__edu a:hover { transform: translateY(-2px); }
+.author__edu img { display: block; max-width: 100%; height: auto; max-height: 24px; }
+.author__edu a[href*="cmu"] img { max-height: 14px; }
+html[data-theme="dark"] .author__edu { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15); }
+@media (prefers-reduced-motion: reduce) { .author__edu a { transition: none; } }

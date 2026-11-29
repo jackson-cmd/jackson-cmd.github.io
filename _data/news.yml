@@ -1,0 +1,20 @@
+# Items for the News box on the About page (newest first). `text` is Markdown.
+# The box is switched off in _pages/about.md (Liquid comment) until there is news worth showing.
+- date: 2026-11-28
+  text: "Released [ROGUE-AI Bench](https://jackson-cmd.github.io/rogue-ai-bench/), an open benchmark built from replications of real rogue AI agent incidents."
+- date: 2026-11-19
+  text: "New preprint: [ROGUE-AI](/publication/2026-11-rogue-ai) rebuilds reported rogue AI agent incidents offline and tests the cause each report blames."
+- date: 2026-10-19
+  text: "New preprint: [Fake News, Real Crashes](/publication/2026-10-fake-news-real-crashes) shows that planted news steers LLM trading agents far more often than prompt injection."
+- date: 2026-10-16
+  text: "New preprint: [Unbounded Losses, Unchecked Inputs](/publication/2026-10-options-trading-agents), the first measurement of the safeguards in LLM options-trading agents."
+- date: 2026-09-17
+  text: "New preprint: [Trading Agents or Market Crashers?](/publication/2026-09-trading-agents-market-crashers) rates 15 academic trading-agent designs on robustness and security."
+- date: 2026-06-01
+  text: "Our paper on [Progressive Web App permission systems](/publication/2026-03-pwa-permissions) appeared at DSN 2026, supported by a Texas A&M CSE travel grant."
+- date: 2025-09-16
+  text: "New preprint: [GuardianPWA](/publication/2025-09-guardian-pwa) secures the Progressive Web App installation lifecycle."
+- date: 2025-08-28
+  text: "New preprint: [PromptSleuth](/publication/2025-08-promptsleuth) detects prompt injection by the intent of the injected task."
+- date: 2025-04-28
+  text: "Our paper on [homoglyph attacks through ENS name normalization](/publication/2025-05-ens-normalization) appeared at WWW 2025."

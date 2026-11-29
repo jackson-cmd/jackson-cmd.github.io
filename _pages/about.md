@@ -7,6 +7,10 @@ redirect_from:
   - /about.html
 ---
 
+{% comment %} News box (right-hand column on wide screens): switched off until there is news worth showing. Delete this comment wrapper to show it; items live in _data/news.yml.
+{% include news.html %}
+{% endcomment %}
+
 I am a Ph.D. student in Computer Science at [Texas A&M University](https://www.tamu.edu/), advised by [Prof. Nitesh Saxena](https://engineering.tamu.edu/cse/profiles/saxena-nitesh.html) in the [SPIES Lab](https://spies.engr.tamu.edu/).
 
 My research is on the security of **LLM agents that act with real authority**, agents that delete files, move money, and place trades for their users. I focus on three kinds: **rogue AI agents** ([ROGUE-AI](/publication/2026-11-rogue-ai)), **LLM trading agents** ([Fake News, Real Crashes](/publication/2026-10-fake-news-real-crashes); [Trading Agents or Market Crashers?](/publication/2026-09-trading-agents-market-crashers)), and **options-trading agents** ([Unbounded Losses, Unchecked Inputs](/publication/2026-10-options-trading-agents)). More on the [Research](/research/) page.
