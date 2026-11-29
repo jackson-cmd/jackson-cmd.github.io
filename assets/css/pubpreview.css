@@ -1,0 +1,27 @@
+/* Looping hand-drawn preview to the left of each publication (Publications page). */
+.pub-has-preview { display: flex; gap: 1.2em; align-items: flex-start; }
+.pub-preview {
+  flex: 0 0 208px;
+  display: block;
+  margin-top: 0.45em;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--global-border-color);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.pub-preview:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--global-border-color), 0 4px 12px rgba(0, 0, 0, 0.12); }
+.pub-preview video, .pub-preview img { display: block; width: 100%; height: auto; margin: 0; }
+.pub-preview .pub-preview__still { display: none; }
+.pub-body { flex: 1 1 auto; min-width: 0; }
+.pub-body > .archive__item-title { margin-top: 0.35em; }
+html[data-theme="dark"] .pub-preview { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15); }
+@media (max-width: 640px) {
+  .pub-has-preview { flex-direction: column; gap: 0.2em; }
+  .pub-preview { flex-basis: auto; width: 100%; max-width: 360px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pub-preview video { display: none; }
+  .pub-preview .pub-preview__still { display: block; }
+  .pub-preview { transition: none; }
+}

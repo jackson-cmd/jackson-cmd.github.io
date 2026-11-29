@@ -1,4 +1,5 @@
 ---
+preview: 'fake-news'
 title: "Fake News, Real Crashes: Information Injection Attacks on LLM Financial Trading Agents"
 collection: publications
 category: preprints

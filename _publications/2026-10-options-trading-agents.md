@@ -1,4 +1,5 @@
 ---
+preview: 'options'
 title: "Unbounded Losses, Unchecked Inputs: Measuring the Safeguards of LLM Options-Trading Agents"
 collection: publications
 category: preprints

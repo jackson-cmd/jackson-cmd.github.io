@@ -1,4 +1,5 @@
 ---
+preview: 'promptsleuth'
 title: "PromptSleuth: Detecting Prompt Injection via Semantic Intent Invariance"
 collection: publications
 category: preprints

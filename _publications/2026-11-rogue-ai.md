@@ -1,4 +1,5 @@
 ---
+preview: 'rogue-ai'
 title: "Replication of Agentic Security Events: Audit and Investigation (ROGUE-AI)"
 collection: publications
 category: preprints

@@ -1,4 +1,5 @@
 ---
+preview: 'pwa-permissions'
 title: "Demystifying Progressive Web Application Permission Systems"
 collection: publications
 category: conferences

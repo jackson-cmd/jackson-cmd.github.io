@@ -1,4 +1,5 @@
 ---
+preview: 'market-crashers'
 title: "Trading Agents or Market Crashers? Dissecting Robustness and Security Failures in Academic Financial LLM Trading Schemes"
 collection: publications
 category: preprints

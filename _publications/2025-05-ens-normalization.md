@@ -1,4 +1,5 @@
 ---
+preview: 'ens-homoglyphs'
 title: "Beyond Visual Confusion: Understanding How Inconsistencies in ENS Normalization Facilitate Homoglyph Attacks"
 collection: publications
 category: conferences

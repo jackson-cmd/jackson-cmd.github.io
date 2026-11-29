@@ -10,6 +10,7 @@ author_profile: false
 {% endif %}
 
 {% include base_path %}
+<link rel="stylesheet" href="{{ '/assets/css/pubpreview.css' | relative_url }}">
 
 <!-- New style rendering if publication categories are defined -->
 {% if site.publication_category %}
@@ -36,3 +37,4 @@ author_profile: false
 
 
 <script src="{{ '/assets/js/publinks.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/pubpreview.js' | relative_url }}" defer></script>

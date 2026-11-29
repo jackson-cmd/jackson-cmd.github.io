@@ -1,4 +1,5 @@
 ---
+preview: 'guardian-pwa'
 title: "GuardianPWA: Enhancing Security Throughout the Progressive Web App Installation Lifecycle"
 collection: publications
 category: preprints

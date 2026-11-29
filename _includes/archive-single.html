@@ -13,7 +13,16 @@
 {% endif %}
 
 <div class="{{ include.type | default: "list" }}__item">
-  <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
+  <article class="archive__item{% if post.preview %} pub-has-preview{% endif %}" itemscope itemtype="http://schema.org/CreativeWork">
+    {% if post.preview %}{% capture pv %}{{ base_path }}/images/previews/{{ post.preview }}{% endcapture %}
+    <a class="pub-preview" href="{{ base_path }}{{ post.url }}" tabindex="-1" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="metadata" width="640" height="400" poster="{{ pv }}.webp">
+        <source src="{{ pv }}.mp4" type="video/mp4">
+      </video>
+      <img class="pub-preview__still" src="{{ pv }}.webp" width="640" height="400" loading="lazy" alt="">
+    </a>
+    <div class="pub-body">
+    {% endif %}
     {% if include.type == "grid" and teaser %}
       <div class="archive__item-teaser">
         <img src=
@@ -90,5 +99,6 @@
       <p><a href="{{ post.bibtexurl }}">Download Bibtex</a></p>
     {% endif %}
 
+    {% if post.preview %}</div>{% endif %}
   </article>
 </div>
