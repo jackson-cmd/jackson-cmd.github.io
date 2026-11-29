@@ -2,11 +2,12 @@
 permalink: /service/
 title: "Service"
 author_profile: false
-last_modified_at: 2026-11-20
+last_modified_at: 2026-11-28
 ---
 
 Awards &amp; Grants
 ======
+* **Department of Computer Science and Engineering Travel Grant, Texas A&amp;M University** ($1,000, DSN 2026) &mdash; 2026
 * **OpenAI Researcher Access Program Grant** &mdash; 2025
 
 Certifications
