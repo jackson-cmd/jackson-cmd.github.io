@@ -6,6 +6,23 @@ author_profile: false
 
 My research is on **agentic security in high-stakes domains**, where LLM agents act with real authority and a single wrong action can cause irreversible harm. Agents now delete files, send payments, and place trades on behalf of their users, and I study how they fail, with or without an attacker, and what keeps them safe once they are deployed.
 
+<figure class="research-overview">
+  <a href="/images/research/overview-comic.svg" style="width: 100%;" title="Open the full-size comic">
+    <img src="/images/research/overview-comic-1600.webp"
+         srcset="/images/research/overview-comic-1600.webp 1600w, /images/research/overview-comic-2400.webp 2400w"
+         sizes="(max-width: 1024px) 100vw, 900px" width="1600" height="1036"
+         alt="A five-panel comic of my research. Panel 1: an LLM agent with real authority, wrapped in a harness of prompts, tools, skills, and memory, reads untrusted inputs and can delete files, move money, and place trades. Panel 2: a coding agent deletes a production database shared with the live site; ROGUE-AI replays each incident next to a control without the blamed cause (89% of 108 replications reproduce the harm; 18 to 33% of runs make the mistake versus at most 1% without the cause; 62 of 72 harmful incidents had no attacker). Panel 3: a fake BREAKING headline makes trading agents sell and the market crashes (fake news succeeds 62% of the time versus 14% for prompt injection; one fake headline crashed every 400-agent market). Panel 4: an options agent's order keeps its direction while its strike, expiry, and legs are changed (13 of 26 systems can reach unbounded loss; 0 of 26 authenticate their text sources). Panel 5: what keeps agents safe sits around the model: hazard warnings in the harness, halts and loss limits outside the LLM, and checks where an order or action leaves the agent.">
+  </a>
+</figure>
+
+<figure class="research-video">
+  <video controls preload="none" playsinline width="1280" height="720" style="width: 100%; height: auto; border-radius: 4px;"
+         poster="/images/research/research-video-poster.webp">
+    <source src="/images/research/research-video.mp4" type="video/mp4">
+  </video>
+  <figcaption>The same story, drawn by hand in one minute.</figcaption>
+</figure>
+
 A modern agent is more than its model: a harness wraps the model with prompts, tools, skills, and memory, and runs an agentic loop that plans, acts, and consumes untrusted inputs at every step. I study attacks across this stack (prompt injection, indirect prompt injection, prompt leaking, jailbreak, and memory poisoning) and defenses that hold in real systems. My current work covers three kinds of agents.
 
 ## Rogue AI Agents
