@@ -21,6 +21,21 @@ Before Texas A&M, I earned my M.S. in Electrical and Computer Engineering from [
 
 Background
 ======
+<figure class="anim-loop">
+  <video class="anim-loop__video" autoplay muted loop playsinline preload="metadata" width="1280" height="720"
+         poster="/images/background/background-poster.webp"
+         aria-label="An animated comic about trading: a real-time news feed lets the agent enter about 15 minutes before mainstream outlets; an asymmetric spread keeps losses small and lets gains run; four legs around an event profit from event volatility and the IV crush after it; when the tide goes out, only the robot with risk control is fine; the market is a random walk, and controlling risk and staying alive is the only alpha.">
+    <source src="/images/background/background-loop.mp4" type="video/mp4">
+  </video>
+  <img class="anim-loop__still" src="/images/background/background-poster.webp" width="1600" height="900" loading="lazy"
+       alt="A comic about trading: news 15 minutes early, an asymmetric spread, four legs and the IV crush, and the tide going out; the market is a random walk, and controlling risk and staying alive is the only alpha.">
+</figure>
+<style>
+  .anim-loop video, .anim-loop img { width: 100%; height: auto; border-radius: 4px; margin-bottom: 0; }
+  .anim-loop__still { display: none; }
+  @media (prefers-reduced-motion: reduce) { .anim-loop__video { display: none; } .anim-loop__still { display: block; } }
+</style>
+
 Alongside my security research, I specialize in options: pricing models, strategy analysis, 0DTE options arbitrage, and automated quantitative trading. I am a Certified Futures and Options Analyst (CFOA), having **earned a perfect score on the exam** and received special congratulations from the organizers.
 
 I build and run a fully automated trading agent designed around robustness and security from the ground up. Running on a real-time Benzinga news feed, it has repeatedly entered positions **about 15 minutes before the news reached mainstream outlets** and profited as the market caught up. The agent is private, but I am happy to share the ideas behind it: in historical backtests, asymmetric spread strategies that **keep losses small and let gains run** have generated excess returns. I have also built a four-leg options strategy designed to profit from event volatility and the implied volatility (IV) crush that follows.
