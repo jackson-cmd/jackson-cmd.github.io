@@ -2,7 +2,7 @@
 permalink: /service/
 title: "Service"
 author_profile: false
-last_modified_at: 2026-11-28
+last_modified_at: 2026-12-01
 ---
 
 Awards &amp; Grants
@@ -32,6 +32,10 @@ Program Committee
 * **Social Sim@AAAI** &mdash; 2027
 * **AgenticSE@AAAI** &mdash; 2027
 * **DiMiGenAIS@AAAI** &mdash; 2027
+* **Loyal Agents@AAAI** &mdash; 2027
+* **SPF-LLM@AAAI** &mdash; 2027
+* **Making Sense@AAAI** &mdash; 2027
+* **BRAID@AAAI Bridge Program** &mdash; 2027
 * **HCRS@WWW** &mdash; 2027
 * **SynWeb@WWW** &mdash; 2027
 * **SRW@NAACL** &mdash; 2027
@@ -40,8 +44,10 @@ Program Committee
 
 Artifact Evaluation Committee
 ======
+* **USENIX Security Symposium** &mdash; 2027
 * **Network and Distributed System Security Symposium (NDSS)** &mdash; 2027, summer and fall cycles
 * **USENIX Symposium on Networked Systems Design and Implementation (NSDI)** &mdash; 2027, fall cycle
+* **ACM Conference on Embedded Networked Sensor Systems (SenSys)** &mdash; 2027
 * **Privacy Enhancing Technologies Symposium (PoPETs)** &mdash; 2027
 
 External Reviewer and Sub-reviewer
