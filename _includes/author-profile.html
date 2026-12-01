@@ -7,7 +7,27 @@
 <div itemscope itemtype="http://schema.org/Person">
 
   <div class="author__avatar">
-    {% if author.avatar contains "://" %}
+    {% if author.avatar_anime %}
+    <link rel="stylesheet" href="{{ '/assets/css/avatarcarousel.css' | relative_url }}">
+    <div class="avatar-carousel" role="group" aria-roledescription="carousel" aria-label="Pictures of {{ author.name }}">
+      <div class="avatar-carousel__frame">
+        <div class="avatar-carousel__viewport">
+          <div class="avatar-carousel__track">
+            {% for pic in author.avatar_anime %}
+            <img class="avatar-carousel__slide" src="{{ pic | prepend: '/images/' | prepend: base_path }}" alt="Anime-style portrait of {{ author.name }}"{% if forloop.first %} fetchpriority="high"{% endif %} />
+            {% endfor %}
+            <img class="avatar-carousel__slide" src="{{ author.avatar | prepend: '/images/' | prepend: base_path }}" alt="{{ author.name }}" />
+          </div>
+        </div>
+        <button type="button" class="avatar-carousel__arrow avatar-carousel__arrow--prev" aria-label="Previous picture"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+        <button type="button" class="avatar-carousel__arrow avatar-carousel__arrow--next" aria-label="Next picture"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+      </div>
+      <div class="avatar-carousel__dots">
+        {% for pic in author.avatar_anime %}<button type="button" class="avatar-carousel__dot" aria-label="Anime portrait{% if author.avatar_anime.size > 1 %} {{ forloop.index }}{% endif %}"></button>{% endfor %}<button type="button" class="avatar-carousel__dot" aria-label="Real photo"></button>
+      </div>
+    </div>
+    <script src="{{ '/assets/js/avatarcarousel.js' | relative_url }}" defer></script>
+    {% elsif author.avatar contains "://" %}
     	<img src="{{ author.avatar }}" alt="{{ author.name }}"  fetchpriority="high" />
     {% else %}
     	<img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{{ author.name }}"  fetchpriority="high" />

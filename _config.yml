@@ -12,6 +12,7 @@ repository               : "jackson-cmd/jackson-cmd.github.io"
 # Site Author
 author:
   avatar           : "profile.png"
+  avatar_anime     : ["profile-anime-d.webp"]  # sidebar carousel: these first, then the real photo (avatar)
   name             : "Mengxiao Wang"
   pronouns         :
   bio              : "Ph.D. student, SPIES Lab, Texas A&M University."
