@@ -266,3 +266,6 @@ defaults:
       author_profile: false
       share: false
       comments: false
+
+feed:
+  posts_limit: 30
