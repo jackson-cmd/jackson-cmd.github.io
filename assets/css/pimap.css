@@ -116,6 +116,7 @@ html[data-theme="dark"] .pimap {
 .resources-container > h2.res-group:first-of-type { margin-top: 1.2rem; }
 .res-card { display: grid; grid-template-rows: auto 1fr; background: var(--rc-card-bg); border: 1px solid var(--rc-border); border-radius: 12px; overflow: hidden; color: var(--rc-text-main); text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
 .res-card:hover, .res-card:focus-visible { border-color: var(--rc-accent); text-decoration: none; color: var(--rc-text-main); }
+.page__content a.res-card, .page__content a.res-card:hover { text-decoration: none; }
 @media (prefers-reduced-motion: no-preference) { .res-card:hover { transform: translateY(-2px); } }
 .res-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--rc-border); background: var(--rc-subcard-bg); max-width: 100%; }
 .res-card .res-body { padding: 0.9rem 1rem 1rem; display: grid; gap: 0.45rem; align-content: start; }

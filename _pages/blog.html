@@ -1,0 +1,121 @@
+---
+permalink: /blog/
+title: "Blog"
+author_profile: false
+description: "Blog by Mengxiao Wang: posts and short research notes on finance, trading and security, each answering one question with real data and charts."
+---
+
+<link rel="stylesheet" href="{{ '/assets/css/deadlines.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/pimap.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
+
+{% assign main_posts = site.posts | where_exp: "p", "p.note != true" %}
+{% assign notes = site.posts | where: "note", true | sort: "title" %}
+{% assign topics = notes | group_by: "topic" | sort: "size" | reverse %}
+{% assign tabs = "finance:Finance,trading:Trading,security:Security" | split: "," %}
+
+<div class="resources-container">
+<p>Posts and research notes on finance, trading and security. Each one asks a single question and answers it with real data and charts. Nothing here is investment advice.</p>
+<p class="blog-subscribe"><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></p>
+
+<div class="blog-tabs" role="tablist" aria-label="Blog sections">
+  <button type="button" role="tab" data-tab="" aria-selected="true">All <span>{{ site.posts | size }}</span></button>
+  {% for t in tabs %}{% assign kv = t | split: ":" %}{% assign n = site.posts | where: "blog_tab", kv[0] | size %}<button type="button" role="tab" data-tab="{{ kv[0] }}" aria-selected="false">{{ kv[1] }} <span>{{ n }}</span></button>{% endfor %}
+</div>
+
+<section id="blog-posts">
+<h2 class="res-group" id="posts">Posts</h2>
+<div class="res-hub blog-hub">
+{% for post in main_posts %}
+  <a class="res-card" href="{{ post.url | relative_url }}" data-tab="{{ post.blog_tab }}">
+    {% if post.card_image %}<img src="{{ post.card_image | relative_url }}" alt="{{ post.card_alt | escape }}" loading="lazy" width="800" height="450">{% endif %}
+    <div class="res-body">
+      <time class="blog-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+      <h2>{{ post.title }}</h2>
+      <p>{{ post.card_text | default: post.excerpt | strip_html | truncate: 420 }}</p>
+      {% if post.card_chips %}<div class="res-chips">{% for c in post.card_chips %}<span>{{ c }}</span>{% endfor %}<span data-views="{{ post.url }}"></span></div>{% endif %}
+      <span class="res-go">{{ post.card_go | default: "Read the post →" }}</span>
+    </div>
+  </a>
+{% endfor %}
+</div>
+</section>
+
+{% if notes.size > 0 %}
+<section id="blog-notes">
+<h2 class="res-group" id="notes">Research notes <span class="nl-count" id="nl-count">{{ notes | size }}</span></h2>
+<p class="nl-lead">Short backtest notes, one market pattern each. Each note gives the result, the key numbers and the charts.</p>
+<div class="nl" id="nl">
+  <div class="nl-controls">
+    <input type="search" class="nl-search" id="nl-search" placeholder="Search notes" aria-label="Search notes">
+    <div class="nl-chips" role="group" aria-label="Filter by topic">
+      <button type="button" data-topic="" aria-pressed="true">All topics</button>
+      {% for t in topics %}{% assign first = t.items | first %}<button type="button" data-topic="{{ t.name | escape }}" data-tab="{{ first.blog_tab }}" aria-pressed="false">{{ t.name }} <span>{{ t.size }}</span></button>{% endfor %}
+    </div>
+  </div>
+  <ul class="nl-list" id="nl-list">
+  {% for n in notes %}
+    <li data-topic="{{ n.topic | escape }}" data-tab="{{ n.blog_tab }}">
+      <a href="{{ n.url | relative_url }}">{{ n.title }}</a>
+      <span class="nl-topic">{{ n.topic }}</span>
+      <p>{{ n.card_text | strip_html | truncate: 200 }}</p>
+    </li>
+  {% endfor %}
+  </ul>
+  <p class="nl-empty" id="nl-empty" hidden>No notes match.</p>
+</div>
+</section>
+{% endif %}
+
+<p class="blog-empty" id="blog-empty" hidden>No posts in this section yet.</p>
+</div>
+
+<script>
+(function () {
+  var tabBtns = document.querySelectorAll('.blog-tabs [role="tab"]');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#blog-posts .res-card'));
+  var nlList = document.getElementById('nl-list');
+  var items = nlList ? Array.prototype.slice.call(nlList.children) : [];
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.nl-chips button'));
+  var q = document.getElementById('nl-search') || { value: '', addEventListener: function () {} };
+  var postsSec = document.getElementById('blog-posts'), notesSec = document.getElementById('blog-notes');
+  var tab = '', topic = '';
+  function apply() {
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), shownNotes = 0, shownCards = 0;
+    cards.forEach(function (c) { var ok = !tab || c.dataset.tab === tab; c.hidden = !ok; if (ok) shownCards++; });
+    items.forEach(function (li) {
+      var text = li.textContent.toLowerCase();
+      var ok = (!tab || li.dataset.tab === tab) && (!topic || li.dataset.topic === topic) &&
+        words.every(function (w) { return text.indexOf(w) >= 0; });
+      li.hidden = !ok; if (ok) shownNotes++;
+    });
+    chips.forEach(function (b) { if (b.dataset.topic) b.hidden = !!tab && b.dataset.tab !== tab; });
+    var notesInTab = items.filter(function (li) { return !tab || li.dataset.tab === tab; }).length;
+    postsSec.hidden = shownCards === 0;
+    if (notesSec) {
+      notesSec.hidden = notesInTab === 0;
+      document.getElementById('nl-count').textContent = notesInTab;
+      document.getElementById('nl-empty').hidden = shownNotes > 0 || notesInTab === 0;
+    }
+    document.getElementById('blog-empty').hidden = shownCards > 0 || notesInTab > 0;
+  }
+  function setTab(t, push) {
+    tab = t; topic = '';
+    tabBtns.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'); });
+    chips.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.topic === '' ? 'true' : 'false'); });
+    if (push) history.replaceState(null, '', t ? '#' + t : location.pathname);
+    apply();
+  }
+  tabBtns.forEach(function (b) { b.addEventListener('click', function () { setTab(b.dataset.tab, true); }); });
+  chips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      topic = b.dataset.topic;
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  q.addEventListener('input', apply);
+  var h = location.hash.replace('#', '');
+  setTab(['finance', 'trading', 'security'].indexOf(h) >= 0 ? h : '', false);
+})();
+</script>

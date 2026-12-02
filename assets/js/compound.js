@@ -1,4 +1,4 @@
-/* Compound interest explorer (resources/finance/compound-interest).
+/* Compound interest explorer (blog/compound-interest).
    Reads yearly returns from #cg-data and draws one line per portfolio in a
    hand-written SVG chart with a hover crosshair, plus a results table. */
 (function () {

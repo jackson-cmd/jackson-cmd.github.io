@@ -13,3 +13,6 @@ main:
 
   - title: "Resources"
     url: /resources/
+
+  - title: "Blog"
+    url: /blog/

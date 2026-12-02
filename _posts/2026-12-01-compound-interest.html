@@ -1,17 +1,26 @@
 ---
-permalink: /resources/finance/compound-interest/
+blog_tab: finance
+permalink: /blog/compound-interest/
+redirect_from:
+  - /resources/finance/compound-interest/
 title: "Compound Interest: Stocks, Bonds and Cash since 1928"
 description: "See what $10,000 grew to in the S&P 500 (SPY), the Nasdaq-100 (QQQ), 10-year Treasuries, cash and Berkshire Hathaway, or any mix of them, using real yearly US returns from 1928 to 2025, before and after inflation. Made in memory of Warren Buffett (1930–2026)."
 author_profile: false
+read_time: false
+card_image: /images/blog/compound-interest.jpg
+card_alt: "Preview of the compound interest page: lines showing how $10,000 grew in the S&P 500, the Nasdaq-100, Treasuries, cash, Berkshire Hathaway and mixes of them"
+card_text: "See what $10,000 grew to in the S&P 500 (SPY), the Nasdaq-100 (QQQ), 10-year Treasuries, cash and Berkshire Hathaway, or in mixes such as 60/40 and Buffett's 90/10, using real yearly returns from 1928 to 2025. Add yearly savings, pick any period, and adjust for inflation. Made in memory of Warren Buffett."
+card_chips: ["1928–2025", "8 portfolios", "After inflation"]
+card_go: "Open the calculator →"
 ---
 {% assign CR = site.data.compound_returns %}
 <link rel="stylesheet" href="{{ '/assets/css/deadlines.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/pimap.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/compound.css' | relative_url }}">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Compound growth of the S&P 500, Nasdaq-100, 10-year Treasuries, Treasury bills and Berkshire Hathaway, {{ CR.first }}–{{ CR.last }}", "description": "Yearly total returns of the S&P 500 with dividends, the Nasdaq-100 (QQQ), 10-year US Treasury bonds, 3-month Treasury bills and Berkshire Hathaway stock, with US inflation, and an interactive calculator for how fixed mixes of them compounded over any period.", "url": "https://jackson-cmd.github.io/resources/finance/compound-interest/", "creator": {"@type": "Person", "name": "Mengxiao Wang", "url": "https://jackson-cmd.github.io/"}, "temporalCoverage": "{{ CR.first }}/{{ CR.last }}", "keywords": ["compound interest", "S&P 500 historical returns", "SPY", "QQQ", "Nasdaq-100", "Treasury bonds", "Treasury bills", "60/40 portfolio", "Warren Buffett 90/10", "Berkshire Hathaway", "inflation-adjusted returns"], "isBasedOn": ["https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html", "https://www.berkshirehathaway.com/letters/letters.html"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Compound growth of the S&P 500, Nasdaq-100, 10-year Treasuries, Treasury bills and Berkshire Hathaway, {{ CR.first }}–{{ CR.last }}", "description": "Yearly total returns of the S&P 500 with dividends, the Nasdaq-100 (QQQ), 10-year US Treasury bonds, 3-month Treasury bills and Berkshire Hathaway stock, with US inflation, and an interactive calculator for how fixed mixes of them compounded over any period.", "url": "https://jackson-cmd.github.io/blog/compound-interest/", "creator": {"@type": "Person", "name": "Mengxiao Wang", "url": "https://jackson-cmd.github.io/"}, "temporalCoverage": "{{ CR.first }}/{{ CR.last }}", "keywords": ["compound interest", "S&P 500 historical returns", "SPY", "QQQ", "Nasdaq-100", "Treasury bonds", "Treasury bills", "60/40 portfolio", "Warren Buffett 90/10", "Berkshire Hathaway", "inflation-adjusted returns"], "isBasedOn": ["https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html", "https://www.berkshirehathaway.com/letters/letters.html"]}</script>
 
 <div class="resources-container">
-<a class="res-back" href="{{ '/resources/' | relative_url }}#finance">&larr; Resources</a><span class="res-views" data-views></span>
+<a class="res-back" href="{{ '/blog/' | relative_url }}">&larr; Blog</a><span class="res-views" data-views></span>
 <div class="cg" id="cg">
 
 <p class="cg-memorial"><span>In memory of Warren E. Buffett, 1930–2026.</span> <a href="#buffett">Why this page is for him &darr;</a></p>
