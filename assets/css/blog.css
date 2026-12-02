@@ -131,3 +131,25 @@ html[data-theme="dark"] .note-fig figcaption { color: #94a3b8; }
 .blog-tabs button:focus-visible { outline: 2px solid var(--rc-accent); outline-offset: 2px; }
 .blog-empty { color: var(--rc-text-muted); margin-top: 1.2rem; }
 .resources-container [hidden] { display: none !important; }
+
+/* Generic line and bar charts: fixed categorical order (same hues as the compound interest page) */
+.bc { --bc-c0: #94a3b8; --bc-c1: #2a78d6; --bc-c2: #eb6834; --bc-c3: #1baf7a; --bc-c4: #eda100; --bc-c5: #e87ba4; --bc-c6: #008300; --bc-c7: #6250d6; --bc-c8: #e34948; --bc-band: rgba(148, 163, 184, 0.16); }
+html[data-theme="dark"] .bc { --bc-c0: #64748b; --bc-c1: #3987e5; --bc-c2: #d95926; --bc-c3: #199e70; --bc-c4: #c98500; --bc-c5: #d55181; --bc-c6: #0ca30c; --bc-c7: #9085e9; --bc-c8: #e66767; --bc-band: rgba(148, 163, 184, 0.12); }
+.bc-series .bc-c0 { stroke: var(--bc-c0); } .bc-series .bc-c1 { stroke: var(--bc-c1); } .bc-series .bc-c2 { stroke: var(--bc-c2); } .bc-series .bc-c3 { stroke: var(--bc-c3); } .bc-series .bc-c4 { stroke: var(--bc-c4); }
+.bc-series .bc-c5 { stroke: var(--bc-c5); } .bc-series .bc-c6 { stroke: var(--bc-c6); } .bc-series .bc-c7 { stroke: var(--bc-c7); } .bc-series .bc-c8 { stroke: var(--bc-c8); }
+.bc .bc-dot.bc-c0, .bc .bc-bar.bc-c0 { fill: var(--bc-c0); } .bc .bc-dot.bc-c1, .bc .bc-bar.bc-c1 { fill: var(--bc-c1); } .bc .bc-dot.bc-c2, .bc .bc-bar.bc-c2 { fill: var(--bc-c2); }
+.bc .bc-dot.bc-c3, .bc .bc-bar.bc-c3 { fill: var(--bc-c3); } .bc .bc-dot.bc-c4, .bc .bc-bar.bc-c4 { fill: var(--bc-c4); } .bc .bc-dot.bc-c5, .bc .bc-bar.bc-c5 { fill: var(--bc-c5); }
+.bc .bc-dot.bc-c6, .bc .bc-bar.bc-c6 { fill: var(--bc-c6); } .bc .bc-dot.bc-c7, .bc .bc-bar.bc-c7 { fill: var(--bc-c7); } .bc .bc-dot.bc-c8, .bc .bc-bar.bc-c8 { fill: var(--bc-c8); }
+.bc-key.bc-c0 i { background: var(--bc-c0); } .bc-key.bc-c1 i { background: var(--bc-c1); } .bc-key.bc-c2 i { background: var(--bc-c2); } .bc-key.bc-c3 i { background: var(--bc-c3); } .bc-key.bc-c4 i { background: var(--bc-c4); }
+.bc-key.bc-c5 i { background: var(--bc-c5); } .bc-key.bc-c6 i { background: var(--bc-c6); } .bc-key.bc-c7 i { background: var(--bc-c7); } .bc-key.bc-c8 i { background: var(--bc-c8); }
+.bc-tip .bc-row.bc-c0 i { background: var(--bc-c0); } .bc-tip .bc-row.bc-c1 i { background: var(--bc-c1); } .bc-tip .bc-row.bc-c2 i { background: var(--bc-c2); } .bc-tip .bc-row.bc-c3 i { background: var(--bc-c3); } .bc-tip .bc-row.bc-c4 i { background: var(--bc-c4); }
+.bc-tip .bc-row.bc-c5 i { background: var(--bc-c5); } .bc-tip .bc-row.bc-c6 i { background: var(--bc-c6); } .bc-tip .bc-row.bc-c7 i { background: var(--bc-c7); } .bc-tip .bc-row.bc-c8 i { background: var(--bc-c8); }
+.bc .bc-legend { margin-bottom: 0.4rem; }
+.bc .bc-band { fill: var(--bc-band); }
+.bc .bc-bar { stroke: var(--bc-surface); stroke-width: 1; }
+.bc .bc-bar:hover { opacity: 0.85; }
+.bc .bc-err { stroke: var(--bc-ink); stroke-width: 1.5; }
+.bc .bc-vlab { fill: var(--bc-ink); font-size: 11px; font-variant-numeric: tabular-nums; }
+.bc-axis .bc-clab { fill: var(--bc-ink); font-size: 11.5px; }
+.bc-axis .bc-xlab { font-size: 11px; }
+.bc-table .bc-ci-t { color: var(--bc-muted); }

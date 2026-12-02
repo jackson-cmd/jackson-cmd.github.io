@@ -205,8 +205,8 @@
     var tip = tooltip(box);
     var details = h('details', 'bc-table', root);
     h('summary', '', details, 'Show the numbers');
-    var unit = root.dataset.unit || 'open-to-close return';
-    var tb = '<table><thead><tr><th>Group</th><th class="num">Days</th><th class="num">Mean</th><th class="num">95% interval</th><th class="num">Up days</th></tr></thead><tbody>';
+    var unit = root.dataset.unit || 'open-to-close return', noun = root.dataset.noun || 'days';
+    var tb = '<table><thead><tr><th>Group</th><th class="num">' + noun.charAt(0).toUpperCase() + noun.slice(1) + '</th><th class="num">Mean</th><th class="num">95% interval</th><th class="num">Positive</th></tr></thead><tbody>';
     data.groups.forEach(function (gr) { tb += '<tr><td>' + gr.name + '</td><td class="num">' + gr.n + '</td><td class="num">' + pct(gr.mean, 3) + '</td><td class="num">' + pct(gr.lo) + ' to ' + pct(gr.hi) + '</td><td class="num">' + gr.up + ' of ' + gr.n + '</td></tr>'; });
     h('div', '', details).innerHTML = tb + '</tbody></table>';
     function jitter(s) { var a = 0; for (var i = 0; i < s.length; i++) a = (a * 31 + s.charCodeAt(i)) % 9973; return a / 9973 - 0.5; }
@@ -217,16 +217,19 @@
       var H = narrow ? 350 : 380, m = { l: 44, r: 8, t: 14, b: narrow ? 58 : 46 };
       var iw = W - m.l - m.r, ih = H - m.t - m.b, G = data.groups, bw = iw / G.length;
       var vals = data.days.map(function (d) { return d.r; });
-      var lo = Math.floor(Math.min.apply(null, vals)), hi = Math.ceil(Math.max.apply(null, vals));
+      var vmin = Math.min.apply(null, vals), vmax = Math.max.apply(null, vals);
+      var nts = niceTicks(vmin, vmax, narrow ? 5 : 7), lo = Math.min(vmin, nts.ticks[0]), hi = Math.max(vmax, nts.ticks[nts.ticks.length - 1]);
+      if (lo < nts.ticks[0]) { nts.ticks.unshift(+(nts.ticks[0] - nts.step).toFixed(10)); lo = nts.ticks[0]; }
+      if (hi > nts.ticks[nts.ticks.length - 1]) { nts.ticks.push(+(nts.ticks[nts.ticks.length - 1] + nts.step).toFixed(10)); hi = nts.ticks[nts.ticks.length - 1]; }
       var y = function (v) { return m.t + (hi - v) / (hi - lo) * ih; };
       var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img' });
-      svg.setAttribute('aria-label', 'SPY ' + unit + ' on each press-conference day, by Fed chair. ' +
-        G.map(function (gr) { return gr.name + ': mean ' + pct(gr.mean, 3) + ' over ' + gr.n + ' days'; }).join('; ') + '.');
+      svg.setAttribute('aria-label', (root.dataset.title || unit) + '. ' +
+        G.map(function (gr) { return gr.name + ': mean ' + pct(gr.mean, 3) + ' over ' + gr.n + ' ' + noun; }).join('; ') + '.');
       var g = el('g', { class: 'bc-grid' }, svg), ax = el('g', { class: 'bc-axis' }, svg);
-      for (var v = lo; v <= hi; v++) {
+      nts.ticks.forEach(function (v) {
         el('line', { x1: m.l, x2: m.l + iw, y1: y(v), y2: y(v), class: v === 0 ? 'bc-zero' : '' }, g);
-        el('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, ax).textContent = pct(v, 0);
-      }
+        el('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, ax).textContent = pct(v, nts.step < 1 ? 1 : 0);
+      });
       var gd = el('g', { class: 'bc-dots' }, svg), gm = el('g', { class: 'bc-means' }, svg);
       G.forEach(function (gr, gi) {
         var cx = m.l + bw * (gi + 0.5), spread = Math.min(bw * 0.32, 46);
@@ -245,10 +248,10 @@
         lab.textContent = narrow && gi === 0 ? 'All' : gr.name.replace('All press conferences', 'All press confs');
         var meanTxt = 'mean ' + pct(gr.mean, Math.abs(gr.mean) < 0.05 ? 3 : 2);
         if (narrow) {
-          el('text', { x: cx, y: m.t + ih + 33, 'text-anchor': 'middle', class: 'bc-gsub' }, ax).textContent = gr.n + ' days';
+          el('text', { x: cx, y: m.t + ih + 33, 'text-anchor': 'middle', class: 'bc-gsub' }, ax).textContent = gr.n + ' ' + noun;
           el('text', { x: cx, y: m.t + ih + 47, 'text-anchor': 'middle', class: 'bc-gsub' }, ax).textContent = 'avg ' + meanTxt.slice(5);
         } else {
-          el('text', { x: cx, y: m.t + ih + 34, 'text-anchor': 'middle', class: 'bc-gsub' }, ax).textContent = gr.n + ' days, ' + meanTxt;
+          el('text', { x: cx, y: m.t + ih + 34, 'text-anchor': 'middle', class: 'bc-gsub' }, ax).textContent = gr.n + ' ' + noun + ', ' + meanTxt;
         }
       });
       svg.addEventListener('pointerover', function (ev) {
@@ -264,7 +267,221 @@
     onResize(draw);
   }
 
-  var KINDS = { growth: growth, strip: strip };
+  /* ---------------- shared formatting for line and bars ---------------- */
+  function fmtVal(v, f, d) {
+    if (v == null || isNaN(v)) return '–';
+    if (f === 'money') return money(v);
+    if (f === 'pct') return pct(v, d == null ? 1 : d);
+    if (f === 'pp') return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d == null ? 1 : d) + ' pts';
+    if (f === 'x') return v.toFixed(d == null ? 2 : d) + '×';
+    return (v < 0 ? '−' : '') + Math.abs(v).toFixed(d == null ? 2 : d);
+  }
+  function niceTicks(lo, hi, n) {
+    var span = hi - lo || 1, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step;
+    step *= err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1;
+    var out = [], t = Math.ceil(lo / step) * step;
+    for (; t <= hi + 1e-9; t += step) out.push(+t.toFixed(10));
+    return { ticks: out, step: step };
+  }
+  function cls(s, i) { return 'bc-c' + (s.c != null ? s.c : i + 1); }
+  function legendFor(root, series) {
+    if (series.length < 2) return;
+    var lg = h('div', 'bc-legend', root);
+    series.forEach(function (s, i) { var it = h('span', 'bc-key ' + cls(s, i), lg); h('i', '', it); it.appendChild(document.createTextNode(s.name)); });
+  }
+  function tableFor(root, head, rows) {
+    var details = h('details', 'bc-table', root);
+    h('summary', '', details, 'Show the numbers');
+    h('div', '', details).innerHTML = '<table><thead><tr>' + head.map(function (x, i) { return '<th' + (i ? ' class="num"' : '') + '>' + x + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + rows.map(function (r) { return '<tr>' + r.map(function (x, i) { return '<td' + (i ? ' class="num"' : '') + '>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  }
+
+  /* ---------------- line: several series over dates or numbers ---------------- */
+  function line(root, data) {
+    if (root.dataset.title) h('div', 'bc-title', root, root.dataset.title);
+    var S = data.series, isDate = data.xType !== 'num';
+    var xs = data.x.map(function (v) { return isDate ? Date.parse(v + 'T00:00:00Z') : +v; });
+    legendFor(root, S);
+    var box = h('div', 'bc-box', root), tip = tooltip(box);
+    var f = data.yfmt || 'num';
+    function xlab(i) { return isDate ? fmtDate(data.x[i], data.dayLabels) : (data.xfmt === 'pct' ? pct(xs[i], 0) : String(data.x[i])); }
+    function draw() {
+      var old = box.querySelector('svg'); if (old) old.remove();
+      var W = Math.max(300, box.clientWidth || 680), narrow = W < 520;
+      var H = narrow ? 300 : 360, m = { l: 58, r: S.length <= 4 && !narrow ? 120 : 14, t: 14, b: 34 };
+      var iw = W - m.l - m.r, ih = H - m.t - m.b;
+      var x0 = xs[0], x1 = xs[xs.length - 1], lo = Infinity, hi = -Infinity;
+      S.forEach(function (s) { s.values.forEach(function (v) { if (v == null) return; if (v < lo) lo = v; if (v > hi) hi = v; }); });
+      if (data.ref) { lo = Math.min(lo, data.ref.value); hi = Math.max(hi, data.ref.value); }
+      if (data.yMin != null) lo = Math.min(lo, data.yMin);
+      var log = !!data.log, yt;
+      if (log) { var e0 = Math.floor(Math.log10(lo)), e1 = Math.ceil(Math.log10(hi)); yt = []; for (var e = e0; e <= e1; e++) yt.push(Math.pow(10, e)); lo = yt[0]; hi = yt[yt.length - 1]; }
+      else { var pad = (hi - lo) * 0.06; var nt = niceTicks(lo - pad, hi + pad, narrow ? 4 : 6); yt = nt.ticks; lo = Math.min(lo - pad, yt[0]); hi = Math.max(hi + pad, yt[yt.length - 1]); }
+      var x = function (v) { return m.l + (v - x0) / (x1 - x0) * iw; };
+      var y = log ? function (v) { return m.t + (Math.log10(hi) - Math.log10(Math.max(v, lo))) / (Math.log10(hi) - Math.log10(lo)) * ih; }
+                  : function (v) { return m.t + (hi - v) / (hi - lo) * ih; };
+      var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img' });
+      svg.setAttribute('aria-label', (root.dataset.title || 'Chart') + '. ' + S.map(function (s) { return s.name + ' ends at ' + fmtVal(s.values[s.values.length - 1], f); }).join(', ') + '.');
+      var g = el('g', { class: 'bc-grid' }, svg), ax = el('g', { class: 'bc-axis' }, svg);
+      (data.bands || []).forEach(function (b) {
+        var bx0 = x(isDate ? Date.parse(b.from + 'T00:00:00Z') : b.from), bx1 = x(isDate ? Date.parse(b.to + 'T00:00:00Z') : b.to);
+        el('rect', { x: Math.max(m.l, bx0), y: m.t, width: Math.max(1, Math.min(m.l + iw, bx1) - Math.max(m.l, bx0)), height: ih, class: 'bc-band' }, g);
+      });
+      yt.forEach(function (v) {
+        el('line', { x1: m.l, x2: m.l + iw, y1: y(v), y2: y(v), class: (!log && v === 0) ? 'bc-zero' : '' }, g);
+        el('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, ax).textContent = log && f === 'money' ? axisMoney(v) : fmtVal(v, f, (nt && nt.step < 1 && f !== 'money') ? 1 : 0);
+      });
+      if (isDate) {
+        var ya = new Date(x0).getUTCFullYear(), yb = new Date(x1).getUTCFullYear(), span = yb - ya;
+        var step = span > 60 ? (narrow ? 20 : 10) : span > 30 ? (narrow ? 10 : 5) : span > 12 ? (narrow ? 5 : 2) : 1;
+        for (var yr = Math.ceil(ya / step) * step; yr <= yb; yr += step) {
+          var tx = x(Date.UTC(yr, 0, 1)); if (tx < m.l + 4) continue;
+          el('text', { x: tx, y: m.t + ih + 18, 'text-anchor': 'middle' }, ax).textContent = yr;
+        }
+      } else {
+        niceTicks(x0, x1, narrow ? 4 : 8).ticks.forEach(function (v) { el('text', { x: x(v), y: m.t + ih + 18, 'text-anchor': 'middle' }, ax).textContent = data.xfmt === 'pct' ? pct(v, 0) : v; });
+      }
+      if (data.xlabel) el('text', { x: m.l + iw, y: m.t + ih + 32, 'text-anchor': 'end', class: 'bc-xlab' }, ax).textContent = data.xlabel;
+      el('line', { x1: m.l, x2: m.l + iw, y1: m.t + ih, y2: m.t + ih, class: 'bc-base' }, ax);
+      if (data.ref) {
+        el('line', { x1: m.l, x2: m.l + iw, y1: y(data.ref.value), y2: y(data.ref.value), class: 'bc-ref' }, svg);
+        if (data.ref.label) el('text', { x: m.l + 4, y: y(data.ref.value) - 5, class: 'bc-note' }, svg).textContent = data.ref.label;
+      }
+      var gs = el('g', { class: 'bc-series' }, svg);
+      S.forEach(function (s, i) {
+        var d = '', pen = false;
+        s.values.forEach(function (v, k) { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + x(xs[k]).toFixed(1) + ',' + y(v).toFixed(1); pen = true; });
+        var p = el('path', { d: d, class: cls(s, i) }, gs); if (s.dash) p.setAttribute('stroke-dasharray', '5 4');
+      });
+      (data.marks || []).forEach(function (mk) {
+        var k = data.x.indexOf(mk.x); if (k < 0) return;
+        var s = S[mk.series || 0], mx = x(xs[k]), my = y(s.values[k]);
+        el('circle', { cx: mx, cy: my, r: 4.5, class: 'bc-dot ' + cls(s, mk.series || 0) }, svg);
+        var t = el('text', { x: mx + 8, y: my + 4, class: 'bc-note' }, svg); t.textContent = mk.label;
+        if (mx + 8 + t.getComputedTextLength() > m.l + iw) { t.setAttribute('x', mx - 8); t.setAttribute('text-anchor', 'end'); }
+      });
+      if (m.r > 20) {
+        var ends = S.map(function (s, i) { var k = s.values.length - 1; while (k > 0 && s.values[k] == null) k--; return { s: s, i: i, v: s.values[k], y: y(s.values[k]) }; }).sort(function (a, b) { return a.y - b.y; });
+        for (var j = 1; j < ends.length; j++) if (ends[j].y - ends[j - 1].y < 28) ends[j].y = ends[j - 1].y + 28;
+        ends.forEach(function (o) {
+          el('text', { x: m.l + iw + 8, y: o.y - 2, class: 'bc-end' }, svg).textContent = o.s.short || o.s.name;
+          el('text', { x: m.l + iw + 8, y: o.y + 12, class: 'bc-end bc-end-v' }, svg).textContent = fmtVal(o.v, f);
+        });
+      }
+      var hov = el('g', { class: 'bc-hover' }, svg); hov.style.display = 'none';
+      var vl = el('line', { y1: m.t, y2: m.t + ih }, hov);
+      var dots = S.map(function (s, i) { return el('circle', { r: 4.5, class: 'bc-dot ' + cls(s, i) }, hov); });
+      var hit = el('rect', { x: m.l, y: m.t, width: iw, height: ih, class: 'bc-hit' }, svg);
+      function move(ev) {
+        var rect = svg.getBoundingClientRect(), px = (ev.clientX - rect.left) * W / rect.width;
+        var t = x0 + (px - m.l) / iw * (x1 - x0), a = 0, b = xs.length - 1;
+        while (b - a > 1) { var md = (a + b) >> 1; if (xs[md] < t) a = md; else b = md; }
+        var k = Math.abs(xs[a] - t) < Math.abs(xs[b] - t) ? a : b, cx = x(xs[k]), top = Infinity;
+        hov.style.display = ''; vl.setAttribute('x1', cx); vl.setAttribute('x2', cx);
+        S.forEach(function (s, i) { var v = s.values[k]; dots[i].style.display = v == null ? 'none' : ''; if (v != null) { dots[i].setAttribute('cx', cx); dots[i].setAttribute('cy', y(v)); top = Math.min(top, y(v)); } });
+        tip.show('<b>' + xlab(k) + '</b>' + S.map(function (s, i) { return '<span class="bc-row ' + cls(s, i) + '"><i></i>' + s.name + '<em>' + fmtVal(s.values[k], f) + '</em></span>'; }).join(''),
+          cx * rect.width / W, (isFinite(top) ? top : m.t) * rect.height / H);
+      }
+      hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
+      hit.addEventListener('pointerleave', function () { hov.style.display = 'none'; tip.hide(); });
+      box.appendChild(svg);
+    }
+    var rows = [];
+    data.x.forEach(function (d, i) {
+      var keep = !isDate || data.x.length <= 60 || i === 0 || i === data.x.length - 1 || (d.slice(5, 7) === '12' && (i + 1 >= data.x.length || data.x[i + 1].slice(0, 4) !== d.slice(0, 4)));
+      if (keep) rows.push([xlab(i)].concat(S.map(function (s) { return fmtVal(s.values[i], f); })));
+    });
+    tableFor(root, [isDate ? 'Date' : (data.xlabel || '')].concat(S.map(function (s) { return s.name; })), rows);
+    draw(); onResize(draw);
+  }
+
+  /* ---------------- bars: categories, one or more series, optional intervals ---------------- */
+  function bars(root, data) {
+    if (root.dataset.title) h('div', 'bc-title', root, root.dataset.title);
+    var S = data.series, C = data.categories, f = data.yfmt || 'pct', horiz = data.orient === 'h';
+    legendFor(root, S);
+    var box = h('div', 'bc-box', root), tip = tooltip(box);
+    function draw() {
+      var old = box.querySelector('svg'); if (old) old.remove();
+      var W = Math.max(300, box.clientWidth || 680), narrow = W < 520;
+      var lo = 0, hi = 0;
+      S.forEach(function (s) { s.values.forEach(function (v, k) { var a = s.lo ? s.lo[k] : v, b = s.hi ? s.hi[k] : v; lo = Math.min(lo, v, a); hi = Math.max(hi, v, b); }); });
+      if (data.ref) { lo = Math.min(lo, data.ref.value); hi = Math.max(hi, data.ref.value); }
+      var pad = (hi - lo) * 0.08, nt = niceTicks(lo - (lo < 0 ? pad : 0), hi + pad, narrow ? 4 : 6);
+      lo = Math.min(lo < 0 ? lo - pad : 0, nt.ticks[0]); hi = Math.max(hi + pad, nt.ticks[nt.ticks.length - 1]);
+      var dec = nt.step < 1 ? (nt.step < 0.1 ? 2 : 1) : 0;
+      var svg, m, iw, ih, H;
+      if (horiz) {
+        var rowH = S.length > 1 ? 30 : 24, labW = narrow ? 120 : Math.min(260, Math.max(120, W * 0.32));
+        m = { l: labW, r: 16, t: 8, b: 30 }; ih = C.length * rowH; H = ih + m.t + m.b; iw = W - m.l - m.r;
+        var xv = function (v) { return m.l + (v - lo) / (hi - lo) * iw; };
+        svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img' });
+        var g = el('g', { class: 'bc-grid' }, svg), ax = el('g', { class: 'bc-axis' }, svg);
+        nt.ticks.forEach(function (v) {
+          el('line', { x1: xv(v), x2: xv(v), y1: m.t, y2: m.t + ih, class: v === 0 ? 'bc-zero' : '' }, g);
+          el('text', { x: xv(v), y: m.t + ih + 18, 'text-anchor': 'middle' }, ax).textContent = fmtVal(v, f, dec);
+        });
+        if (data.ref) { el('line', { x1: xv(data.ref.value), x2: xv(data.ref.value), y1: m.t, y2: m.t + ih, class: 'bc-ref' }, svg); }
+        C.forEach(function (c, k) {
+          var y0 = m.t + k * rowH, bh = (rowH - 8) / S.length;
+          var lab = el('text', { x: m.l - 8, y: y0 + rowH / 2 + 4, 'text-anchor': 'end', class: 'bc-clab' }, ax); lab.textContent = c;
+          S.forEach(function (s, i) {
+            var v = s.values[k]; if (v == null) return;
+            var a = xv(Math.min(0, v)), b = xv(Math.max(0, v)), yy = y0 + 4 + i * bh;
+            var r = el('rect', { x: a, y: yy, width: Math.max(1, b - a), height: Math.max(2, bh - 2), class: 'bc-bar ' + cls(s, i), rx: 2 }, svg);
+            r.dataset.tip = '<b>' + c + '</b><span class="bc-row ' + cls(s, i) + '"><i></i>' + s.name + '<em>' + fmtVal(v, f, 2) + '</em></span>' + (s.n ? '<span class="bc-row">Events<em>' + s.n[k] + '</em></span>' : '');
+          });
+        });
+      } else {
+        H = narrow ? 300 : 340; m = { l: 52, r: 10, t: 22, b: data.sub ? 52 : 38 }; iw = W - m.l - m.r; ih = H - m.t - m.b;
+        var yv = function (v) { return m.t + (hi - v) / (hi - lo) * ih; };
+        svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img' });
+        var g2 = el('g', { class: 'bc-grid' }, svg), ax2 = el('g', { class: 'bc-axis' }, svg);
+        nt.ticks.forEach(function (v) {
+          el('line', { x1: m.l, x2: m.l + iw, y1: yv(v), y2: yv(v), class: v === 0 ? 'bc-zero' : '' }, g2);
+          el('text', { x: m.l - 8, y: yv(v) + 4, 'text-anchor': 'end' }, ax2).textContent = fmtVal(v, f, dec);
+        });
+        if (data.ref) {
+          el('line', { x1: m.l, x2: m.l + iw, y1: yv(data.ref.value), y2: yv(data.ref.value), class: 'bc-ref' }, svg);
+          if (data.ref.label) el('text', { x: m.l + iw, y: yv(data.ref.value) - 5, 'text-anchor': 'end', class: 'bc-note' }, svg).textContent = data.ref.label;
+        }
+        var bw = iw / C.length, inner = Math.min(bw * 0.7, 26 * S.length + 6), sw = inner / S.length;
+        C.forEach(function (c, k) {
+          var cx = m.l + bw * (k + 0.5);
+          var lab = el('text', { x: cx, y: m.t + ih + 16, 'text-anchor': 'middle', class: 'bc-clab' }, ax2); lab.textContent = c;
+          if (data.sub) el('text', { x: cx, y: m.t + ih + 31, 'text-anchor': 'middle', class: 'bc-gsub' }, ax2).textContent = data.sub[k];
+          S.forEach(function (s, i) {
+            var v = s.values[k]; if (v == null) return;
+            var bx = cx - inner / 2 + i * sw + 1, a = yv(Math.max(0, v)), b = yv(Math.min(0, v));
+            var r = el('rect', { x: bx, y: a, width: Math.max(2, sw - 2), height: Math.max(1, b - a), class: 'bc-bar ' + cls(s, i), rx: 2 }, svg);
+            r.dataset.tip = '<b>' + c + '</b><span class="bc-row ' + cls(s, i) + '"><i></i>' + s.name + '<em>' + fmtVal(v, f, 2) + '</em></span>' +
+              (s.lo ? '<span class="bc-row">95% interval<em>' + fmtVal(s.lo[k], f, 2) + ' to ' + fmtVal(s.hi[k], f, 2) + '</em></span>' : '') +
+              (s.n ? '<span class="bc-row">Events<em>' + s.n[k] + '</em></span>' : '');
+            if (s.lo) {
+              var ex = bx + (sw - 2) / 2;
+              el('line', { x1: ex, x2: ex, y1: yv(s.hi[k]), y2: yv(s.lo[k]), class: 'bc-err' }, svg);
+              [s.hi[k], s.lo[k]].forEach(function (u) { el('line', { x1: ex - 4, x2: ex + 4, y1: yv(u), y2: yv(u), class: 'bc-err' }, svg); });
+            }
+            if (S.length === 1 && C.length <= 8 && !s.lo) el('text', { x: bx + (sw - 2) / 2, y: v >= 0 ? a - 5 : b + 13, 'text-anchor': 'middle', class: 'bc-vlab' }, svg).textContent = fmtVal(v, f, 1);
+          });
+        });
+        el('line', { x1: m.l, x2: m.l + iw, y1: m.t + ih, y2: m.t + ih, class: 'bc-base' }, ax2);
+      }
+      svg.setAttribute('aria-label', (root.dataset.title || 'Bar chart') + '. ' + C.map(function (c, k) { return c + ': ' + S.map(function (s) { return s.name + ' ' + fmtVal(s.values[k], f, 2); }).join(', '); }).join('; ') + '.');
+      svg.addEventListener('pointerover', function (ev) {
+        var t = ev.target; if (!t.dataset || !t.dataset.tip) return;
+        var rect = svg.getBoundingClientRect(), bb = t.getBBox();
+        tip.show(t.dataset.tip, (bb.x + bb.width / 2) * rect.width / W, bb.y * rect.height / H);
+      });
+      svg.addEventListener('pointerout', function () { tip.hide(); });
+      box.appendChild(svg);
+    }
+    tableFor(root, [data.catLabel || ''].concat(S.map(function (s) { return s.name; })).concat(data.sub ? [data.subLabel || ''] : []),
+      C.map(function (c, k) { return [c].concat(S.map(function (s) { return fmtVal(s.values[k], f, 2) + (s.lo ? ' <span class="bc-ci-t">(' + fmtVal(s.lo[k], f, 2) + ' to ' + fmtVal(s.hi[k], f, 2) + ')</span>' : ''); })).concat(data.sub ? [data.sub[k]] : []); }));
+    draw(); onResize(draw);
+  }
+
+  var KINDS = { growth: growth, strip: strip, line: line, bars: bars };
   document.querySelectorAll('.bc[data-chart]').forEach(function (root) {
     var fn = KINDS[root.dataset.chart]; if (!fn) return;
     fetch(root.dataset.src).then(function (r) { return r.json(); }).then(function (d) { fn(root, d); })
