@@ -272,7 +272,7 @@
     if (v == null || isNaN(v)) return '–';
     if (f === 'money') return money(v);
     if (f === 'pct') return pct(v, d == null ? 1 : d);
-    if (f === 'pp') return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d == null ? 1 : d) + ' pts';
+    if (f === 'pp') { var s = Math.abs(v).toFixed(d == null ? 1 : d); return (v > 0 ? '+' : v < 0 ? '−' : '') + s + (+s === 1 ? ' pt' : ' pts'); }
     if (f === 'x') return v.toFixed(d == null ? 2 : d) + '×';
     return (v < 0 ? '−' : '') + Math.abs(v).toFixed(d == null ? 2 : d);
   }
