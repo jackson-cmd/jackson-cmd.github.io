@@ -47,6 +47,8 @@ Artifact Evaluation Committee
 * **USENIX Security Symposium** &mdash; 2027
 * **Network and Distributed System Security Symposium (NDSS)** &mdash; 2027, summer and fall cycles
 * **USENIX Symposium on Networked Systems Design and Implementation (NSDI)** &mdash; 2027, fall cycle
+* **USENIX Conference on File and Storage Technologies (FAST)** &mdash; 2027, fall cycle
+* **IEEE International Symposium on High-Performance Computer Architecture (HPCA)** &mdash; 2027
 * **ACM Conference on Embedded Networked Sensor Systems (SenSys)** &mdash; 2027
 * **Privacy Enhancing Technologies Symposium (PoPETs)** &mdash; 2027
 
