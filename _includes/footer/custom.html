@@ -3,16 +3,17 @@
 <!-- Support for MathJax -->
 <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js"></script>
 
-<!-- PWA retired: unregister any lingering service worker and clear caches on next visit -->
+<!-- The homepage's own PWA was retired (August 2026): remove its lingering service worker (scope "/") and its
+     "mwang-" caches. The project sites under /<repo>/ have their own service workers and caches; leave those alone. -->
 <script>
 (function () {
   if (!("serviceWorker" in navigator)) return;
   navigator.serviceWorker.getRegistrations().then(function (regs) {
-    regs.forEach(function (reg) { reg.unregister(); });
+    regs.forEach(function (reg) { if (new URL(reg.scope).pathname === "/") reg.unregister(); });
   }).catch(function () {});
   if (window.caches && caches.keys) {
     caches.keys().then(function (names) {
-      names.forEach(function (n) { caches.delete(n); });
+      names.forEach(function (n) { if (n.indexOf("mwang-") === 0) caches.delete(n); });
     }).catch(function () {});
   }
 })();
