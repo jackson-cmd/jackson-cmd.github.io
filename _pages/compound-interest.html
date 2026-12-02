@@ -1,0 +1,110 @@
+---
+permalink: /resources/finance/compound-interest/
+title: "Compound Interest: Stocks, Bonds and Cash since 1928"
+description: "See what $10,000 grew to in the S&P 500 (SPY), the Nasdaq-100 (QQQ), 10-year Treasuries, cash and Berkshire Hathaway, or any mix of them, using real yearly US returns from 1928 to 2025, before and after inflation. Made in memory of Warren Buffett (1930–2026)."
+author_profile: false
+---
+{% assign CR = site.data.compound_returns %}
+<link rel="stylesheet" href="{{ '/assets/css/deadlines.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/pimap.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/compound.css' | relative_url }}">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Compound growth of the S&P 500, Nasdaq-100, 10-year Treasuries, Treasury bills and Berkshire Hathaway, {{ CR.first }}–{{ CR.last }}", "description": "Yearly total returns of the S&P 500 with dividends, the Nasdaq-100 (QQQ), 10-year US Treasury bonds, 3-month Treasury bills and Berkshire Hathaway stock, with US inflation, and an interactive calculator for how fixed mixes of them compounded over any period.", "url": "https://jackson-cmd.github.io/resources/finance/compound-interest/", "creator": {"@type": "Person", "name": "Mengxiao Wang", "url": "https://jackson-cmd.github.io/"}, "temporalCoverage": "{{ CR.first }}/{{ CR.last }}", "keywords": ["compound interest", "S&P 500 historical returns", "SPY", "QQQ", "Nasdaq-100", "Treasury bonds", "Treasury bills", "60/40 portfolio", "Warren Buffett 90/10", "Berkshire Hathaway", "inflation-adjusted returns"], "isBasedOn": ["https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html", "https://www.berkshirehathaway.com/letters/letters.html"]}</script>
+
+<div class="resources-container">
+<a class="res-back" href="{{ '/resources/' | relative_url }}#finance">&larr; Resources</a><span class="res-views" data-views></span>
+<div class="cg" id="cg">
+
+<p class="cg-memorial"><span>In memory of Warren E. Buffett, 1930–2026.</span> <a href="#buffett">Why this page is for him &darr;</a></p>
+
+<p class="cg-lead">Put money in, leave it alone, and each year's gains start earning gains of their own. This page shows what that did with real US returns from {{ CR.first }} to {{ CR.last }}: the S&amp;P 500 (SPY), the Nasdaq-100 (QQQ), 10-year Treasury bonds, cash in Treasury bills, Berkshire Hathaway, and mixes of them. Pick the years, the amount and a yearly addition, and compare.</p>
+<div class="cg-stats"><span><b>{{ CR.last | minus: CR.first | plus: 1 }}</b> years of returns</span><span><b>8</b> portfolios</span><span>Mixes rebalanced <b>yearly</b></span><span>Before or after <b>inflation</b></span><span>Updated {{ CR.updated }}</span></div>
+
+<section class="cg-panel" aria-label="Calculator">
+<div class="cg-controls">
+  <label class="cg-field"><span>Starting amount</span><span class="cg-money"><i>$</i><input type="number" id="cg-amount" min="0" step="1000" value="10000" inputmode="numeric"></span></label>
+  <label class="cg-field"><span>Add each year</span><span class="cg-money"><i>$</i><input type="number" id="cg-add" min="0" step="500" value="0" inputmode="numeric"></span></label>
+  <label class="cg-field"><span>From</span><select id="cg-start" aria-label="First year"></select></label>
+  <label class="cg-field"><span>Through</span><select id="cg-end" aria-label="Last year"></select></label>
+  <label class="cg-check"><input type="checkbox" id="cg-real"> After inflation</label>
+  <label class="cg-check"><input type="checkbox" id="cg-log"> Log scale</label>
+</div>
+<div class="cg-periods" role="group" aria-label="Quick periods">
+  <button type="button" data-start="1928">Since 1928</button>
+  <button type="button" data-start="1965">Buffett era, 1965–</button>
+  <button type="button" data-start="1986">Since 1986</button>
+  <button type="button" data-start="2000">Dot-com peak, 2000–</button>
+  <button type="button" data-start="2008">2008 crisis–</button>
+  <button type="button" data-start="2016">Last 10 years</button>
+</div>
+
+<div class="cg-legend" id="cg-legend" role="group" aria-label="Portfolios to show"></div>
+
+<details class="cg-mix" id="cg-mixbox">
+  <summary>Build your own mix <span id="cg-mixdesc"></span></summary>
+  <div class="cg-sliders">
+    <label><span>S&amp;P 500 (SPY)</span><input type="range" min="0" max="100" step="5" value="40" data-mix="sp"><output>40%</output></label>
+    <label><span>Nasdaq-100 (QQQ)</span><input type="range" min="0" max="100" step="5" value="30" data-mix="ndx"><output>30%</output></label>
+    <label><span>Berkshire Hathaway</span><input type="range" min="0" max="100" step="5" value="0" data-mix="brk"><output>0%</output></label>
+    <label><span>10-year Treasuries</span><input type="range" min="0" max="100" step="5" value="20" data-mix="bond"><output>20%</output></label>
+    <label><span>Cash (T-bills)</span><input type="range" min="0" max="100" step="5" value="10" data-mix="bill"><output>10%</output></label>
+  </div>
+  <p class="cg-mixsum" id="cg-mixsum" aria-live="polite"></p>
+</details>
+
+<figure class="cg-figure">
+  <figcaption id="cg-cap" class="cg-cap"></figcaption>
+  <div class="cg-chart" id="cg-chart"><noscript><p>The chart needs JavaScript. The yearly returns behind it are listed under <a href="#cg-method">how the numbers are computed</a>.</p></noscript></div>
+  <div class="cg-tip" id="cg-tip" hidden></div>
+</figure>
+
+<div class="cg-tablewrap">
+<table class="cg-table">
+  <thead><tr><th scope="col">Portfolio</th><th scope="col">Ending value</th><th scope="col">Growth</th><th scope="col">Yearly return</th><th scope="col">Doubles every</th><th scope="col">Worst year</th><th scope="col">Largest drop</th><th scope="col">Losing years</th></tr></thead>
+  <tbody id="cg-rows"></tbody>
+</table>
+</div>
+<p class="cg-note" id="cg-note"></p>
+<p class="cg-actions"><button type="button" id="cg-csv">Download year-by-year values (CSV)</button></p>
+</section>
+
+<section class="cg-tribute" id="buffett" aria-labelledby="buffett-h">
+<h2 id="buffett-h">In memory of Warren Buffett (1930–2026)</h2>
+<p>Warren Buffett died on December 1, 2026, at the age of 96. He took control of Berkshire Hathaway in 1965 and ran it for six decades, and no one showed more plainly what compounding can do. From 1965 through 2025, Berkshire's market value per share rose 19.7% a year, against 10.5% a year for the S&amp;P 500 with dividends. Over 61 years that gap became an overall gain of 6,099,294% for Berkshire and 46,061% for the index, according to the table Berkshire publishes every year in its annual report.</p>
+<p>Yet the advice he gave most people was simple. In his 2013 letter to shareholders, he described what he had told the trustee who would one day manage money for his wife: keep 90% in a very low-cost S&amp;P 500 index fund and 10% in short-term government bonds. In December 2007 he made a ten-year bet with the firm Protégé Partners that an S&amp;P 500 index fund would beat five funds of hedge funds that Protégé picked. From 2008 through 2017 the index fund gained 8.5% a year; the five funds gained between 0.3% and 6.5% a year. The winnings, $2,222,279, went to Girls Inc. of Omaha.</p>
+<p>This page is a small thank-you. The <em>Buffett 90/10</em> line follows his 2013 instructions, and the <em>Berkshire Hathaway</em> line follows the table he published for decades.</p>
+<p><button type="button" class="cg-tribute-btn" id="cg-buffett">Show Buffett's 90/10 and Berkshire since 1965 &uarr;</button></p>
+</section>
+
+<div class="cg-about">
+<h2 id="cg-method">How the numbers are computed</h2>
+<ul>
+<li><strong>Growth.</strong> Each line starts with the starting amount on January 1 of the first year. Every year it earns that year's return, and the yearly addition, if any, goes in at the end of the year. Mixes are rebalanced back to their target weights once a year. "Yearly return" is the compounded average return of the portfolio itself, so it does not depend on the amounts you enter.</li>
+<li><strong>After inflation.</strong> Values are divided by the rise in US consumer prices since the start, so they are in dollars of the first year. The gray dashed line shows what the money put in would need to be worth just to keep up with prices.</li>
+<li><strong>S&amp;P 500 (SPY).</strong> Yearly total return of the S&amp;P 500 with dividends reinvested. SPY, which started in 1993, tracks this index closely.</li>
+<li><strong>Nasdaq-100 (QQQ).</strong> From 2000, QQQ's yearly total return with dividends reinvested and after its fees. From 1986 to 1999, the yearly change of the Nasdaq-100 index itself, without its dividends, which were small. There are no Nasdaq-100 data before 1986.</li>
+<li><strong>10-year Treasuries.</strong> Total return of a 10-year US Treasury bond, interest plus price changes. Bond prices fall when interest rates rise, as in 2022.</li>
+<li><strong>Cash (T-bills).</strong> Return on 3-month US Treasury bills, close to what a money market fund pays.</li>
+<li><strong>Berkshire Hathaway.</strong> Yearly change in Berkshire's market value per share, 1965–2025, from Berkshire's own table (1965 and 1966 are years ending September 30, and 1967 covers 15 months). The table rounds each year to 0.1%, so long-run totals here can differ slightly from Berkshire's.</li>
+<li><strong>Inflation.</strong> Yearly change in the US consumer price index (CPI-U).</li>
+</ul>
+
+<div class="pm-disclaimer cg-disclaimer" id="disclaimer">
+<h2>Disclaimer</h2>
+<ul>
+<li>This page shows history. It is not a forecast and not investment advice, and past returns do not tell you what future returns will be.</li>
+<li>Taxes, trading costs and fund fees are left out, except QQQ's fees from 2000 on. Real results after taxes and fees are lower.</li>
+<li>The lines assume you held on through every crash. The "Worst year" and "Largest drop" columns show what that took; many investors sold near the bottom.</li>
+<li>One stock, even Berkshire, carries risks that an index fund spreads out. Berkshire's past returns were earned under Buffett, who stepped down as chief executive at the end of 2025.</li>
+<li>This page is not affiliated with Berkshire Hathaway, S&amp;P Dow Jones Indices, Nasdaq, Invesco or any data source below, and they do not endorse it.</li>
+</ul>
+</div>
+
+<h2>Data sources and credits</h2>
+<p class="cg-credits">Stocks, bonds, bills and inflation: Aswath Damodaran, <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html" target="_blank" rel="noopener">Historical Returns on Stocks, Bonds and Bills</a> (NYU Stern), which draws on S&amp;P and Federal Reserve data. Nasdaq-100 and QQQ: yearly closing prices adjusted for dividends, from Yahoo Finance. Berkshire Hathaway: the performance table in <a href="https://www.berkshirehathaway.com/letters/2025ltr.pdf" target="_blank" rel="noopener">Berkshire's 2025 annual letter</a>; the 90/10 instructions are from the <a href="https://www.berkshirehathaway.com/letters/2013ltr.pdf" target="_blank" rel="noopener">2013 letter</a> and the bet results from the <a href="https://www.berkshirehathaway.com/letters/2017ltr.pdf" target="_blank" rel="noopener">2017 letter</a>. Compiled by Mengxiao Wang, Texas A&amp;M University. Last updated {{ CR.updated }}.</p>
+</div>
+
+</div>
+</div>
+
+<script type="application/json" id="cg-data">{{ CR | jsonify }}</script>
+<script src="{{ '/assets/js/compound.js' | relative_url }}" defer></script>

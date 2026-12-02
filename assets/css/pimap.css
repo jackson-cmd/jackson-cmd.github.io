@@ -111,6 +111,9 @@ html[data-theme="dark"] .pimap {
 
 /* Resources hub cards */
 .res-hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.2rem; margin-top: 1rem; }
+.res-hub:has(> .res-card:only-child) { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.resources-container > h2.res-group { font-size: 1.2rem; margin: 2rem 0 0; padding: 0 0 0.3rem; border-bottom: 1px solid var(--rc-border); }
+.resources-container > h2.res-group:first-of-type { margin-top: 1.2rem; }
 .res-card { display: grid; grid-template-rows: auto 1fr; background: var(--rc-card-bg); border: 1px solid var(--rc-border); border-radius: 12px; overflow: hidden; color: var(--rc-text-main); text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
 .res-card:hover, .res-card:focus-visible { border-color: var(--rc-accent); text-decoration: none; color: var(--rc-text-main); }
 @media (prefers-reduced-motion: no-preference) { .res-card:hover { transform: translateY(-2px); } }
