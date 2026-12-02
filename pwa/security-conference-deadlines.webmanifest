@@ -1,0 +1,7 @@
+---
+layout: none
+permalink: /resources/security-conference-deadlines/manifest.webmanifest
+sitemap: false
+pwa_app: security-conference-deadlines
+---
+{% include pwa/manifest.json key=page.pwa_app %}

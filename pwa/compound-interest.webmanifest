@@ -1,0 +1,7 @@
+---
+layout: none
+permalink: /resources/finance/compound-interest/manifest.webmanifest
+sitemap: false
+pwa_app: compound-interest
+---
+{% include pwa/manifest.json key=page.pwa_app %}

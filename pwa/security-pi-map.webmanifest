@@ -1,0 +1,7 @@
+---
+layout: none
+permalink: /resources/security-pi-map/manifest.webmanifest
+sitemap: false
+pwa_app: security-pi-map
+---
+{% include pwa/manifest.json key=page.pwa_app %}

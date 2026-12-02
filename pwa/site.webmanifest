@@ -1,0 +1,7 @@
+---
+layout: none
+permalink: /manifest.webmanifest
+sitemap: false
+pwa_app: site
+---
+{% include pwa/manifest.json key=page.pwa_app %}

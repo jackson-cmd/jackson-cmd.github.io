@@ -1,0 +1,29 @@
+{%- if include.key == "site" -%}
+  {%- assign m = site.data.pwa.site -%}
+  {%- assign m_192 = m.icon_192 -%}{%- assign m_512 = m.icon_512 -%}{%- assign m_mask = m.icon_maskable -%}{%- assign m_svg = m.icon_svg -%}
+  {%- assign m_desc = site.description -%}
+{%- else -%}
+  {%- assign m = site.data.pwa.apps | where: "key", include.key | first -%}
+  {%- capture m_192 %}/images/pwa/{{ m.key }}-192.png{% endcapture -%}
+  {%- capture m_512 %}/images/pwa/{{ m.key }}-512.png{% endcapture -%}
+  {%- capture m_mask %}/images/pwa/{{ m.key }}-maskable-512.png{% endcapture -%}
+  {%- capture m_svg %}/images/pwa/{{ m.key }}.svg{% endcapture -%}
+  {%- assign m_desc = m.description -%}
+{%- endif -%}
+{
+  "id": {{ m.scope | jsonify }},
+  "name": {{ m.name | jsonify }},
+  "short_name": {{ m.short_name | jsonify }},
+  "description": {{ m_desc | jsonify }},
+  "start_url": {{ m.scope | jsonify }},
+  "scope": {{ m.scope | jsonify }},
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": {{ m.theme_color | jsonify }},
+  "icons": [
+    { "src": {{ m_192 | jsonify }}, "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": {{ m_512 | jsonify }}, "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": {{ m_mask | jsonify }}, "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": {{ m_svg | jsonify }}, "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

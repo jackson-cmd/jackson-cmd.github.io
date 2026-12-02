@@ -3,18 +3,19 @@
 <!-- Support for MathJax -->
 <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js"></script>
 
-<!-- PWA retired: unregister any lingering service worker and clear caches on next visit -->
+<!-- PWA: register the network-first service worker and keep it up to date -->
 <script>
 (function () {
   if (!("serviceWorker" in navigator)) return;
-  navigator.serviceWorker.getRegistrations().then(function (regs) {
-    regs.forEach(function (reg) { reg.unregister(); });
-  }).catch(function () {});
-  if (window.caches && caches.keys) {
-    caches.keys().then(function (names) {
-      names.forEach(function (n) { caches.delete(n); });
-    }).catch(function () {});
-  }
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" })
+      .then(function (reg) {
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") reg.update().catch(function () {});
+        });
+      })
+      .catch(function () {});
+  });
 })();
 </script>
 

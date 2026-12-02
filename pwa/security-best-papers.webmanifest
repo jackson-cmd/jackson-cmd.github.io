@@ -1,0 +1,7 @@
+---
+layout: none
+permalink: /resources/security-best-papers/manifest.webmanifest
+sitemap: false
+pwa_app: security-best-papers
+---
+{% include pwa/manifest.json key=page.pwa_app %}

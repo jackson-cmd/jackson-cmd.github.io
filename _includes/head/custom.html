@@ -11,10 +11,25 @@
 <noscript><link rel="stylesheet" href="{{ base_path }}/assets/css/fontawesome.css"></noscript>
 
 <!-- Favicon / touch icon -->
-<link rel="apple-touch-icon" sizes="180x180" href="{{ base_path }}/images/apple-touch-icon-180x180.png"/>
 <link rel="icon" type="image/png" href="{{ base_path }}/images/favicon-32x32.png" sizes="32x32"/>
 <link rel="icon" type="image/png" href="{{ base_path }}/images/favicon-192x192.png" sizes="192x192"/>
 <link rel="icon" type="image/svg+xml" href="{{ base_path }}/images/favicon.svg"/>
 <link rel="shortcut icon" href="{{ base_path }}/images/favicon.ico"/>
+
+<!-- PWA: each tool under its own path installs as its own app (see _data/pwa.yml) -->
+{% include pwa/app.html url=page.url %}
+{%- if pwa_app_key == "site" -%}
+  {%- assign pwa_manifest = "/manifest.webmanifest" -%}
+  {%- assign pwa_touch = pwa_app.apple_touch_icon -%}
+{%- else -%}
+  {%- capture pwa_manifest %}{{ pwa_app.scope }}manifest.webmanifest{% endcapture -%}
+  {%- capture pwa_touch %}/images/pwa/{{ pwa_app_key }}-180.png{% endcapture -%}
+{%- endif %}
+<link rel="apple-touch-icon" sizes="180x180" href="{{ base_path }}{{ pwa_touch }}"/>
+<link rel="manifest" href="{{ base_path }}{{ pwa_manifest }}"/>
+<meta name="theme-color" content="{{ pwa_app.theme_color }}"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="{{ pwa_app.short_name }}"/>
 
 <!-- end custom head snippets -->

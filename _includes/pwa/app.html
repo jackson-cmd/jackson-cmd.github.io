@@ -1,0 +1,11 @@
+{%- comment -%} Sets pwa_app to the app whose scope holds the current page (or the site app). {%- endcomment -%}
+{%- assign pwa_app = site.data.pwa.site -%}
+{%- assign pwa_app_key = "site" -%}
+{%- for app in site.data.pwa.apps -%}
+  {%- assign pwa_n = app.scope | size -%}
+  {%- assign pwa_prefix = include.url | slice: 0, pwa_n -%}
+  {%- if pwa_prefix == app.scope -%}
+    {%- assign pwa_app = app -%}
+    {%- assign pwa_app_key = app.key -%}
+  {%- endif -%}
+{%- endfor -%}

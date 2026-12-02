@@ -1,0 +1,40 @@
+# Installable web apps on this site. Each entry is its own app with its own
+# name, icon and scope, so it installs separately. Pages under an app's scope
+# link that app's manifest; every other page links the site app.
+# To add a tool: add an entry here, add pwa/<key>.webmanifest (copy an existing
+# one and change pwa_app and permalink), and put its icons in images/pwa/.
+site:
+  name: "Mengxiao Wang"
+  short_name: "Mengxiao Wang"
+  scope: "/"
+  theme_color: "#223D62"
+  icon_192: "/images/icon-192.png"
+  icon_512: "/images/icon-512.png"
+  icon_maskable: "/images/icon-maskable-512.png"
+  icon_svg: "/images/favicon.svg"
+  apple_touch_icon: "/images/apple-touch-icon-180x180.png"
+apps:
+  - key: security-pi-map
+    name: "Security PI Map"
+    short_name: "PI Map"
+    description: "Map of the 500 most active researchers at IEEE S&P, USENIX Security, ACM CCS and NDSS (2024–2026)."
+    scope: "/resources/security-pi-map/"
+    theme_color: "#223D62"
+  - key: security-conference-deadlines
+    name: "Security Conference Deadlines"
+    short_name: "Deadlines"
+    description: "Submission deadlines for security, AI and NLP conferences, with tiers and acceptance rates."
+    scope: "/resources/security-conference-deadlines/"
+    theme_color: "#223D62"
+  - key: security-best-papers
+    name: "Security Best Papers"
+    short_name: "Best Papers"
+    description: "Best and Distinguished Paper winners at IEEE S&P, USENIX Security, ACM CCS and NDSS."
+    scope: "/resources/security-best-papers/"
+    theme_color: "#223D62"
+  - key: compound-interest
+    name: "Compound Interest"
+    short_name: "Compound"
+    description: "What stocks, bonds and cash grew to since 1928, before and after inflation."
+    scope: "/resources/finance/compound-interest/"
+    theme_color: "#1F5A4A"
