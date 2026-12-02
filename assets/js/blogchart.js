@@ -406,6 +406,7 @@
     function draw() {
       var old = box.querySelector('svg'); if (old) old.remove();
       var W = Math.max(300, box.clientWidth || 680), narrow = W < 520;
+      horiz = data.orient === 'h' || (narrow && (W - 60) / C.length < 72);
       var lo = 0, hi = 0;
       S.forEach(function (s) { s.values.forEach(function (v, k) { var a = s.lo ? s.lo[k] : v, b = s.hi ? s.hi[k] : v; lo = Math.min(lo, v, a); hi = Math.max(hi, v, b); }); });
       if (data.ref) { lo = Math.min(lo, data.ref.value); hi = Math.max(hi, data.ref.value); }
@@ -414,7 +415,7 @@
       var dec = nt.step < 1 ? (nt.step < 0.1 ? 2 : 1) : 0;
       var svg, m, iw, ih, H;
       if (horiz) {
-        var rowH = S.length > 1 ? 30 : 24, labW = narrow ? 120 : Math.min(260, Math.max(120, W * 0.32));
+        var stack = narrow, labH = stack ? 16 : 0, rowH = (S.length > 1 ? 30 : 24) + labH, labW = stack ? 8 : Math.min(260, Math.max(120, W * 0.32));
         m = { l: labW, r: 16, t: 8, b: 30 }; ih = C.length * rowH; H = ih + m.t + m.b; iw = W - m.l - m.r;
         var xv = function (v) { return m.l + (v - lo) / (hi - lo) * iw; };
         svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img' });
@@ -425,11 +426,11 @@
         });
         if (data.ref) { el('line', { x1: xv(data.ref.value), x2: xv(data.ref.value), y1: m.t, y2: m.t + ih, class: 'bc-ref' }, svg); }
         C.forEach(function (c, k) {
-          var y0 = m.t + k * rowH, bh = (rowH - 8) / S.length;
-          var lab = el('text', { x: m.l - 8, y: y0 + rowH / 2 + 4, 'text-anchor': 'end', class: 'bc-clab' }, ax); lab.textContent = c;
+          var y0 = m.t + k * rowH, bh = (rowH - labH - 8) / S.length;
+          var lab = stack ? el('text', { x: m.l, y: y0 + 12, 'text-anchor': 'start', class: 'bc-clab' }, ax) : el('text', { x: m.l - 8, y: y0 + rowH / 2 + 4, 'text-anchor': 'end', class: 'bc-clab' }, ax); lab.textContent = data.sub ? c + ' (' + data.sub[k] + ')' : c;
           S.forEach(function (s, i) {
             var v = s.values[k]; if (v == null) return;
-            var a = xv(Math.min(0, v)), b = xv(Math.max(0, v)), yy = y0 + 4 + i * bh;
+            var a = xv(Math.min(0, v)), b = xv(Math.max(0, v)), yy = y0 + labH + 4 + i * bh;
             var r = el('rect', { x: a, y: yy, width: Math.max(1, b - a), height: Math.max(2, bh - 2), class: 'bc-bar ' + cls(s, i), rx: 2 }, svg);
             r.dataset.tip = '<b>' + c + '</b><span class="bc-row ' + cls(s, i) + '"><i></i>' + s.name + '<em>' + fmtVal(v, f, 2) + '</em></span>' + (s.n ? '<span class="bc-row">Events<em>' + s.n[k] + '</em></span>' : '');
           });
