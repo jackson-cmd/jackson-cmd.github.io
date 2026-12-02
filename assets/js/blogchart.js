@@ -20,6 +20,8 @@
     return e;
   }
   function money(v) {
+    if (v < 0) return '−' + money(-v);
+    if (v < 10 && Math.abs(v - Math.round(v)) < 1e-9) return '$' + Math.round(v);
     if (v >= 1e6) return '$' + (v / 1e6).toFixed(v >= 1e7 ? 1 : 2) + 'M';
     if (v >= 1e4) return '$' + Math.round(v / 1e3) + 'k';
     if (v >= 1e3) return '$' + (v / 1e3).toFixed(1) + 'k';
