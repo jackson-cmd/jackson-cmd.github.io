@@ -219,6 +219,11 @@ html[data-theme="dark"] .dollchat__shadow { background: rgba(0, 0, 0, 0.4); }
 }
 .dollchat__bubble:hover, .dollchat__bubble:hover::after { border-color: var(--dc-link); }
 html[data-theme="dark"] .dollchat__bubble { --dc-bg: #3a3a3a; --dc-line: #6a6a6a; }
+.dollchat__bubble.is-hint, .dollchat__bubble.is-hint::after { border-color: var(--dc-link); }
+.dollchat__bubble.is-hint { max-width: 230px; }
+/* the part of the page the doll is offering to explain */
+.dc-hint-target { outline: 1.5px dashed rgba(80, 0, 0, 0.5); outline-offset: 3px; border-radius: 3px; }
+html[data-theme="dark"] .dc-hint-target { outline-color: rgba(232, 164, 164, 0.7); }
 .dollchat.is-tucked .dollchat__bubble { opacity: 0; transform: translateX(24px); pointer-events: none; }
 @keyframes dc-pop { from { opacity: 0; transform: translateY(6px) scale(0.96); } to { opacity: 1; transform: none; } }
 

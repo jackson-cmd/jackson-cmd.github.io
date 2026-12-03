@@ -84,18 +84,42 @@
 
   /* -------------------------------------------------------- keyword match */
 
-  function keywordMatch(text) {
+  function scoreEntry(e, q) {
+    var s = 0, k;
+    for (k in e.kw) if (q[k]) s += 1;
+    for (k in e.ph) if (q[k]) s += 0.5;
+    return s;
+  }
+  function keywordMatch(text, among) {
     var q = stemSet(words(text), false);
     var best = null, bestScore = 0;
-    data.faq.forEach(function (e) {
-      var s = 0, k;
-      for (k in e.kw) if (q[k]) s += 1;
-      var ov = 0;
-      for (k in e.ph) if (q[k]) ov += 1;
-      s += 0.5 * ov;
+    (among || data.faq).forEach(function (e) {
+      var s = scoreEntry(e, q);
       if (s > bestScore) { bestScore = s; best = e; }
     });
     return { entry: best, score: bestScore };
+  }
+
+  // A link on the page that points to a page an FAQ entry links to: pick that entry (by the link text when several do).
+  function normPath(u) {
+    try {
+      var x = new URL(u, location.href);
+      if (x.origin !== location.origin) return null;
+      var p = x.pathname.replace(/index\.html$/, "");
+      return p.length > 1 ? p.replace(/\/$/, "") : p;
+    } catch (e) { return null; }
+  }
+  function entryForUrl(href, label) {
+    var path = normPath(href);
+    if (!path || /^#/.test(href)) return null;
+    var cands = data.faq.filter(function (e) {
+      return (e.links || []).some(function (l) { return normPath(l.url) === path; });
+    });
+    if (!cands.length) return null;
+    var kw = keywordMatch(label || "", cands);
+    if (kw.entry && kw.score > 0) return kw.entry;
+    var first = cands.filter(function (e) { return normPath(e.links[0].url) === path; });
+    return first[0] || cands[0];
   }
 
   var HELLO = /^(hi|hello|hey|hiya|howdy|yo|greetings|good (morning|afternoon|evening))\b/i;
@@ -194,7 +218,22 @@
     }
   }
 
-  async function resolve(text, forcedId) {
+  // "Ask me about this": answer from the FAQ when the hovered link or heading matches an entry,
+  // otherwise quote the visible text of that part of the page. Nothing else is ever said.
+  async function resolveContext(ctx) {
+    if (ctx.href) { var byUrl = entryForUrl(ctx.href, ctx.label); if (byUrl) return { kind: "faq", entry: byUrl }; }
+    if (ctx.label && (ctx.kind === "link" || ctx.kind === "heading")) {
+      var aiId = await aiPick(ctx.label);
+      if (aiId && aiId !== "none") return { kind: "faq", entry: data.byId[aiId] };
+      var kw = keywordMatch(ctx.label);
+      if (kw.entry && kw.score >= 2) return { kind: "faq", entry: kw.entry };
+    }
+    if (ctx.text) return { kind: "page", text: ctx.text, link: ctx.link || null };
+    return { kind: "fallback", hint: null };
+  }
+
+  async function resolve(text, forcedId, ctx) {
+    if (ctx) return resolveContext(ctx);
     if (forcedId && data.byId[forcedId]) return { kind: "faq", entry: data.byId[forcedId] };
     var talk = smallTalk(text);
     if (talk && data.messages[talk]) return { kind: "msg", key: talk };
@@ -264,6 +303,7 @@
     if (res.kind === "msg") return { text: m[res.key], links: [] };
     if (res.kind === "welcome") return { text: m.welcome, links: [] };
     if (res.kind === "error") return { text: "Sorry, the answers could not be loaded. Please try again later.", links: [] };
+    if (res.kind === "page") return { text: "Here is what this part of the page says:\n\n" + res.text, links: res.link ? [res.link] : [] };
     var links = res.hint && res.hint.links && res.hint.links.length ? [res.hint.links[0]]
       : [{ label: "Research", url: "/research/" }, { label: "Publications", url: "/publications/" }];
     return { text: m.fallback, links: links };
@@ -378,7 +418,7 @@
     store.set("dc-history", JSON.stringify(history.slice(-40)));
   }
 
-  async function ask(text, forcedId) {
+  async function ask(text, forcedId, ctx) {
     text = String(text || "").trim().slice(0, 300);
     if (!text || busy) return;
     var hadFocus = document.activeElement === input;
@@ -394,7 +434,7 @@
     var res;
     try {
       await loadData();
-      res = await resolve(text, forcedId);
+      res = await resolve(text, forcedId, ctx);
     } catch (e) {
       res = { kind: "error" };
     }
@@ -413,7 +453,9 @@
       answered += 1;
       doAction(answered === 1 ? "celebrate" : (answered % 2 ? "highfive" : "nod"));
     } else {
-      history.push(res.kind === "fallback" ? { r: "b", f: res.hint ? res.hint.id : "" } : { r: "b", m: res.key || res.kind });
+      history.push(res.kind === "fallback" ? { r: "b", f: res.hint ? res.hint.id : "" }
+        : res.kind === "page" ? { r: "b", p: res.text, l: res.link }
+        : { r: "b", m: res.key || res.kind });
       renderChips(lastEntry ? suggestionsAfter(lastEntry) : quickEntries());
       doAction(res.key === "thanks" ? "celebrate" : res.kind === "msg" ? "wave" : "look");
     }
@@ -429,6 +471,7 @@
     saved.forEach(function (h) {
       if (h.r === "u") { addUser(h.t); return; }
       if (h.id && data.byId[h.id]) { asked[h.id] = 1; lastEntry = data.byId[h.id]; addBot({ kind: "faq", entry: lastEntry }, false); }
+      else if (h.p) addBot({ kind: "page", text: h.p, link: h.l || null }, false);
       else if (h.f != null) addBot({ kind: "fallback", hint: data.byId[h.f] || null }, false);
       else if (h.m && data.messages[h.m]) addBot({ kind: "msg", key: h.m }, false);
       else if (h.m === "welcome") addBot({ kind: "welcome" }, false);
@@ -438,7 +481,7 @@
   }
 
   var started = false;
-  async function startChat() {
+  async function startChat(quick) {
     if (started) return;
     started = true;
     try {
@@ -449,10 +492,12 @@
       return;
     }
     if (!restore()) {
-      var typing = addTyping();
-      await sleep(reduceMotion ? 0 : 500);
-      typing.remove();
-      await addBot({ kind: "welcome" }, true);
+      if (!quick) {           // opened from "Ask me about this": skip the typing so the answer comes right away
+        var typing = addTyping();
+        await sleep(reduceMotion ? 0 : 500);
+        typing.remove();
+      }
+      await addBot({ kind: "welcome" }, !quick);
       history.push({ r: "b", m: "welcome" });
       saveHistory();
       renderChips(quickEntries());
@@ -472,7 +517,7 @@
 
   function isOpen() { return !panel.hidden; }
 
-  function openPanel() {
+  function openPanel(quick) {
     hideBubble();
     wake();
     panel.hidden = false;
@@ -480,10 +525,11 @@
     root.classList.remove("is-tucked");
     doll.setAttribute("aria-expanded", "true");
     doll.setAttribute("aria-label", "Close chat with " + (doll.getAttribute("data-name") || "the doll"));
-    startChat();
+    var ready = startChat(quick);
     detectAI().then(setStatus);
     if (finePointer) setTimeout(function () { input.focus({ preventScroll: true }); }, 60);
     else setTimeout(function () { panel.querySelector(".dollchat__close").focus({ preventScroll: true }); }, 60);
+    return ready;
   }
 
   function closePanel(returnFocus) {
@@ -496,7 +542,11 @@
   }
 
   doll.setAttribute("data-name", (doll.getAttribute("aria-label") || "").replace(/^Chat with /, ""));
-  doll.addEventListener("click", function () { if (isOpen()) closePanel(false); else openPanel(); });
+  doll.addEventListener("click", function () {
+    if (isOpen()) closePanel(false);
+    else if (hint) askAboutHint();
+    else openPanel();
+  });
   panel.querySelector("[data-dc-close]").addEventListener("click", function () { closePanel(true); });
   root.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && isOpen()) { e.preventDefault(); closePanel(true); }
@@ -611,8 +661,153 @@
   }
   function hideBubble() { bubble.hidden = true; }
   bubble.setAttribute("aria-hidden", "true"); // the doll button already says this to screen readers
-  bubble.addEventListener("click", openPanel);
+  bubble.addEventListener("click", function () { if (hint) askAboutHint(); else openPanel(); });
   bubble.addEventListener("mouseenter", function () { loadData(); });
+
+  /* ---------------------------------------- "Ask me about this" on hover */
+  // When the mouse rests on a link, heading, paragraph, list item or picture for a moment without clicking,
+  // the bubble offers to explain it. Only visible page text is read; hidden notes are skipped.
+  var HIDE_SEL = '.dollchat, [aria-hidden="true"], [data-nosnippet], .fn-ref, .visually-hidden, .sr-only, .screen-reader-text, script, style, noscript, template, [hidden]';
+  var ZONE = "#main, .masthead";
+  var DWELL_MS = 1300;
+  var dwellEl = null, dwellTimer = null, hint = null, hintTimer = null, lastHintAt = 0, lastHintEl = null;
+
+  function cleanText(el) {
+    if (!el) return "";
+    var c = el.cloneNode(true);
+    if (c.querySelectorAll) c.querySelectorAll(HIDE_SEL).forEach(function (n) { n.remove(); });
+    var t = (c.textContent || "").replace(/\s+/g, " ").trim();
+    return BLOCKED.test(t) ? "" : t;
+  }
+  function trimText(t) {
+    t = (t || "").replace(/\s+/g, " ").trim();
+    if (t.length <= 460) return t;
+    var cut = t.slice(0, 460), end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! "));
+    return end > 200 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, "") + "\u2026";
+  }
+  function visibleEl(el) {
+    var r = el.getBoundingClientRect();
+    if (r.width < 6 || r.height < 6) return false;
+    var cs = getComputedStyle(el);
+    return cs.visibility !== "hidden" && cs.display !== "none" && parseFloat(cs.opacity) > 0.05;
+  }
+  function topicOf(t) {
+    if (!t || t.nodeType !== 1 || !t.closest) return null;
+    var preview = t.closest("a.pub-preview");   // publication thumbnail: offer the paper it belongs to
+    if (preview) {
+      var item = preview.closest(".archive__item");
+      var title = item && item.querySelector(".archive__item-title a[href]");
+      return title && visibleEl(title) ? title : null;
+    }
+    if (t.closest(HIDE_SEL) || !t.closest(ZONE)) return null;
+    var el = t.closest("a[href]") || t.closest("h1, h2, h3, h4") || t.closest("figure") ||
+      (t.tagName === "IMG" && t.alt ? t : null) || t.closest("li, td, blockquote, p");
+    if (!el || el.closest(HIDE_SEL) || !el.closest(ZONE) || !visibleEl(el)) return null;
+    return el;
+  }
+  function contextOf(el) {
+    var kind = el.matches("a[href]") ? "link" : /^H[1-4]$/.test(el.tagName) ? "heading" : "block";
+    var label = "", text = "", link = null, href = null;
+    var pic = kind === "link" && !cleanText(el) ? el.querySelector("img[alt]") : null;
+    if (pic) {                         // a picture wrapped in a link: explain the picture
+      kind = "block";
+      text = pic.getAttribute("alt") || "";
+      href = null;
+    } else if (kind === "link") {
+      label = cleanText(el) || el.getAttribute("aria-label") || el.getAttribute("title") || "";
+      href = el.getAttribute("href");   // as written in the page (relative), never the full local address
+      var block = el.classList.contains("res-card") ? el : (el.closest("li, p, td, .archive__item") || el);
+      text = cleanText(block);
+      if (href && !/^(javascript|data):/i.test(href)) link = { label: "Open this link", url: href };
+    } else if (kind === "heading") {
+      label = cleanText(el);
+      var parts = [label], n = el.nextElementSibling;
+      while (n && !/^H[1-4]$/.test(n.tagName) && parts.join(" ").length < 460) {
+        if (!n.matches(HIDE_SEL)) parts.push(n.tagName === "FIGURE" ? "" : cleanText(n));
+        n = n.nextElementSibling;
+      }
+      text = parts.filter(Boolean).join(" ");
+      if (el.id) link = { label: "Go to this section", url: "#" + el.id };
+    } else if (el.tagName === "IMG") {
+      text = el.alt || "";
+    } else if (el.tagName === "FIGURE") {
+      var cap = el.querySelector("figcaption"), pic = el.querySelector("img[alt], video[aria-label]");
+      text = (cap && cleanText(cap)) || (pic && (pic.getAttribute("alt") || pic.getAttribute("aria-label"))) || "";
+    } else {
+      text = cleanText(el);
+    }
+    label = label.replace(/\s+/g, " ").trim();
+    if (label.length > 46) label = label.slice(0, 44).replace(/\s+\S*$/, "") + "\u2026";
+    text = trimText(text);
+    if (BLOCKED.test(label)) label = "";
+    if (BLOCKED.test(text)) text = "";
+    return { kind: kind, label: label, text: text, href: href, link: link };
+  }
+
+  function unmark() { if (hint && hint.el) hint.el.classList.remove("dc-hint-target"); }
+  function endHint() {
+    clearTimeout(hintTimer);
+    unmark();
+    hint = null;
+    bubble.classList.remove("is-hint");
+    if (!isOpen()) showTagline();
+  }
+  function scheduleEndHint(ms) { clearTimeout(hintTimer); hintTimer = setTimeout(endHint, ms); }
+  function showHint(el) {
+    if (isOpen() || busy || !document.body.contains(el)) return;
+    var now = Date.now();
+    if (now - lastHintAt < 3500 || (el === lastHintEl && now - lastHintAt < 30000)) return;
+    var ctx = contextOf(el);
+    if (!ctx.label && !ctx.text) return;
+    unmark();
+    hint = { el: el, ctx: ctx };
+    lastHintAt = now; lastHintEl = el;
+    el.classList.add("dc-hint-target");
+    bubble.textContent = ctx.label ? "Ask me about \u201c" + ctx.label + "\u201d" : "Ask me about this";
+    bubble.classList.add("is-hint");
+    bubble.hidden = false;
+    root.classList.remove("is-tucked");
+    wake();
+    doAction("wave");
+    loadData();
+    scheduleEndHint(9000);
+  }
+  function askAboutHint() {
+    var ctx = hint && hint.ctx;
+    endHint();
+    var ready = openPanel(!!ctx);
+    if (!ctx) return;
+    Promise.resolve(ready).then(function () {
+      ask(ctx.label ? "Tell me about \u201c" + ctx.label + "\u201d" : "Tell me about this part of the page", null, ctx);
+    });
+  }
+  bubble.addEventListener("mouseenter", function () { if (hint) clearTimeout(hintTimer); });
+  bubble.addEventListener("mouseleave", function () { if (hint) scheduleEndHint(2500); });
+
+  if (finePointer) {
+    document.addEventListener("mousemove", function (e) {
+      if (e.target && e.target.closest && e.target.closest(".dollchat")) {
+        // on the bubble or the doll: keep the current offer, start nothing new
+        clearTimeout(dwellTimer);
+        dwellEl = null;
+        if (hint) clearTimeout(hintTimer);
+        return;
+      }
+      var t = isOpen() || busy ? null : topicOf(e.target);
+      if (t === dwellEl) return;
+      dwellEl = t;
+      clearTimeout(dwellTimer);
+      if (hint && hint.el !== t) scheduleEndHint(2200);
+      if (t) dwellTimer = setTimeout(function () { showHint(t); }, DWELL_MS);
+    }, { passive: true });
+    ["mousedown", "keydown", "wheel"].forEach(function (ev) {
+      document.addEventListener(ev, function (e) {
+        if (e.target && e.target.closest && e.target.closest(".dollchat")) return;
+        clearTimeout(dwellTimer);
+        dwellEl = null;
+      }, { passive: true });
+    });
+  }
 
   // Say hello: a wave on the first page of a visit, a hop on later pages; the bubble pops in with it.
   var greeted = !!store.get("dc-greeted");
