@@ -388,7 +388,8 @@
     history.push({ r: "u", t: text });
     var typing = addTyping();
     setAction("talk", true);
-    if (AI.mode === "lm" || AI.mode === "legacy") emit("?", 1);
+    holdPose("think");
+    emit("?", 1);
     var t0 = Date.now();
     var res;
     try {
@@ -401,6 +402,7 @@
     await sleep(Math.max(0, minWait - (Date.now() - t0)));
     typing.remove();
     setAction("talk", false);
+    releasePose();
     await addBot(res, true);
 
     if (res.kind === "faq") {
@@ -408,11 +410,12 @@
       lastEntry = res.entry;
       history.push({ r: "b", id: res.entry.id });
       renderChips(suggestionsAfter(res.entry));
-      doAction("nod");
+      answered += 1;
+      doAction(answered === 1 ? "celebrate" : (answered % 2 ? "highfive" : "nod"));
     } else {
       history.push(res.kind === "fallback" ? { r: "b", f: res.hint ? res.hint.id : "" } : { r: "b", m: res.key || res.kind });
       renderChips(lastEntry ? suggestionsAfter(lastEntry) : quickEntries());
-      doAction(res.kind === "msg" ? "wave" : "wiggle");
+      doAction(res.key === "thanks" ? "celebrate" : res.kind === "msg" ? "wave" : "look");
     }
     saveHistory();
     setBusy(false);
@@ -510,9 +513,47 @@
 
   /* ------------------------------------------------- doll moves and bubble */
 
-  var ACTIONS = ["hop", "wiggle", "look", "stretch", "spin", "hum", "nod", "wave"];
-  var actionClasses = ACTIONS.map(function (a) { return "dc-" + a; });
-  var currentAction = null;
+  // Moves: some swap in a pose picture of the doll (images/assistant/pose-<name>.webp) for a moment,
+  // all of them add a motion class from dollchat.css, some send up a small floater.
+  var MOVES = {
+    wave:      { pose: "wave",      motion: "sway",   ms: 1900 },
+    celebrate: { pose: "celebrate", motion: "jump2",  ms: 2000, fx: "spark" },
+    highfive:  { pose: "highfive",  motion: "lean",   ms: 1800, fx: "!" },
+    laugh:     { pose: "laugh",     motion: "shake",  ms: 2000, fx: "ha" },
+    think:     { pose: "think",     motion: "tilt",   ms: 2300, fx: "?" },
+    hop:       { motion: "hop" },
+    stretch:   { motion: "stretch" },
+    look:      { motion: "look" },
+    nod:       { motion: "nod" },
+    spin:      { motion: "spin" },
+    hum:       { motion: "hum", fx: "notes" }
+  };
+  var IDLE_MOVES = ["celebrate", "highfive", "laugh", "wave", "think", "hop", "stretch", "look", "hum"];
+  var motionClasses = Object.keys(MOVES).map(function (k) { return "dc-" + MOVES[k].motion; });
+  var currentMotion = null;
+  var answered = 0;
+
+  var img = body.querySelector("img");
+  var idleSrc = img.getAttribute("src");
+  var poseBase = doll.getAttribute("data-poses") || "";
+  var poseTimer = null;
+  var held = false;
+  function poseSrc(name) { return poseBase + name + ".webp"; }
+  function setPose(name) { img.src = name ? poseSrc(name) : idleSrc; }
+  img.addEventListener("error", function () { if (img.getAttribute("src") !== idleSrc) img.src = idleSrc; });
+  function showPose(name, ms) {
+    if (!poseBase || held) return;
+    clearTimeout(poseTimer);
+    setPose(name);
+    poseTimer = setTimeout(function () { if (!held) setPose(null); }, ms);
+  }
+  function holdPose(name) { if (!poseBase) return; clearTimeout(poseTimer); held = true; setPose(name); }
+  function releasePose() { held = false; setPose(null); }
+  function preloadPoses() {
+    if (!poseBase) return;
+    ["wave", "celebrate", "highfive", "laugh", "think"].forEach(function (n) { var i = new Image(); i.src = poseSrc(n); });
+  }
+  window.addEventListener("load", function () { setTimeout(preloadPoses, 1500); });
 
   function setAction(name, on) {
     if (reduceMotion) return;
@@ -520,20 +561,27 @@
   }
 
   function doAction(name) {
-    if (reduceMotion || doll.classList.contains("dc-talk")) return;
-    actionClasses.forEach(function (c) { doll.classList.remove(c); });
+    var m = MOVES[name];
+    if (!m || doll.classList.contains("dc-talk") || held) return;
+    if (m.pose) showPose(m.pose, m.ms);
+    if (reduceMotion) return;
+    motionClasses.forEach(function (c) { doll.classList.remove(c); });
     void body.offsetWidth; // restart the animation
-    doll.classList.add("dc-" + name);
-    currentAction = name;
-    if (name === "hum") emitNotes();
-    if (name === "wave") emit("!", 1);
+    doll.classList.add("dc-" + m.motion);
+    currentMotion = m.motion;
+    if (m.fx === "notes") emitNotes();
+    else if (m.fx === "spark") emit("", 4, SPARK);
+    else if (m.fx === "ha") emit("ha", 2);
+    else if (m.fx) emit(m.fx, 1);
   }
   body.addEventListener("animationend", function (e) {
-    if (e.target !== body || !currentAction) return;
-    doll.classList.remove("dc-" + currentAction);
-    currentAction = null;
+    if (e.target !== body || !currentMotion) return;
+    doll.classList.remove("dc-" + currentMotion);
+    currentMotion = null;
   });
+  doll.addEventListener("mouseenter", function () { if (!isOpen() && !busy && !sleeping) doAction("wave"); });
 
+  var SPARK = '<svg viewBox="0 0 16 16"><path d="M8 0.8l1.7 5.5 5.5 1.7-5.5 1.7L8 15.2l-1.7-5.5L0.8 8l5.5-1.7z"/></svg>';
   var NOTE = '<svg viewBox="0 0 16 16"><path d="M11 1.5v8.3a2.6 2.6 0 1 1-1.4-2.3V4.2L6 5.1v6.2a2.6 2.6 0 1 1-1.4-2.3V3.4z"/></svg>';
   function emit(text, count, html) {
     if (reduceMotion) return;
@@ -590,7 +638,7 @@
   function idleTick() {
     if (document.hidden || busy || root.classList.contains("is-tucked")) return scheduleIdle();
     if (!isOpen() && Date.now() - lastActivity > 45000) { goSleep(); return; }
-    var choices = ACTIONS.filter(function (a) { return a !== lastIdle && a !== "wave"; });
+    var choices = IDLE_MOVES.filter(function (a) { return a !== lastIdle; });
     var a = choices[Math.floor(Math.random() * choices.length)];
     lastIdle = a;
     doAction(a);
