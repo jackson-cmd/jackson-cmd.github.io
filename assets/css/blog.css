@@ -205,7 +205,6 @@ html[data-theme="dark"] .ad {
 .ad-end p { margin: 0 0 0.5rem; font-size: 0.85rem; }
 .ad-end .ad-end-title { font-weight: 700; font-size: 0.95rem; }
 .ad.ad-still *, .ad.ad-still *::before { transition: none !important; animation: none !important; }
-.paper-link { margin-top: 1.6rem; font-weight: 600; }
 
 /* Blog index: search box and topic filter (apply together with the section tabs) */
 .res-hub.blog-hub { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
