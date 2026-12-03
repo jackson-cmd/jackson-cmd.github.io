@@ -7,8 +7,8 @@ permalink: /blog/trisolaran-minds/
 description: "Liu Cixin's Trisolarans have visible thoughts and cannot lie. Two simulations show what that means for AI agents: an observer predicts a deterministic agent's next action 83.0% of the time after 200 decisions, and 100 agents that share one rule for when to stop stay offline 62.9 steps after a shock, against 24.4 when their rules differ. Includes a playable version of the simulation."
 card_image: /images/blog/trisolaran-minds.jpg
 card_alt: "Preview of the chart: how often an observer predicts an agent's next action, by the number of decisions it has watched, for deterministic, randomized and private-information agents"
-card_text: "Popular fears picture AI as a hidden mind. Liu Cixin's Trisolarans are the opposite: their thoughts are visible and they cannot lie. Two small simulations show that today's AI agents look more like them, and you can play one of them: can your agents survive a Chaotic Era?"
-card_chips: ["2 simulations", "Playable", "Paper PDF"]
+card_text: "Popular fears picture AI as a hidden mind. Liu Cixin's Trisolarans are the opposite: their thoughts are visible and they cannot lie. Two small simulations show that today's AI agents look more like them, and you can play one of them: can your agents survive the Chaotic Eras?"
+card_chips: ["2 simulations", "Playable game", "Paper PDF"]
 ---
 
 Popular fears about AI usually picture a hidden mind that keeps its real plan to itself. Liu Cixin's *The Three-Body Problem* imagines the opposite. Its Trisolarans are far ahead of humans, yet their thoughts are visible to one another and they cannot lie. When their planet enters one of its unpredictable Chaotic Eras, they survive by drying themselves out until the world is stable again.
@@ -29,9 +29,9 @@ Drying out is safe for one Trisolaran, but not for a population that dries out o
 
 When every agent uses the same threshold, a 6-standard-deviation shock stopped all of them in all 300 runs, and fewer than half were working for 62.9 steps on average. The missing agents now cause the stress that keeps them away, so the outage ends only when people have filled the gap. With different thresholds, 29.7% of the agents kept working at the worst point and the outage lasted 24.4 steps. Monocultures fail this way outside AI too. In July 2024, [one faulty security update](https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/) took down about 8.5 million Windows machines at once.
 
-## Play: can your agents survive a Chaotic Era? {#play}
+## Play: can your agents survive the Chaotic Eras? {#play}
 
-Choose how different the agents' stopping rules are and how fast people can step in, then send a shock. Try a moderate shock first. With one shared rule not a single agent stops, so the system looks perfectly safe until a larger shock takes every agent down at once.
+The game below runs the same simulation, and you are in charge. Pick a fleet of 100 agents, then three Chaotic Eras arrive at moments you cannot predict, each stronger than the last. You can wake agents that have dried out, but an agent forced to work through the chaos sometimes makes a mistake, and you can call in people three times. At the end, the game compares your score with the same fleet left on autopilot. Try one model first. The first era is mild and not a single agent stops, so the fleet looks perfectly safe until the second era takes every agent down at once.
 
 <div class="ad" data-ad></div>
 

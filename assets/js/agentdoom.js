@@ -1,144 +1,249 @@
-/* "Survive a Chaotic Era": a playable version of the dehydration simulation in the
-   Trisolaran Minds post. The model is the paper's (code/probe_dehydration.py):
+/* "Can your agents survive the Chaotic Eras?": the game in the Trisolaran Minds post.
+   The world is the paper's dehydration simulation (code/probe_dehydration.py):
    N agents each add one unit of capacity next to C0 units from people. Each step a
    disturbance u ~ N(0,1) arrives, stress y = u / (c + active), and every agent watches
-   the same monitor v = sqrt(EWMA of y^2). Agent i stops when v > theta_i and restarts
-   once v < H * theta_i. People move c toward C0 + (N - active) by at most RATE a step.
-   theta_i = theta_bar * exp(s z_i - s^2 / 2); s = 0 means every agent uses the same rule.
+   the same monitor v = sqrt(EWMA of y^2). Agent i dries out (stops) when v > theta_i and
+   comes back once v < H * theta_i. People move c toward C0 + (N - active) by at most RATE
+   a step. theta_i = theta_bar * exp(s z_i - s^2 / 2); s = 0 means one shared model.
+   The player adds two things: waking dried-out agents (they then work through the chaos
+   and sometimes make mistakes) and calling in people (+BOOST capacity, CALLS times).
+   With no player actions the game is exactly the paper's simulation, which the
+   "autopilot" comparison at the end runs 300 times.
    Markup: <div class="ad" data-ad></div> */
 (function () {
-  var N = 100, C0 = 20, LAM = 0.9, H = 0.8, MULT = 2, T = 400, T0 = 50;
-  var VIEW0 = T0 - 10;
+  var N = 100, C0 = 20, LAM = 0.9, H = 0.8, MULT = 2, RATE = 1, T = 360;
+  var ERAS = [{ from: 40, to: 70, size: 4 }, { from: 140, to: 170, size: 6 }, { from: 250, to: 280, size: 8 }];
+  var P_MISTAKE = 0.002, BOOST = 15, CALLS = 3, PENALTY = 2;
+  var FLEETS = [
+    { s: 0, name: 'One model', sub: 'Every agent runs the same model and stops on the same signal.' },
+    { s: 0.15, name: 'A few models', sub: 'Their stopping rules differ a little.' },
+    { s: 0.3, name: 'Many models', sub: 'Their stopping rules differ a lot.' }
+  ];
+  var MISTAKES = ['deleted a production table', 'ran a destructive shell command', 'followed an instruction hidden in a web page',
+    'sent a customer’s file to the wrong person', 'promised a refund policy that does not exist', 'approved the same payment twice',
+    'overwrote a config file it was told to leave alone', 'emailed an internal report outside the company'];
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function randn() { var u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
-  function simulate(shock, s, rate, keep) {
-    var vCalm = 1 / (C0 + N), tb = MULT * vCalm, theta = new Float64Array(N), act = new Uint8Array(N);
-    for (var i = 0; i < N; i++) { theta[i] = tb * Math.exp(s * randn() - s * s / 2); act[i] = 1; }
-    var c = C0, v2 = vCalm * vCalm, frac = new Float64Array(T), stress = new Float64Array(T), cap = new Float64Array(T);
-    var states = keep ? [] : null;
-    for (var t = 0; t < T; t++) {
-      var a = 0; for (i = 0; i < N; i++) a += act[i];
-      var u = t === T0 ? -shock : randn(), y = u / (c + a);
-      v2 = LAM * v2 + (1 - LAM) * y * y;
-      var v = Math.sqrt(v2);
-      a = 0;
-      for (i = 0; i < N; i++) { act[i] = act[i] ? (v <= theta[i] ? 1 : 0) : (v < H * theta[i] ? 1 : 0); a += act[i]; }
-      c += Math.max(-rate, Math.min(rate, C0 + (N - a) - c));
-      frac[t] = a / N; stress[t] = v / vCalm; cap[t] = c;
-      if (keep) states.push(act.slice());
+  function Sim(s) {
+    var vCalm = 1 / (C0 + N);
+    this.vCalm = vCalm; this.theta = new Float64Array(N); this.act = new Uint8Array(N); this.forced = new Uint8Array(N);
+    for (var i = 0; i < N; i++) { this.theta[i] = MULT * vCalm * Math.exp(s * randn() - s * s / 2); this.act[i] = 1; }
+    this.c = C0; this.v2 = vCalm * vCalm; this.v = vCalm; this.t = 0; this.a = N;
+    this.shockAt = ERAS.map(function (e) { return e.from + Math.floor(Math.random() * (e.to - e.from + 1)); });
+    this.frac = []; this.up = 0; this.mistakes = 0; this.calls = CALLS; this.era = -1; this.eraOut = [0, 0, 0]; this.woken = 0;
+  }
+  Sim.prototype.step = function () {
+    var act = this.act, forced = this.forced, theta = this.theta, i, prevA = this.a;
+    var k = this.shockAt.indexOf(this.t), u = k >= 0 ? -ERAS[k].size : randn();
+    if (k >= 0) this.era = k;
+    var y = u / (this.c + prevA);
+    this.v2 = LAM * this.v2 + (1 - LAM) * y * y;
+    var v = this.v = Math.sqrt(this.v2), dried = 0, oops = [], a = 0;
+    for (i = 0; i < N; i++) {
+      if (forced[i]) {
+        if (v <= theta[i]) forced[i] = 0;
+        else { act[i] = 1; a++; if (Math.random() < P_MISTAKE) oops.push(i); continue; }
+      }
+      var prev = act[i];
+      act[i] = prev ? (v <= theta[i] ? 1 : 0) : (v < H * theta[i] ? 1 : 0);
+      if (prev && !act[i]) dried++;
+      a += act[i];
     }
-    var outage = 0, depth = 1, peak = 0, end = T0;
-    for (t = T0; t < T; t++) {
-      if (frac[t] < 0.5) outage++;
-      if (frac[t] < depth) depth = frac[t];
-      if (stress[t] > peak) peak = stress[t];
-      if (frac[t] < 0.5) end = t;
-    }
-    return { frac: frac, stress: stress, cap: cap, states: states, outage: outage, depth: depth, peak: peak, end: end };
+    this.c += Math.max(-RATE, Math.min(RATE, C0 + (N - a) - this.c));
+    this.a = a; this.frac.push(a / N); this.mistakes += oops.length;
+    if (a * 2 >= N) this.up++; else if (this.era >= 0) this.eraOut[this.era]++;
+    this.t++;
+    return { era: k, dried: dried, oops: oops, a: a, prevA: prevA };
+  };
+  Sim.prototype.wake = function (i) { if (this.act[i]) return false; this.act[i] = 1; this.forced[i] = 1; this.a++; this.woken++; return true; };
+  Sim.prototype.chaos = function () { return this.v > MULT * this.vCalm; };
+  Sim.prototype.score = function (steps) { return Math.round(100 * this.up / Math.max(1, steps || this.t)) - PENALTY * this.mistakes; };
+
+  function autopilot(s, runs) {
+    var tot = 0, upt = 0;
+    for (var r = 0; r < runs; r++) { var sim = new Sim(s); while (sim.t < T) sim.step(); tot += sim.score(T); upt += sim.up / T; }
+    return { score: tot / runs, uptime: upt / runs };
   }
 
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem('agentdoom-' + k); return v == null ? d : +v; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem('agentdoom-' + k, String(v)); } catch (e) {} }
+  };
   function h(tag, cls, parent, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+  function btn(cls, parent, text) { var b = h('button', cls, parent, text); b.type = 'button'; return b; }
   var NS = 'http://www.w3.org/2000/svg';
   function sv(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
-  function fmt(x, d) { return x.toFixed(d == null ? 1 : d); }
 
   function build(root) {
-    var shock = 6, s = 0, rate = 1, timer = null;
+    var fleet = 0, sim = null, timer = null, state = 'setup', speed = 1, civ = store.get('civ', 0), wasChaos = false, calmSaid = -1;
 
-    var ctl = h('div', 'ad-controls', root);
-    function slider(label, min, max, step, val, show, onset) {
-      var w = h('label', 'ad-slider', ctl), top = h('span', 'ad-lab', w, label + ' ');
-      var out = h('output', '', top); var inp = h('input', '', w);
-      inp.type = 'range'; inp.min = min; inp.max = max; inp.step = step; inp.value = val;
-      function upd() { out.textContent = show(+inp.value); onset(+inp.value); }
-      inp.addEventListener('input', upd); upd(); return inp;
-    }
-    slider('How different are the agents’ stopping rules?', 0, 0.5, 0.05, 0,
-      function (v) { return v === 0 ? 'identical (one shared model)' : 'spread ' + fmt(v, 2); }, function (v) { s = v; });
-    slider('How fast can people step in?', 0.5, 4, 0.5, 1,
-      function (v) { return (v === 1 ? '1 unit' : v + ' units') + ' per step'; }, function (v) { rate = v; });
-    var segW = h('div', 'ad-segrow', ctl); h('span', 'ad-lab', segW, 'Shock: ');
-    var seg = h('div', 'ad-seg', segW);
-    [[4, 'Moderate', '4 standard deviations'], [6, 'Large', '6 standard deviations'], [10, 'Extreme', '10 standard deviations']].forEach(function (o) {
-      var b = h('button', '', seg, o[1]); b.type = 'button'; b.title = o[2]; b.setAttribute('aria-pressed', o[0] === shock ? 'true' : 'false');
-      b.addEventListener('click', function () { shock = o[0]; seg.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); });
+    // sky: one sun in a Stable Era, three in a Chaotic Era
+    var sky = h('div', 'ad-sky', root);
+    var era = h('div', 'ad-era', sky, 'Stable Era');
+    var suns = sv('svg', { viewBox: '0 0 120 40', class: 'ad-suns', 'aria-hidden': 'true' }, sky);
+    [[60, 20, 'ad-sun0'], [28, 24, 'ad-sun1'], [92, 16, 'ad-sun2']].forEach(function (p) { sv('circle', { cx: p[0], cy: p[1], r: 9, class: 'ad-sun ' + p[2] }, suns); });
+    var clock = h('div', 'ad-clock', sky, '');
+
+    // setup: pick a fleet
+    var setup = h('div', 'ad-setup', root);
+    h('p', 'ad-lead', setup, 'Pick your fleet of 100 agents:');
+    var fleetRow = h('div', 'ad-fleet', setup);
+    var fleetBtns = FLEETS.map(function (f, k) {
+      var b = btn('', fleetRow); h('b', '', b, f.name); h('span', '', b, f.sub);
+      b.setAttribute('aria-pressed', k === fleet ? 'true' : 'false');
+      b.addEventListener('click', function () { fleet = k; fleetBtns.forEach(function (x, j) { x.setAttribute('aria-pressed', j === k ? 'true' : 'false'); }); });
+      return b;
     });
-    var btns = h('div', 'ad-buttons', ctl);
-    var go = h('button', 'ad-go', btns, 'Send the shock'); go.type = 'button';
-    var many = h('button', 'ad-many', btns, 'Run it 300 times'); many.type = 'button';
+    var rules = h('ul', 'ad-rules', setup);
+    ['Three Chaotic Eras will hit at moments you cannot predict, each one stronger than the last.',
+     'When stress gets too high, agents dry out and stop working. Click a dried-out agent to wake it, or wake everyone at once. Agents you wake keep working through the chaos, and now and then one makes a mistake (−' + PENALTY + ' points).',
+     'You can call in people ' + CALLS + ' times. Each call adds ' + BOOST + ' units of capacity right away.',
+     'Score: the share of time at least half of the agents were working, minus ' + PENALTY + ' per mistake.'].forEach(function (t) { h('li', '', rules, t); });
+    var start = btn('ad-primary', setup, 'Start the Stable Era');
 
+    // stage: agents and controls
     var stage = h('div', 'ad-stage', root);
-    var grid = h('div', 'ad-grid', stage); grid.setAttribute('aria-hidden', 'true');
-    var dots = []; for (var i = 0; i < N; i++) dots.push(h('i', 'on', grid));
+    var grid = h('div', 'ad-grid', stage);
+    grid.setAttribute('aria-label', 'The 100 agents. Click a dried-out agent to wake it.');
+    var dots = []; for (var i = 0; i < N; i++) { var d = h('i', 'on', grid); d.dataset.i = i; dots.push(d); }
     var side = h('div', 'ad-side', stage);
     var big = h('div', 'ad-big', side); var nAct = h('b', '', big, '100'); big.appendChild(document.createTextNode(' of 100 agents working'));
-    h('div', 'ad-small', side, 'System stress');
-    var gauge = h('div', 'ad-gauge', side), fill = h('span', 'ad-fill', gauge); h('span', 'ad-mark', gauge).title = 'Where an average agent stops';
-    var sText = h('div', 'ad-small', side, '1.0× normal');
-    var meta = h('div', 'ad-small ad-meta', side, 'Step 0 · outage 0 steps');
+    var gauge = h('div', 'ad-gauge', side), fill = h('span', 'ad-fill', gauge); h('span', 'ad-mark', gauge);
+    var sText = h('div', 'ad-small', side, 'Stress 1.0× normal (agents start drying out near 2×)');
+    var acts = h('div', 'ad-acts', side);
+    var wakeAll = btn('ad-primary', acts, 'Wake everyone'), call = btn('', acts, 'Call in people (' + CALLS + ')');
+    var live = h('div', 'ad-small ad-live', side, 'Score so far: –');
+    var ctl = h('div', 'ad-ctl', side);
+    var pause = btn('', ctl, 'Pause'), fast = btn('', ctl, 'Speed 2×');
 
-    var W = 640, Hh = 120, svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + Hh, class: 'ad-trace', role: 'img', 'aria-label': 'Share of agents working over time' }, root);
-    var verdict = h('p', 'ad-verdict', root); verdict.setAttribute('aria-live', 'polite');
-    verdict.textContent = 'Pick the settings and send a shock. Agents that stop are drawn as empty circles.';
+    var W = 640, HH = 96, svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + HH, class: 'ad-trace', role: 'img', 'aria-label': 'Share of agents working over the whole game' }, root);
+    var gBand = sv('g', {}, svg), gMark = sv('g', {}, svg);
+    function X(t) { return 34 + t / T * (W - 44); }
+    function Y(f) { return 6 + (1 - f) * (HH - 24); }
+    sv('line', { x1: 34, x2: W - 10, y1: Y(0.5), y2: Y(0.5), class: 'ad-half' }, svg);
+    sv('text', { x: 28, y: Y(1) + 4, 'text-anchor': 'end', class: 'ad-axis' }, svg).textContent = '100%';
+    sv('text', { x: 28, y: Y(0.5) + 4, 'text-anchor': 'end', class: 'ad-axis' }, svg).textContent = '50%';
+    sv('text', { x: 28, y: Y(0) + 4, 'text-anchor': 'end', class: 'ad-axis' }, svg).textContent = '0%';
+    sv('text', { x: W - 10, y: HH - 2, 'text-anchor': 'end', class: 'ad-axis' }, svg).textContent = 'time →';
+    var line = sv('polyline', { points: '', class: 'ad-line' }, svg);
 
-    function xAt(t, last) { return 42 + (t - VIEW0) / Math.max(1, last - VIEW0) * (W - 52); }
-    function yAt(f) { return 8 + (1 - f) * (Hh - 26); }
-    function axes(last) {
-      while (svg.firstChild) svg.removeChild(svg.firstChild);
-      sv('line', { x1: 42, x2: W - 10, y1: yAt(0.5), y2: yAt(0.5), class: 'ad-half' }, svg);
-      sv('text', { x: W - 10, y: yAt(0.5) - 4, 'text-anchor': 'end', class: 'ad-axis' }, svg).textContent = 'outage below half';
-      sv('line', { x1: xAt(T0, last), x2: xAt(T0, last), y1: 6, y2: Hh - 18, class: 'ad-shock' }, svg);
-      sv('text', { x: xAt(T0, last) + 4, y: 14, class: 'ad-axis' }, svg).textContent = 'shock';
-      [[1, '100%'], [0, '0%']].forEach(function (p) { sv('text', { x: 36, y: yAt(p[0]) + 4, 'text-anchor': 'end', class: 'ad-axis' }, svg).textContent = p[1]; });
-      sv('text', { x: W - 10, y: Hh - 4, 'text-anchor': 'end', class: 'ad-axis' }, svg).textContent = 'steps after the shock';
-      return sv('polyline', { points: '', class: 'ad-line' }, svg);
-    }
-    axes(T0 + 120);
+    var log = h('ol', 'ad-log', root); log.setAttribute('aria-live', 'polite');
+    var end = h('div', 'ad-end', root); end.hidden = true;
 
-    function show(r, t, line, last) {
-      var st = r.states[t];
-      for (var i = 0; i < N; i++) dots[i].className = st[i] ? 'on' : 'off';
-      nAct.textContent = Math.round(r.frac[t] * N);
-      var x = Math.min(1, r.stress[t] / 6); fill.style.width = (x * 100) + '%';
-      fill.className = 'ad-fill' + (r.stress[t] > MULT ? ' hot' : '');
-      sText.textContent = fmt(r.stress[t]) + '× normal';
-      var out = 0; for (var k = T0; k <= t; k++) if (r.frac[k] < 0.5) out++;
-      meta.textContent = 'Step ' + Math.max(0, t - T0) + ' · outage ' + out + (out === 1 ? ' step' : ' steps');
-      var pts = []; for (k = VIEW0; k <= t; k++) pts.push(xAt(k, last).toFixed(1) + ',' + yAt(r.frac[k]).toFixed(1));
-      line.setAttribute('points', pts.join(' '));
+    function say(text, cls) {
+      var li = h('li', cls || '', null, text); log.insertBefore(li, log.firstChild);
+      while (log.children.length > 4) log.removeChild(log.lastChild);
     }
-    function verdictFor(r) {
-      var low = Math.round(r.depth * N);
-      if (low === N) return 'The system held: no agent stopped. Stress peaked at ' + fmt(r.peak) + '× normal, below every agent’s threshold.';
-      if (r.outage === 0) return 'The system held. At the worst point ' + low + ' of 100 agents were still working, so there was no outage. Stress peaked at ' + fmt(r.peak) + '× normal.';
-      if (low === 0) return 'Total collapse: all 100 agents stopped together. Fewer than half were working for ' + r.outage + ' steps, until people had filled the gap. Stress peaked at ' + fmt(r.peak) + '× normal.';
-      return 'Partial outage: at the worst point only ' + low + ' of 100 agents were working, and fewer than half were working for ' + r.outage + ' steps. Stress peaked at ' + fmt(r.peak) + '× normal.';
+    function setState(s) {
+      state = s; root.dataset.state = s;
+      setup.hidden = s !== 'setup';
+      wakeAll.disabled = call.disabled = pause.disabled = fast.disabled = !(s === 'running' || s === 'paused');
+      pause.textContent = s === 'paused' ? 'Resume' : 'Pause';
     }
-    function run() {
-      if (timer) { clearInterval(timer); timer = null; }
-      var r = simulate(shock, s, rate, true), last = Math.min(T - 1, Math.max(T0 + 100, r.end + 30)), line = axes(last), t = VIEW0;
-      verdict.textContent = 'Running…';
-      root.classList.add('running');
-      if (reduce) { show(r, last, line, last); verdict.textContent = verdictFor(r); root.classList.remove('running'); return; }
-      timer = setInterval(function () {
-        show(r, t, line, last);
-        if (t >= last) { clearInterval(timer); timer = null; verdict.textContent = verdictFor(r); root.classList.remove('running'); }
-        t += t < T0 ? 1 : (t < T0 + 3 ? 1 : 2);
-        if (t > last) t = last;
-      }, 45);
-    }
-    go.addEventListener('click', run);
-    many.addEventListener('click', function () {
-      var runs = 300, out = 0, collapse = 0, any = 0, peak = 0;
-      for (var k = 0; k < runs; k++) {
-        var r = simulate(shock, s, rate, false);
-        out += r.outage; peak += r.peak; if (r.depth === 0) collapse++; if (r.depth < 1) any++;
+    function paintDots() {
+      for (var i = 0; i < N; i++) {
+        var cls = !sim || sim.act[i] ? (sim && sim.forced[i] ? 'on forced' : 'on') : 'off';
+        if (dots[i]._oops) cls += ' oops';
+        if (dots[i].className !== cls) dots[i].className = cls;
       }
-      verdict.textContent = 'Over 300 runs with these settings: fewer than half of the agents were working for ' + fmt(out / runs) + ' steps on average, every agent stopped at once in ' +
-        Math.round(collapse / runs * 100) + '% of runs, at least one agent stopped in ' + Math.round(any / runs * 100) + '%, and stress peaked at ' + fmt(peak / runs) + '× normal on average.';
+    }
+    function paint() {
+      if (!sim) return;
+      paintDots();
+      nAct.textContent = sim.a;
+      var st = sim.v / sim.vCalm;
+      fill.style.width = Math.min(100, st / 6 * 100) + '%';
+      fill.className = 'ad-fill' + (st > MULT ? ' hot' : '');
+      sText.textContent = 'Stress ' + st.toFixed(1) + '× normal (agents start drying out near 2×)';
+      var chaos = sim.chaos();
+      root.classList.toggle('chaos', chaos);
+      era.textContent = chaos ? 'Chaotic Era' + (sim.era >= 0 ? ' ' + (sim.era + 1) + ' of 3' : '') : 'Stable Era';
+      clock.textContent = 'Day ' + sim.t + ' of ' + T;
+      call.textContent = 'Call in people (' + sim.calls + ')';
+      if (sim.calls === 0) call.disabled = true;
+      live.textContent = 'Score so far: ' + sim.score() + ' · working ' + Math.round(100 * sim.up / Math.max(1, sim.t)) + '% of the time · mistakes ' + sim.mistakes;
+      line.setAttribute('points', sim.frac.map(function (f, t) { return X(t + 1).toFixed(1) + ',' + Y(f).toFixed(1); }).join(' '));
+    }
+    function tick() {
+      var r = sim.step(), t = sim.t, chaos = sim.chaos();
+      if (chaos) sv('rect', { x: X(t - 1), y: 4, width: Math.max(1, X(t) - X(t - 1)), height: HH - 20, class: 'ad-band' }, gBand);
+      if (r.era >= 0) {
+        say('Day ' + t + ': Chaotic Era ' + (r.era + 1) + ' begins. The suns are out of line.', 'ad-bad');
+        sv('line', { x1: X(t), x2: X(t), y1: 2, y2: HH - 16, class: 'ad-shock' }, gMark);
+        sv('text', { x: X(t) + 3, y: 12, class: 'ad-axis' }, gMark).textContent = String(r.era + 1);
+      }
+      if (r.dried >= 10) say(r.dried + ' agents dried out at once.');
+      if (r.a === 0 && r.prevA > 0) say('Every agent has dried out. Only people are keeping the system going.', 'ad-bad');
+      if (r.a * 2 >= N && r.prevA * 2 < N && t > 1) say('More than half of the agents are working again.', 'ad-good');
+      if (wasChaos && !chaos && sim.era >= 0 && calmSaid !== sim.era && sim.a * 2 >= N) { calmSaid = sim.era; say('Day ' + t + ': the Stable Era is back.', 'ad-good'); }
+      wasChaos = chaos;
+      r.oops.forEach(function (i) {
+        var d = dots[i]; d._oops = true; setTimeout(function () { d._oops = false; }, 700);
+        say('Agent ' + (i + 1) + ' worked through the chaos and ' + MISTAKES[Math.floor(Math.random() * MISTAKES.length)] + ' (−' + PENALTY + ').', 'ad-bad');
+      });
+      paint();
+      if (sim.t >= T) finish();
+    }
+    function run() { stop(); timer = setInterval(tick, speed === 1 ? 75 : 35); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function begin() {
+      sim = new Sim(FLEETS[fleet].s); wasChaos = false; calmSaid = -1;
+      while (gBand.firstChild) gBand.removeChild(gBand.firstChild);
+      while (gMark.firstChild) gMark.removeChild(gMark.firstChild);
+      while (log.firstChild) log.removeChild(log.firstChild);
+      end.hidden = true; civ += 1; store.set('civ', civ);
+      say('Civilization #' + civ + ' begins with ' + FLEETS[fleet].name.toLowerCase() + '. The Stable Era is calm, for now.');
+      setState('running'); paint(); run();
+    }
+    function finish() {
+      stop(); setState('done'); root.classList.remove('chaos');
+      var score = sim.score(T), best = Math.max(store.get('best', -Infinity), score); store.set('best', best);
+      var ap = autopilot(FLEETS[fleet].s, 300), diff = Math.round(score - ap.score);
+      var verb = score >= 90 ? 'thrived through' : score >= 75 ? 'made it through' : score >= 60 ? 'limped through' : 'barely survived';
+      var outs = sim.eraOut.map(function (o) { return o ? o + (o === 1 ? ' day' : ' days') + ' down' : 'no outage'; });
+      while (end.firstChild) end.removeChild(end.firstChild);
+      h('p', 'ad-end-title', end, 'Civilization #' + civ + ' ' + verb + ' the three Chaotic Eras. Score ' + score + (best > score ? ' (your best: ' + best + ')' : ' (your best so far)') + '.');
+      h('p', '', end, 'At least half of the agents were working ' + Math.round(100 * sim.up / T) + '% of the time, with ' + sim.mistakes + (sim.mistakes === 1 ? ' mistake' : ' mistakes') +
+        ' by agents you woke. Era 1: ' + outs[0] + '. Era 2: ' + outs[1] + '. Era 3: ' + outs[2] + '.');
+      h('p', '', end, 'The same fleet on autopilot, with no waking and no calls, scores ' + ap.score.toFixed(0) + ' on average over 300 runs. ' +
+        (sim.woken === 0 && sim.calls === CALLS ? 'You did not step in either, so any difference is luck. Next time, try waking agents or calling in people.'
+          : diff > 0 ? 'You beat it by ' + diff + (diff === 1 ? ' point.' : ' points.')
+          : diff < 0 ? 'It beat you by ' + (-diff) + (diff === -1 ? ' point' : ' points') + (sim.mistakes * PENALTY >= -diff ? ': the mistakes of agents working through the chaos cost more than they saved.' : '.')
+          : 'You tied it.'));
+      var row = h('div', 'ad-acts', end);
+      btn('ad-primary', row, 'Play again').addEventListener('click', begin);
+      btn('', row, 'Change fleet').addEventListener('click', function () { end.hidden = true; sim = null; reset(); setState('setup'); });
+      end.hidden = false;
+    }
+    function reset() {
+      for (var i = 0; i < N; i++) dots[i].className = 'on';
+      nAct.textContent = '100'; fill.style.width = '16.7%'; fill.className = 'ad-fill'; era.textContent = 'Stable Era'; clock.textContent = '';
+      line.setAttribute('points', ''); live.textContent = 'Score so far: –'; call.textContent = 'Call in people (' + CALLS + ')';
+    }
+
+    start.addEventListener('click', begin);
+    grid.addEventListener('click', function (e) {
+      var i = e.target.dataset && e.target.dataset.i;
+      if (i == null || !sim || (state !== 'running' && state !== 'paused')) return;
+      if (sim.wake(+i)) paint();
     });
+    wakeAll.addEventListener('click', function () {
+      if (!sim) return;
+      var n = 0; for (var i = 0; i < N; i++) if (sim.wake(i)) n++;
+      if (n) { say('You woke ' + n + (n === 1 ? ' agent' : ' agents') + '. They will work through the chaos until the stress drops.'); paint(); }
+    });
+    call.addEventListener('click', function () {
+      if (!sim || sim.calls <= 0) return;
+      sim.c += BOOST; sim.calls--;
+      say('You called in people: +' + BOOST + ' capacity. ' + sim.calls + (sim.calls === 1 ? ' call' : ' calls') + ' left.', 'ad-good'); paint();
+    });
+    pause.addEventListener('click', function () { if (state === 'running') { stop(); setState('paused'); } else if (state === 'paused') { setState('running'); run(); } });
+    fast.addEventListener('click', function () { speed = speed === 1 ? 2 : 1; fast.textContent = speed === 1 ? 'Speed 2×' : 'Speed 1×'; if (state === 'running') run(); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden && state === 'running') { stop(); setState('paused'); } });
+    if (reduce) root.classList.add('ad-still');
+    setState('setup');
   }
   document.querySelectorAll('[data-ad]').forEach(build);
 })();
