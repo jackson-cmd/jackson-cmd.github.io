@@ -9,8 +9,8 @@
   overflow: hidden;
   border-radius: 50%;
   clip-path: ellipse(50% 50% at 50% 50%);
-  height: 0;
-  padding-bottom: 133.333%;   /* 3:4 box; works in every browser, unlike aspect-ratio with percentage heights inside */
+  width: 56px;
+  height: 75px;
   cursor: pointer;
   touch-action: pan-y;
 }
@@ -24,10 +24,10 @@
   transition: transform 0.45s cubic-bezier(0.4, 0.1, 0.2, 1);
 }
 .author__avatar .avatar-carousel__slide {
-  flex: 0 0 100%;
-  width: 100%;
+  flex: 0 0 auto;
+  width: 56px;          /* fixed pixel boxes: Safari on iPhone does not size the slides from percentage heights */
   max-width: none;
-  height: 100%;
+  height: 75px;
   object-fit: cover;
   padding: 0;
   border: 0;
@@ -40,6 +40,8 @@
 
 @media (min-width: 925px) {
   .avatar-carousel { width: 175px; max-width: 100%; }
+  .avatar-carousel__viewport { width: 163px; height: 217px; }          /* 175 minus the frame's padding and border, 3:4 */
+  .author__avatar .avatar-carousel__slide { width: 163px; height: 217px; }
   .avatar-carousel__frame {
     padding: 5px;
     border: 1px solid var(--global-border-color);
