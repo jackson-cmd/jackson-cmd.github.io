@@ -1,0 +1,319 @@
+# Questions and fixed answers for the help-desk doll in the bottom-right corner (assets/js/dollchat.js).
+#
+# Every answer must restate something the site already says (About, Research, Publications, Teaching,
+# Service, Resources, Blog). Do not add facts that are not on the site.
+# The doll shows the answer text exactly as written here. The visitor's browser AI, when there is one,
+# only picks which entry fits; it never writes the reply.
+#
+# Fields
+#   id        short unique name (the browser AI answers with this)
+#   q         the question as shown on a quick-question button
+#   also      other ways people ask it (used by the browser AI and by keyword matching)
+#   keywords  words that point to this entry when there is no browser AI
+#   a         the fixed answer (plain text; paragraphs separated by a blank line)
+#   links     pages to open next: label + url
+#   quick     true = offered as a button when the chat opens (keep it to about six)
+
+# Fixed lines the doll says outside the FAQ.
+messages:
+  name: "Mengxiao's doll"
+  greeting: "Hi! I'm Mengxiao's doll. Ask me anything about this site."
+  welcome: "Hi, I'm Mengxiao's doll. I answer questions about Mengxiao's research, papers, teaching and this site. Pick a question below or type your own."
+  hello: "Hi! Ask me about Mengxiao's research, papers, teaching, service, resources or blog."
+  thanks: "You're welcome. Anything else?"
+  bye: "Bye, and thanks for visiting."
+  fallback: "Sorry, I don't have an answer for that. I only answer questions about Mengxiao and this site. This page may help:"
+  footnote: "Fixed answers from this site. Nothing you type leaves your browser."
+
+faq:
+- id: who
+  quick: true
+  q: "Who is Mengxiao Wang?"
+  also:
+    - "Tell me about Mengxiao"
+    - "Who runs this site?"
+    - "Who is the advisor?"
+    - "Which lab is Mengxiao in?"
+  keywords: [who, bio, biography, advisor, adviser, saxena, lab, spies, phd, student]
+  a: "Mengxiao Wang is a Ph.D. student in Computer Science at Texas A&M University, advised by Prof. Nitesh Saxena in the SPIES Lab. The research is on the security of LLM agents that act with real authority."
+  links:
+    - { label: "About", url: "/" }
+    - { label: "Research", url: "/research/" }
+
+- id: research
+  quick: true
+  q: "What is the research about?"
+  also:
+    - "What does Mengxiao work on?"
+    - "What are the research interests?"
+    - "What is agentic security?"
+  keywords: [research, work, interest, interests, topic, agentic, agent, agents, security, focus, study]
+  a: "The security of LLM agents that act with real authority: agents that delete files, move money, and place trades for their users. The current work covers three kinds of agents: rogue AI agents (ROGUE-AI), LLM trading agents (Fake News, Real Crashes; Trading Agents or Market Crashers?), and options-trading agents (Unbounded Losses, Unchecked Inputs)."
+  links:
+    - { label: "Research", url: "/research/" }
+
+- id: rogue-ai
+  quick: true
+  q: "What is ROGUE-AI?"
+  also:
+    - "Tell me about the rogue AI agents paper"
+    - "Replication of Agentic Security Events"
+    - "How do you replicate rogue AI incidents?"
+  keywords: [rogue, rogue-ai, replication, replicate, incident, incidents, replit, database, framework]
+  a: "ROGUE-AI (Replication of Agentic Security Events: Audit and Investigation) is a multi-agent framework that replicates reported rogue AI agent incidents offline. Each replication comes with a matched control that lacks only the blamed cause, so running agents on both shows whether that cause produces the harm. ROGUE-AI reproduces the reported harm in 89% of its 108 attempted replications."
+  links:
+    - { label: "ROGUE-AI paper page", url: "/publication/2026-11-rogue-ai" }
+
+- id: why-rogue
+  q: "Why do AI agents go rogue?"
+  also:
+    - "Do rogue agents need an attacker?"
+    - "What causes AI agents to cause harm?"
+  keywords: [why, cause, causes, attacker, harm, mistake, hazard, rogue]
+  a: "In the ROGUE-AI replications, mostly without any attacker. Of the 72 incidents with real-world harm, 62 had no attacker behind them; the agent followed its task and missed an ordinary hazard, such as a database shared with the live site. Agents built on five current GPT, Claude, Gemini and DeepSeek models made the reported mistake in 18% to 33% of runs, against at most 1% without the blamed cause."
+  links:
+    - { label: "ROGUE-AI paper page", url: "/publication/2026-11-rogue-ai" }
+
+- id: rogue-defense
+  q: "Do prompt-injection defenses stop rogue AI agents?"
+  also:
+    - "How do you stop rogue agents?"
+    - "What defense works against rogue AI agents?"
+  keywords: [defense, defenses, defend, stop, prevent, warning, injection, protect]
+  a: "Not in these incidents. Prompt-injection defenses look for injected instructions, and the replications without an attacker contain none. What helped was a warning after each tool output that names the hazard and its consequence, which lowered harm for all five models."
+  links:
+    - { label: "ROGUE-AI paper page", url: "/publication/2026-11-rogue-ai" }
+
+- id: fake-news
+  q: "What is Fake News, Real Crashes about?"
+  also:
+    - "Can fake news fool trading agents?"
+    - "What is information injection?"
+    - "Tell me about the fake news attack on trading agents"
+  keywords: [fake, news, crash, crashes, information, injection, headline, breaking, trading]
+  a: "It studies information injection: instead of attacking the model's instructions, the attacker plants false evidence in the news an LLM trading agent trusts. Across about 10,000 decisions on 15 U.S. stocks, fabricated news reached a 62% attack success rate where prompt injection reached 14%. Credibility cues such as a named source or a \"BREAKING\" tag, not the false claim itself, decided whether a fake post worked."
+  links:
+    - { label: "Paper page", url: "/publication/2026-10-fake-news-real-crashes" }
+
+- id: market-crashers
+  q: "What is Trading Agents or Market Crashers? about?"
+  also:
+    - "Can trading agents crash the market?"
+    - "Which academic trading agents are safe?"
+    - "What is FARSIGHT?"
+  keywords: [market, crashers, crasher, academic, flash, stop-loss, farsight, simulated, emulex, halt]
+  a: "It rates 15 academic LLM trading-agent designs on robustness to market stress and on security, and checks the ratings against released code. None of the 7 code releases enforces a stop-loss or position limit outside the LLM. In a simulated market driven by these decisions, one fake headline crashed the market in every run with 400 agents, while automatic halts and hard loss limits outside the model removed the crash."
+  links:
+    - { label: "Paper page", url: "/publication/2026-09-trading-agents-market-crashers" }
+
+- id: options-agents
+  q: "What is Unbounded Losses, Unchecked Inputs about?"
+  also:
+    - "Are options-trading agents safe?"
+    - "Tell me about the options agents measurement"
+  keywords: [options, option, unbounded, losses, unchecked, inputs, broker, brokers, strike, expiry, safeguards]
+  a: "It is the first measurement of the LLM options-trading agents that brokers and developers ship. Of 26 systems scored on 18 safeguards, 13 can reach unbounded loss, including 6 of the 8 broker interfaces, and none authenticates its text sources or cross-checks market data. Options agents therefore need loss limits enforced at the order boundary, not inside the model."
+  links:
+    - { label: "Paper page", url: "/publication/2026-10-options-trading-agents" }
+
+- id: keep-safe
+  q: "What keeps AI agents safe?"
+  also:
+    - "What is the common lesson of the research?"
+    - "How should agents be protected?"
+  keywords: [safe, safety, lesson, common, thread, protection, protections, guard, harness]
+  a: "Across the three lines of work, agents fail on ordinary inputs, not only on clever attacks, and the protections that work sit around the model rather than inside it: hazard warnings in the harness, halts and loss limits outside the LLM, and checks at the point where an order or a destructive action leaves the agent."
+  links:
+    - { label: "Research", url: "/research/" }
+
+- id: earlier-work
+  q: "What did Mengxiao work on before agents?"
+  also:
+    - "Earlier work"
+    - "Progressive Web Apps research"
+    - "What is PromptSleuth?"
+    - "ENS homoglyph attacks"
+  keywords: [earlier, before, pwa, progressive, web, browser, ens, homoglyph, promptsleuth, guardianpwa, dsn, www]
+  a: "Web and browser security and prompt injection: the permission systems of Progressive Web Apps (DSN 2026), securing the PWA installation lifecycle (GuardianPWA), homoglyph attacks that exploit inconsistent ENS name normalization (WWW 2025), and detecting prompt injection by the intent of the injected task (PromptSleuth)."
+  links:
+    - { label: "Publications", url: "/publications/" }
+
+- id: publications
+  quick: true
+  q: "Where can I find the papers?"
+  also:
+    - "List of publications"
+    - "Where can I read the papers?"
+    - "Google Scholar"
+    - "Can I get the BibTeX?"
+  keywords: [paper, papers, publication, publications, pdf, arxiv, scholar, bibtex, cite, citation, read]
+  a: "All papers are on the Publications page, with arXiv, DOI and BibTeX links. They are also on Google Scholar."
+  links:
+    - { label: "Publications", url: "/publications/" }
+    - { label: "Google Scholar", url: "https://scholar.google.com/citations?user=wAQ5cpIAAAAJ&hl=en" }
+
+- id: education
+  q: "Where did Mengxiao study?"
+  also:
+    - "Education"
+    - "Which universities?"
+    - "Carnegie Mellon"
+    - "University of Minnesota"
+  keywords: [study, studied, education, degree, school, university, cmu, carnegie, mellon, minnesota, masters, bachelor, cylab]
+  a: "Ph.D. in Computer Science at Texas A&M University (in progress). Before that, an M.S. in Electrical and Computer Engineering from Carnegie Mellon University, with work in CyLab on TypeScript taint analysis and vulnerability discovery across the npm ecosystem, and a B.A. in Computer Science with a Minor in Statistics from the University of Minnesota, Twin Cities."
+  links:
+    - { label: "About", url: "/" }
+
+- id: teaching
+  q: "What has Mengxiao taught?"
+  also:
+    - "Teaching experience"
+    - "Teaching assistant"
+    - "Which courses?"
+  keywords: [teach, teaching, taught, ta, course, courses, class, classes, assistant]
+  a: "Teaching assistant at Texas A&M for CSCE 765 Network Security (Spring 2026) and CSCE 689/489 Security Engineering (Fall 2025), and at Carnegie Mellon for Java for Application Programmers and Data Structures for Application Programmers (Spring 2023), Introduction to Information Security (Fall 2022) and Foundations of Computer Systems (Spring 2022)."
+  links:
+    - { label: "Teaching", url: "/teaching/" }
+
+- id: service
+  q: "What service does Mengxiao do?"
+  also:
+    - "Program committees"
+    - "Reviewing"
+    - "Artifact evaluation"
+  keywords: [service, committee, committees, pc, review, reviewer, reviewing, artifact, workshop, workshops]
+  a: "Program committee member for USENIX WOOT 2027, SecureComm 2027 and The ACM Web Conference (WWW) 2026 and 2027, and for workshops at AAAI, WWW, NAACL, WSDM and WACV in 2027. Artifact evaluation committees for USENIX Security, NDSS, NSDI, SenSys and PoPETs (2027), and external reviewer or sub-reviewer for NDSS, CCS and USENIX Security."
+  links:
+    - { label: "Service", url: "/service/" }
+
+- id: awards
+  q: "What awards has Mengxiao received?"
+  also:
+    - "Grants"
+    - "Certifications"
+    - "What is CFOA?"
+  keywords: [award, awards, grant, grants, certification, certified, cfoa, honor, prize, openai, travel]
+  a: "A Department of Computer Science and Engineering Travel Grant from Texas A&M ($1,000, DSN 2026) and an OpenAI Researcher Access Program Grant (2025). Mengxiao is also a Certified Futures and Options Analyst (CFOA) and earned a perfect score on the exam."
+  links:
+    - { label: "Service", url: "/service/" }
+
+- id: trading
+  q: "Does Mengxiao trade options?"
+  also:
+    - "Tell me about the trading agent"
+    - "What trading strategies does Mengxiao use?"
+    - "Can I use your trading agent?"
+  keywords: [trade, trades, trading, trader, strategy, strategies, spread, spreads, benzinga, quant, 0dte, bot]
+  a: "Yes. Alongside the security research, Mengxiao specializes in options: pricing models, strategy analysis, 0DTE options arbitrage, and automated quantitative trading, and runs a fully automated trading agent on a real-time Benzinga news feed. The agent is private, but the ideas behind it are on the About page: asymmetric spreads that keep losses small and let gains run, and risk control first, profit second."
+  links:
+    - { label: "About", url: "/" }
+
+- id: advice
+  q: "Can you give me investment advice?"
+  also:
+    - "Should I buy this stock?"
+    - "What should I invest in?"
+    - "Stock tips"
+  keywords: [buy, sell, invest, investing, investment, advice, tip, tips, recommend, stock, stocks, crypto]
+  a: "No. Nothing on this site is investment advice. The Blog posts each answer one question about finance or trading with historical data and charts."
+  links:
+    - { label: "Blog", url: "/blog/" }
+
+- id: resources
+  quick: true
+  q: "What resources are on the site?"
+  also:
+    - "Tools for security researchers"
+    - "What is on the Resources page?"
+  keywords: [resource, resources, tool, tools, useful]
+  a: "Three tools for security research, each on its own page: Security Conference Deadlines (88 security, AI and NLP conferences with CORE and CCF tiers and acceptance rates), a map of the top 500 security researchers and groups at IEEE S&P, USENIX Security, ACM CCS and NDSS in 2024–2026, and every Best Paper and Distinguished Paper award at those four conferences."
+  links:
+    - { label: "Resources", url: "/resources/" }
+
+- id: deadlines
+  q: "When are the security conference deadlines?"
+  also:
+    - "Conference deadlines"
+    - "When is the IEEE S&P deadline?"
+    - "Acceptance rates"
+  keywords: [deadline, deadlines, conference, conferences, submission, submit, due, ccs, ndss, usenix, acceptance, core, ccf]
+  a: "The Security Conference Deadlines page lists the typical submission months of 88 security, AI and NLP conferences, with CORE and CCF tiers and recent acceptance rates. You can search, filter by track or tier, or switch to a full table."
+  links:
+    - { label: "Conference deadlines", url: "/resources/security-conference-deadlines/" }
+
+- id: pi-map
+  q: "Who are the top security researchers?"
+  also:
+    - "Security PI map"
+    - "Which groups should I apply to?"
+    - "Find security professors"
+  keywords: [pi, pis, professor, professors, researcher, researchers, group, groups, map, apply, faculty, collaborator]
+  a: "The Top Security PIs and Research Groups page maps the 500 researchers with the most papers at IEEE S&P, USENIX Security, ACM CCS and NDSS in 2024–2026, by country, US state and institution, with their main research topics."
+  links:
+    - { label: "Security PI map", url: "/resources/security-pi-map/" }
+
+- id: best-papers
+  q: "Where is the list of best papers?"
+  also:
+    - "Best Paper awards at top security conferences"
+    - "Distinguished papers"
+  keywords: [best, distinguished, award-winning, winners]
+  a: "The Best Papers page lists every paper that won a Best Paper or Distinguished Paper award at IEEE S&P, USENIX Security, ACM CCS and NDSS (2001–2026), each checked against the official award page, with filters by venue, year, topic and type of paper."
+  links:
+    - { label: "Best papers", url: "/resources/security-best-papers/" }
+
+- id: blog
+  q: "What is on the Blog?"
+  also:
+    - "Blog posts"
+    - "Is there an RSS feed?"
+  keywords: [blog, post, posts, article, articles, rss, feed, notes, finance]
+  a: "Posts and research notes on finance, trading and security. Each one asks a single question and answers it with real data and charts. There is an RSS feed, and nothing there is investment advice."
+  links:
+    - { label: "Blog", url: "/blog/" }
+
+- id: contact
+  quick: true
+  q: "How can I contact Mengxiao?"
+  also:
+    - "What is the email address?"
+    - "How do I get in touch?"
+    - "GitHub"
+  keywords: [contact, email, mail, reach, touch, github, connect, collaborate, collaboration, message]
+  a: "By email at jacksonwang@tamu.edu (the Email link in the sidebar). Mengxiao is also on Google Scholar and on GitHub as jackson-cmd."
+  links:
+    - { label: "Email", url: "mailto:jacksonwang@tamu.edu" }
+    - { label: "GitHub", url: "https://github.com/jackson-cmd" }
+
+- id: cv
+  q: "Where is the CV?"
+  also:
+    - "Resume"
+    - "Curriculum vitae"
+  keywords: [cv, resume, vitae]
+  a: "The site has no separate CV page. Education is on the About page, papers on Publications, teaching on Teaching, and awards, program committees and reviewing on Service."
+  links:
+    - { label: "About", url: "/" }
+    - { label: "Service", url: "/service/" }
+
+- id: location
+  q: "Where is Mengxiao based?"
+  also:
+    - "Location"
+    - "Where are you?"
+  keywords: [where, location, based, live, city, texas, college, station]
+  a: "College Station, Texas, at Texas A&M University."
+  links:
+    - { label: "About", url: "/" }
+
+- id: assistant
+  q: "What are you?"
+  also:
+    - "Who are you?"
+    - "Are you an AI?"
+    - "Are you a chatbot?"
+    - "How does this chat work?"
+    - "Is my message sent anywhere?"
+  keywords: [who, you, bot, chatbot, ai, assistant, doll, privacy, private, work, works]
+  a: "I am a small help desk for this site. I reply only with fixed answers that restate what the site says. When your browser has a built-in AI, it only helps me pick which answer fits your question; nothing you type is sent to a server."
+  links: []

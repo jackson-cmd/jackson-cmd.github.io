@@ -1,0 +1,34 @@
+{% assign dcm = site.data.assistant_faq.messages %}
+<link rel="stylesheet" href="{{ '/assets/css/dollchat.css' | relative_url }}">
+<div class="dollchat" id="dollchat" data-faq="{{ '/assets/data/assistant-faq.json' | relative_url }}" data-nosnippet>
+  <section class="dollchat__panel" id="dollchat-panel" role="dialog" aria-modal="false" aria-labelledby="dollchat-title" hidden>
+    <header class="dollchat__head">
+      <img class="dollchat__avatar" src="{{ '/images/assistant/doll-head.webp' | relative_url }}" alt="" width="40" height="40">
+      <div class="dollchat__who">
+        <h2 class="dollchat__title" id="dollchat-title">{{ dcm.name }}</h2>
+        <p class="dollchat__status"><span class="dollchat__dot" aria-hidden="true"></span><span data-dc-status>Online</span></p>
+      </div>
+      <button type="button" class="dollchat__close" aria-label="Close chat" data-dc-close>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+      </button>
+    </header>
+    <div class="dollchat__log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversation"></div>
+    <div class="dollchat__chips" role="group" aria-label="Suggested questions"></div>
+    <form class="dollchat__form" autocomplete="off">
+      <label class="dollchat__sr" for="dollchat-input">Ask a question</label>
+      <input class="dollchat__input" id="dollchat-input" type="text" maxlength="300" placeholder="Ask a question" enterkeyhint="send" spellcheck="true">
+      <button class="dollchat__send" type="submit" aria-label="Send">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg>
+      </button>
+    </form>
+    <p class="dollchat__foot">{{ dcm.footnote }}</p>
+  </section>
+
+  <div class="dollchat__bubble" data-dc-bubble hidden></div>
+  <button type="button" class="dollchat__doll" aria-label="Chat with {{ dcm.name }}" aria-expanded="false" aria-controls="dollchat-panel" data-greeting="{{ dcm.greeting | escape }}">
+    <span class="dollchat__fx" aria-hidden="true"></span>
+    <span class="dollchat__body"><img src="{{ '/images/assistant/doll.webp' | relative_url }}" alt="" width="128" height="128" loading="lazy" decoding="async" draggable="false"></span>
+    <span class="dollchat__shadow" aria-hidden="true"></span>
+  </button>
+</div>
+<script src="{{ '/assets/js/dollchat.js' | relative_url }}" defer></script>
