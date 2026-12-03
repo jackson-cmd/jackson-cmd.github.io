@@ -92,7 +92,7 @@ description: "Blog by Mengxiao Wang: posts and short research notes on finance, 
   var q = $('blog-q'), postsSec = $('blog-posts'), notesSec = $('blog-notes');
   var tab = '', topic = '', noteTopic = '', full = {}, loading = null;
 
-  // what each card or note can be found by: title, summary, chips, topics; the full text arrives with the index
+  /* what each card or note can be found by: title, summary, chips, topics; the full text arrives with the index */
   cards.forEach(function (c) { c._meta = c.textContent.toLowerCase() + ' ' + (c.dataset.topics || '').toLowerCase(); c._url = c.getAttribute('href'); c._hit = c.querySelector('.blog-hit'); });
   items.forEach(function (li) { li._meta = li.textContent.toLowerCase(); li._url = li.dataset.url; });
   function loadIndex() {
@@ -110,7 +110,7 @@ description: "Blog by Mengxiao Wang: posts and short research notes on finance, 
     return ws.every(function (w) { return el._meta.indexOf(w) >= 0 || body.indexOf(w) >= 0; });
   }
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  // a short passage from the post around the first search word that the card itself does not show
+  /* a short passage from the post around the first search word that the card itself does not show */
   function snippet(el, ws) {
     var text = full[el._url]; if (!text || !ws.length) return '';
     var low = text.toLowerCase(), w = null, at = -1;
@@ -133,7 +133,7 @@ description: "Blog by Mengxiao Wang: posts and short research notes on finance, 
       var sn = ok ? snippet(c, ws) : '';
       c._hit.innerHTML = sn; c._hit.hidden = !sn;
     });
-    // topic chips: only topics present in the current section, with counts for that section
+    /* topic chips: only topics present in the current section, with counts for that section */
     topicBtns.forEach(function (b) {
       if (!b.dataset.topic) return;
       var n = cards.filter(function (c) { return inTab(c) && hasTopic(c, b.dataset.topic); }).length;
