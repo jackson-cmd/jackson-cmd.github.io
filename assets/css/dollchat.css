@@ -12,6 +12,8 @@
   --dc-link: #500000;
   --dc-ok: #3f8f5a;
   --dc-shadow: 0 10px 30px rgba(20, 20, 20, 0.16), 0 2px 6px rgba(20, 20, 20, 0.08);
+  --dc-doll-w: 52px;   /* the doll is slim and tall: 2:5 */
+  --dc-doll-h: 130px;
   position: fixed;
   right: 16px;
   bottom: 12px;
@@ -43,8 +45,8 @@ html[data-theme="dark"] .dollchat {
 .dollchat__doll {
   position: relative;
   display: block;
-  width: 84px;
-  height: 84px;
+  width: var(--dc-doll-w);
+  height: var(--dc-doll-h);
   margin: 0 0 0 auto;
   padding: 0;
   border: 0;
@@ -74,9 +76,9 @@ html[data-theme="dark"] .dollchat {
 }
 .dollchat__shadow {
   position: absolute;
-  left: 26%;
-  right: 26%;
-  bottom: -2px;
+  left: 8%;
+  right: 8%;
+  bottom: -3px;
   height: 7px;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.16);
@@ -97,7 +99,7 @@ html[data-theme="dark"] .dollchat__shadow { background: rgba(0, 0, 0, 0.4); }
 .dollchat__doll.dc-nod .dollchat__body     { animation: dc-nod 1.2s ease-in-out; }
 .dollchat__doll.dc-hum .dollchat__body     { animation: dc-sway 2.4s ease-in-out; }
 .dollchat__doll.dc-talk .dollchat__body    { animation: dc-talk 0.42s ease-in-out infinite; }
-.dollchat__doll.is-sleep .dollchat__body   { transform: rotate(9deg) translateY(2px); transition: transform 1.2s ease; }
+.dollchat__doll.is-sleep .dollchat__body   { transform: rotate(6deg) translateY(2px); transition: transform 1.2s ease; }
 .dollchat__doll.is-sleep .dollchat__body img { animation-duration: 5.5s; }
 
 @keyframes dc-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(0.992, 1.022); } }
@@ -149,7 +151,7 @@ html[data-theme="dark"] .dollchat__shadow { background: rgba(0, 0, 0, 0.4); }
 .dollchat__fx { position: absolute; left: 0; right: 0; top: -6px; height: 0; pointer-events: none; }
 .dollchat__fx > span {
   position: absolute;
-  left: 58%;
+  left: 62%;
   top: 0;
   font-weight: 700;
   color: var(--dc-muted);
@@ -165,8 +167,8 @@ html[data-theme="dark"] .dollchat__shadow { background: rgba(0, 0, 0, 0.4); }
 /* greeting bubble next to the doll */
 .dollchat__bubble {
   position: absolute;
-  right: 78px;
-  bottom: 46px;
+  right: calc(var(--dc-doll-w) + 6px);
+  bottom: calc(var(--dc-doll-h) - 44px);
   width: max-content;
   max-width: 220px;
   padding: 8px 12px;
@@ -184,10 +186,10 @@ html[data-theme="dark"] .dollchat__shadow { background: rgba(0, 0, 0, 0.4); }
 /* ---------- the chat panel ---------- */
 .dollchat__panel {
   position: fixed;
-  right: 16px;
-  bottom: 104px;
+  right: calc(16px + var(--dc-doll-w) + 14px);
+  bottom: 12px;
   width: 360px;
-  max-height: min(580px, calc(100vh - 124px));
+  height: min(580px, calc(100vh - 96px));
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -199,6 +201,7 @@ html[data-theme="dark"] .dollchat__shadow { background: rgba(0, 0, 0, 0.4); }
   animation: dc-pop 0.2s ease-out;
 }
 .dollchat__head {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -237,8 +240,8 @@ html[data-theme="dark"] .dollchat__shadow { background: rgba(0, 0, 0, 0.4); }
 }
 
 .dollchat__log {
-  flex: 1;
-  min-height: 160px;
+  flex: 1 1 auto;
+  min-height: 0; /* lets the conversation shrink and scroll, so the input box always stays in view */
   overflow-y: auto;
   padding: 14px 12px 6px;
   display: flex;
@@ -281,13 +284,12 @@ html[data-theme="dark"] .dollchat__shadow { background: rgba(0, 0, 0, 0.4); }
 .dc-caret::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 1px; vertical-align: -2px; background: currentColor; animation: dc-blink 0.8s steps(1) infinite; }
 @keyframes dc-blink { 50% { opacity: 0; } }
 
-.dollchat__chips {
+.dc-suggest {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 6px 12px 8px;
+  margin: -2px 0 2px 34px;
 }
-.dollchat__chips:empty { display: none; }
 .dc-chip {
   margin: 0;
   padding: 5px 11px;
@@ -302,8 +304,11 @@ html[data-theme="dark"] .dollchat__shadow { background: rgba(0, 0, 0, 0.4); }
   cursor: pointer;
 }
 .dc-chip:hover { border-color: var(--dc-link); color: var(--dc-link); }
+.dc-chip:disabled { opacity: 0.55; cursor: default; }
+.dc-chip--more { border-style: dashed; color: var(--dc-muted); }
 
 .dollchat__form {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -331,19 +336,18 @@ html[data-theme="dark"] .dollchat__shadow { background: rgba(0, 0, 0, 0.4); }
 .dollchat__send { background: var(--dc-accent); color: var(--dc-accent-fg); border-radius: 50%; width: 38px; height: 38px; }
 .dollchat__send:hover { filter: brightness(1.1); }
 .dollchat__send:disabled { opacity: 0.5; cursor: default; }
-.dollchat__foot { margin: 0; padding: 0 12px 8px; font-size: 11.5px; color: var(--dc-muted); }
+.dollchat__foot { flex: none; margin: 0; padding: 0 12px 8px; font-size: 11.5px; color: var(--dc-muted); }
 
 /* ---------- phones ---------- */
 @media (max-width: 600px) {
-  .dollchat { right: 10px; bottom: 10px; }
-  .dollchat__doll { width: 60px; height: 60px; }
+  .dollchat { right: 10px; bottom: 10px; --dc-doll-w: 40px; --dc-doll-h: 100px; }
   .dollchat.is-tucked .dollchat__doll { transform: translateX(64%); opacity: 0.85; }
   .dollchat__bubble { display: none !important; }
   .dollchat__panel {
     left: 8px; right: 8px; bottom: 8px;
     width: auto;
-    max-height: calc(100vh - 72px);
-    max-height: calc(100dvh - 72px);
+    height: min(560px, calc(100vh - 72px));
+    height: min(560px, calc(100dvh - 72px));
   }
   .dollchat.is-open .dollchat__doll { opacity: 0; pointer-events: none; }
 }

@@ -18,7 +18,6 @@
   var bubble = root.querySelector("[data-dc-bubble]");
   var panel = root.querySelector(".dollchat__panel");
   var log = root.querySelector(".dollchat__log");
-  var chipsBox = root.querySelector(".dollchat__chips");
   var form = root.querySelector(".dollchat__form");
   var input = root.querySelector(".dollchat__input");
   var sendBtn = root.querySelector(".dollchat__send");
@@ -317,18 +316,47 @@
     scrollDown();
   }
 
+  // Suggested questions sit inside the conversation, under the latest reply, so they scroll with it
+  // and never push the input box out of the panel. At most SHOW_CHIPS at first; "More questions" shows the rest.
+  var SHOW_CHIPS = 4;
+  function clearChips() {
+    log.querySelectorAll(".dc-suggest").forEach(function (n) { n.remove(); });
+  }
+  function chipButton(e) {
+    var b = el("button", "dc-chip", e.q);
+    b.type = "button";
+    b.addEventListener("click", function () { ask(e.q, e.id); });
+    return b;
+  }
   function renderChips(entries) {
-    chipsBox.textContent = "";
-    entries.forEach(function (e) {
-      var b = el("button", "dc-chip", e.q);
-      b.type = "button";
-      b.addEventListener("click", function () { ask(e.q, e.id); });
-      chipsBox.appendChild(b);
-    });
-    scrollDown(); // the chips may have grown and pushed the last reply out of view
+    clearChips();
+    if (!entries.length) return;
+    var box = el("div", "dc-suggest");
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "Suggested questions");
+    entries.slice(0, SHOW_CHIPS).forEach(function (e) { box.appendChild(chipButton(e)); });
+    var rest = entries.slice(SHOW_CHIPS);
+    if (rest.length) {
+      var more = el("button", "dc-chip dc-chip--more", "More questions");
+      more.type = "button";
+      more.addEventListener("click", function () {
+        var first = null;
+        rest.forEach(function (e) { var b = chipButton(e); box.insertBefore(b, more); first = first || b; });
+        more.remove();
+        if (first) first.focus({ preventScroll: true });
+        scrollDown();
+      });
+      box.appendChild(more);
+    }
+    log.appendChild(box);
+    scrollDown();
   }
 
-  function quickEntries() { return data.faq.filter(function (e) { return e.quick; }); }
+  function quickEntries() {
+    var quick = data.faq.filter(function (e) { return e.quick; });
+    var others = data.faq.filter(function (e) { return !e.quick && e.id !== "assistant"; });
+    return quick.concat(others).filter(function (e) { return !asked[e.id]; });
+  }
 
   function suggestionsAfter(entry) {
     var out = [];
@@ -343,7 +371,7 @@
   function setBusy(on) {
     busy = on;
     sendBtn.disabled = on;
-    chipsBox.querySelectorAll("button").forEach(function (b) { b.disabled = on; });
+    log.querySelectorAll(".dc-suggest button").forEach(function (b) { b.disabled = on; });
   }
 
   function saveHistory() {
@@ -355,6 +383,7 @@
     if (!text || busy) return;
     var hadFocus = document.activeElement === input;
     setBusy(true);
+    clearChips();
     addUser(text);
     history.push({ r: "u", t: text });
     var typing = addTyping();
