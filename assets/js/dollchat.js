@@ -518,6 +518,7 @@
   function isOpen() { return !panel.hidden; }
 
   function openPanel(quick) {
+    endSceneNow();
     hideBubble();
     wake();
     panel.hidden = false;
@@ -831,8 +832,8 @@
     idleTimer = setTimeout(idleTick, 7000 + Math.random() * 7000);
   }
   function idleTick() {
-    if (document.hidden || busy || root.classList.contains("is-tucked")) return scheduleIdle();
-    if (!isOpen() && Date.now() - lastActivity > 45000) { goSleep(); return; }
+    if (document.hidden || busy || scene.running || root.classList.contains("is-tucked")) return scheduleIdle();
+    if (!isOpen() && !scenesOn() && Date.now() - lastActivity > 45000) { goSleep(); return; }
     var choices = IDLE_MOVES.filter(function (a) { return a !== lastIdle; });
     var a = choices[Math.floor(Math.random() * choices.length)];
     lastIdle = a;
@@ -862,11 +863,209 @@
     lastMove = now;
     lastActivity = now;
     if (sleeping) wake();
+    if (scene.running && scene.onActivity) scene.onActivity();
   }
   ["mousemove", "keydown", "pointerdown", "touchstart", "wheel"].forEach(function (ev) {
     window.addEventListener(ev, activity, { passive: true });
   });
   scheduleIdle();
+
+  /* ------------------------------------------- idle scenes (wide screens) */
+  // After 5 s without mouse, keys or scrolling the doll leaves its corner and plays a short scene along the
+  // bottom of the window, in turn: (1) runs left, right and left again, then sits down to rest at the bottom
+  // left until the visitor moves; (2) rides a fire dragon and burns a rogue AI robot. Any click on the doll
+  // or the dragon opens the chat. The stage never takes clicks anywhere else.
+  var SCENE_BASE = doll.getAttribute("data-scenes") || "";
+  var scene = { running: false, kind: null, onActivity: null, lastEnd: 0, count: 0, actors: [], timers: [] };
+  var stage = null;
+  var DW = 96, DH = 160;              // the doll's box in its corner (pose canvas 3:5)
+  var DRAGON = { w: 210, h: 140 };    // dragon with rider, facing left
+  var FIRE = { w: 212, h: 140 };      // same dragon breathing fire; right edges line up with DRAGON, flames start at its left edge
+  var BOT = { w: 92, h: 92 };         // rogue AI robot, facing right
+  var INTERRUPT = { interrupted: true };
+
+  function scenesOn() {
+    return !!SCENE_BASE && !reduceMotion && finePointer && mq("(min-width: 760px)");
+  }
+  function sceneSrc(n) { return SCENE_BASE + n + ".webp"; }
+  function preloadScenes() {
+    if (!scenesOn()) return;
+    ["run1", "run2", "rest", "dragon", "dragon-fire", "rogue", "rogue-burnt"].forEach(function (n) { var i = new Image(); i.src = sceneSrc(n); });
+  }
+  window.addEventListener("load", function () { setTimeout(preloadScenes, 3000); });
+
+  function makeStage() {
+    if (stage) return stage;
+    stage = el("div", "dollstage");
+    stage.setAttribute("aria-hidden", "true");
+    document.body.appendChild(stage);
+    return stage;
+  }
+  function actor(src, w, h, cls) {
+    var a = el("div", "dollstage__actor" + (cls ? " " + cls : ""));
+    var flip = el("div", "dollstage__flip"), bob = el("div", "dollstage__bob"), im = el("img");
+    im.src = src; im.alt = ""; im.draggable = false;
+    bob.appendChild(im); flip.appendChild(bob); a.appendChild(flip);
+    a._img = im; a._x = 0;
+    size(a, w, h);
+    makeStage().appendChild(a);
+    scene.actors.push(a);
+    return a;
+  }
+  function size(a, w, h) { a.style.width = w + "px"; a.style.height = h + "px"; a._w = w; a._h = h; }
+  function place(a, x) { a._x = x; a.style.transform = "translateX(" + Math.round(x) + "px)"; }
+  function glide(a, toX, pxPerSec, easing) {
+    var from = a._x, ms = Math.max(150, Math.abs(toX - from) / pxPerSec * 1000);
+    var anim = a.animate([{ transform: "translateX(" + from + "px)" }, { transform: "translateX(" + toX + "px)" }],
+                         { duration: ms, easing: easing || "linear", fill: "forwards" });
+    a._anim = anim;
+    return anim.finished.then(function () { place(a, toX); anim.cancel(); a._anim = null; },
+                              function () { throw INTERRUPT; });
+  }
+  function stopAt(a) {                 // freeze an actor where it is now
+    if (!a._anim) return;
+    var m = new DOMMatrixReadOnly(getComputedStyle(a).transform);
+    var x = m.m41;
+    a._anim.cancel(); a._anim = null;
+    place(a, x);
+  }
+  function wait(ms) {
+    return new Promise(function (r) { scene.timers.push(setTimeout(r, ms)); });
+  }
+  function puff(x, y, text, cls) {
+    var s = el("span", cls || "dollstage__puff", text || null);
+    s.style.left = x + "px"; s.style.bottom = y + "px";
+    s.style.setProperty("--dx", (Math.random() * 30 - 15) + "px");
+    makeStage().appendChild(s);
+    setTimeout(function () { s.remove(); }, 1800);
+  }
+  function setAway(on) { root.classList.toggle("is-away", on); if (on) hideBubble(); }
+  function clickToChat(a) {
+    a.classList.add("is-clickable");
+    a.addEventListener("click", function () { endSceneNow(); openPanel(); });
+  }
+  function endSceneNow() {
+    if (!scene.running) return;
+    scene.timers.forEach(clearTimeout); scene.timers = [];
+    scene.actors.forEach(function (a) { if (a._anim) a._anim.cancel(); if (a._frames) clearInterval(a._frames); a.remove(); });
+    scene.actors = [];
+    scene.running = false; scene.onActivity = null; scene.lastEnd = Date.now();
+    setAway(false);
+    if (!isOpen()) showTagline();
+  }
+  function finishScene() {
+    scene.actors.forEach(function (a) { if (a._frames) clearInterval(a._frames); a.remove(); });
+    scene.actors = []; scene.timers = [];
+    scene.running = false; scene.onActivity = null; scene.lastEnd = Date.now();
+    setAway(false);
+    showTagline();
+  }
+  function homeX() { return innerWidth - 16 - DW; }
+
+  function runFrames(a, on) {
+    if (a._frames) { clearInterval(a._frames); a._frames = null; }
+    a.classList.toggle("is-running", on);
+    if (!on) return;
+    var f = 1;
+    a._img.src = sceneSrc("run1");
+    a._frames = setInterval(function () { f = 3 - f; a._img.src = sceneSrc("run" + f); }, 150);
+  }
+  function runTo(a, x, speed) {
+    a.classList.toggle("is-left", x < a._x);
+    return glide(a, x, speed || 300);
+  }
+
+  async function runScene() {
+    var r = actor(sceneSrc("run1"), DW, DH, "is-doll");
+    place(r, homeX());
+    clickToChat(r);
+    setAway(true);
+    var interrupted = false;
+    scene.onActivity = function () { if (!interrupted) { interrupted = true; stopAt(r); } };
+    try {
+      runFrames(r, true);
+      await runTo(r, 8);
+      await runTo(r, homeX());
+      await runTo(r, 8);
+      // rest at the bottom left until the visitor moves
+      runFrames(r, false);
+      r.classList.remove("is-left");
+      r._img.src = sceneSrc("rest");
+      r.classList.add("is-resting");
+      var z = setInterval(function () { puff(r._x + DW * 0.62, DH * 0.42, "z", "dollstage__z"); }, 1800);
+      scene.timers.push(z);
+      await new Promise(function (resolve) { scene.onActivity = resolve; });
+      clearInterval(z);
+      r.classList.remove("is-resting");
+      doAction("hop");
+    } catch (e) {
+      if (e !== INTERRUPT) throw e;
+    }
+    // back to the corner
+    scene.onActivity = null;
+    runFrames(r, true);
+    await runTo(r, homeX(), 520).catch(function () {});
+    runFrames(r, false);
+    finishScene();
+    doAction("wave");
+  }
+
+  async function dragonScene() {
+    var W = innerWidth;
+    var d = actor(sceneSrc("dragon"), DRAGON.w, DRAGON.h, "is-flying");
+    var bot = actor(sceneSrc("rogue"), BOT.w, BOT.h, "is-walking");
+    clickToChat(d);
+    scene.onActivity = null;             // short scene: let it finish
+    var dragonStop = Math.round(W * 0.56);
+    // the fire frame is wider to the left; the robot stands where the flames end
+    var fireLeft = dragonStop + DRAGON.w - FIRE.w;
+    var botStop = Math.round(fireLeft + 6 - BOT.w * 0.8);   // the robot's front just inside the flames
+    place(d, W + 20); place(bot, -BOT.w - 10);
+    setAway(true);
+    puff(homeX() + DW / 2, DH * 0.5, "!", "dollstage__z");
+    var walk = glide(bot, botStop, 150);
+    await wait(900);
+    await glide(d, dragonStop, 420, "ease-out");
+    await walk;
+    bot.classList.remove("is-walking");
+    puff(botStop + BOT.w * 0.6, BOT.h + 6, "!", "dollstage__z");
+    await wait(500);
+    // fire
+    size(d, FIRE.w, FIRE.h); place(d, dragonStop + DRAGON.w - FIRE.w);
+    d._img.src = sceneSrc("dragon-fire");
+    d.classList.add("is-firing");
+    await wait(450);
+    bot._img.src = sceneSrc("rogue-burnt");
+    bot.classList.add("is-hit");
+    for (var i = 0; i < 6; i++) scene.timers.push(setTimeout(function () { puff(botStop + BOT.w * (0.3 + Math.random() * 0.4), BOT.h * 0.8); }, i * 220));
+    await wait(1000);
+    d.classList.remove("is-firing");
+    size(d, DRAGON.w, DRAGON.h); place(d, dragonStop);
+    d._img.src = sceneSrc("dragon");
+    bot.classList.add("is-down");
+    await wait(900);
+    bot.remove();
+    // fly back to the corner and land
+    d.classList.add("is-left");          // the dragon art faces left; flip to face right on the way home
+    await glide(d, homeX() + DW - DRAGON.w, 360, "ease-in-out");
+    d.classList.add("is-landing");
+    await wait(350);
+    finishScene();
+    doAction("celebrate");
+  }
+
+  function playScene(kind) {
+    scene.running = true; scene.kind = kind; scene.count += 1;
+    lastIdle = "";
+    var p = kind === "run" ? runScene() : dragonScene();
+    p.catch(function () { endSceneNow(); });
+  }
+  setInterval(function () {
+    if (scene.running || !scenesOn() || document.hidden || isOpen() || busy || hint || sleeping) return;
+    if (Date.now() - lastActivity < 5000 || Date.now() - scene.lastEnd < 12000) return;
+    playScene(scene.count % 2 === 0 ? "run" : "dragon");
+  }, 1000);
+  window.addEventListener("resize", function () { if (scene.running) endSceneNow(); });
 
   // Phones: tuck the doll against the edge while the visitor scrolls down to read, bring it back on scroll up.
   var lastY = window.scrollY;
