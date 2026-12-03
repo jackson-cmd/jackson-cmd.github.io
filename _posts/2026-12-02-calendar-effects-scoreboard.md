@@ -2,6 +2,7 @@
 title: "Famous Calendar Patterns in the S&P 500: Strong before 2010, Mostly Gone Since"
 date: 2026-12-02 07:00:00 -0600
 blog_tab: trading
+topics: ["Market timing"]
 permalink: /blog/calendar-effects-scoreboard/
 description: "Seven well-known calendar patterns tested on the S&P 500 in 1950–2009 and again in 2010–2025: Sell in May, turn of the month, pre-holiday days, the Santa Claus rally, Mondays, September and the week after option expiry, plus the January barometer."
 card_image: /images/blog/calendar-effects-scoreboard.jpg

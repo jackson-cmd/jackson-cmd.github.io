@@ -2,6 +2,7 @@
 title: "What Is Each Options Strategy Really Betting On? The Greeks of 17 Common Strategies"
 date: 2026-12-02 01:00:00 -0600
 blog_tab: trading
+topics: ["Options"]
 permalink: /blog/what-option-strategies-bet-on/
 description: "A table of delta, gamma, theta and vega for 17 common option strategies, computed with the Black–Scholes model, and what each sign means as a bet on direction, the size of moves, time and volatility."
 card_image: /images/blog/what-option-strategies-bet-on.jpg

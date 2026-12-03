@@ -2,6 +2,7 @@
 title: "How Bad Was 2022 for Bonds? The Worst Year for U.S. Treasuries since at Least 1928"
 date: 2026-12-02 05:00:00 -0600
 blog_tab: finance
+topics: ["Bonds and the Fed"]
 permalink: /blog/bonds-2022-in-history/
 description: "10-year U.S. Treasury returns from 1928 to 2025: 2022 lost 17.8%, far worse than any other year, and 22.8% after inflation. Long-term Treasuries fell 48% from 2020 to 2023, and in real terms bonds lost 55% from 1940 to 1981."
 card_image: /images/blog/bonds-2022-in-history.jpg

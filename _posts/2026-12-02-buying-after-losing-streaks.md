@@ -2,6 +2,7 @@
 title: "Buying after the S&P 500 Falls Several Days in a Row: A Bounce That Appeared after 1980"
 date: 2026-12-02 09:00:00 -0600
 blog_tab: trading
+topics: ["Market timing"]
 permalink: /blog/buying-after-losing-streaks/
 description: "S&P 500 returns in the month after losing streaks of 3 to 7+ days, 1928–2026. Since 1980, buying after four to six down days beat a random day by about a point a month in every decade; before 1980 there was no bounce at all."
 card_image: /images/blog/buying-after-losing-streaks.jpg

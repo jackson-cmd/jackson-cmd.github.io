@@ -2,6 +2,7 @@
 title: "What Happens to a Stock after an Activist Short Seller Publishes a Report? 342 U.S. Reports, 2020–2026"
 date: 2026-12-02 03:00:00 -0600
 blog_tab: trading
+topics: ["Stocks"]
 permalink: /blog/activist-short-seller-reports/
 description: "Market-adjusted returns of U.S. stocks after 342 public reports by activist short sellers from 2020 to April 2026: a median drop of 3.3% on the day, 16.9% over six months, and two out of three trailing the market, but a few big winners leave the average far smaller."
 card_image: /images/blog/activist-short-seller-reports.jpg

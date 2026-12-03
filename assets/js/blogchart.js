@@ -276,6 +276,7 @@
     if (f === 'pct') return pct(v, d == null ? 1 : d);
     if (f === 'pp') { var s = Math.abs(v).toFixed(d == null ? 1 : d); return (v > 0 ? '+' : v < 0 ? '−' : '') + s + (+s === 1 ? ' pt' : ' pts'); }
     if (f === 'x') return v.toFixed(d == null ? 2 : d) + '×';
+    if (f === 'share') return v.toFixed(d == null ? 1 : d) + '%';
     return (v < 0 ? '−' : '') + Math.abs(v).toFixed(d == null ? 2 : d);
   }
   function niceTicks(lo, hi, n) {
@@ -306,20 +307,23 @@
     legendFor(root, S);
     var box = h('div', 'bc-box', root), tip = tooltip(box);
     var f = data.yfmt || 'num';
-    function xlab(i) { return isDate ? fmtDate(data.x[i], data.dayLabels) : (data.xfmt === 'pct' ? pct(xs[i], 0) : String(data.x[i])); }
+    function xlab(i) { return isDate ? fmtDate(data.x[i], data.dayLabels) : (data.xfmt === 'pct' ? pct(xs[i], 0) : data.xtip ? data.xtip.replace('{x}', String(data.x[i])) : String(data.x[i])); }
+    // optional: data.xlog (log-scaled numeric x, ticks at the data points); series lo/hi arrays (shaded range)
+    var xl = !isDate && !!data.xlog, L = xl ? Math.log : function (v) { return v; };
     function draw() {
       var old = box.querySelector('svg'); if (old) old.remove();
       var W = Math.max(300, box.clientWidth || 680), narrow = W < 520;
       var H = narrow ? 300 : 360, m = { l: 58, r: S.length <= 4 && !narrow ? 120 : 14, t: 14, b: 34 };
       var iw = W - m.l - m.r, ih = H - m.t - m.b;
       var x0 = xs[0], x1 = xs[xs.length - 1], lo = Infinity, hi = -Infinity;
-      S.forEach(function (s) { s.values.forEach(function (v) { if (v == null) return; if (v < lo) lo = v; if (v > hi) hi = v; }); });
+      S.forEach(function (s) { s.values.concat(s.lo || [], s.hi || []).forEach(function (v) { if (v == null) return; if (v < lo) lo = v; if (v > hi) hi = v; }); });
       if (data.ref) { lo = Math.min(lo, data.ref.value); hi = Math.max(hi, data.ref.value); }
       if (data.yMin != null) lo = Math.min(lo, data.yMin);
+      if (data.yMax != null) hi = Math.max(hi, data.yMax);
       var log = !!data.log, yt;
       if (log) { var e0 = Math.floor(Math.log10(lo)), e1 = Math.ceil(Math.log10(hi)); yt = []; for (var e = e0; e <= e1; e++) yt.push(Math.pow(10, e)); lo = yt[0]; hi = yt[yt.length - 1]; }
       else { var pad = (hi - lo) * 0.06; var nt = niceTicks(lo - pad, hi + pad, narrow ? 4 : 6); yt = nt.ticks; lo = Math.min(lo - pad, yt[0]); hi = Math.max(hi + pad, yt[yt.length - 1]); }
-      var x = function (v) { return m.l + (v - x0) / (x1 - x0) * iw; };
+      var x = function (v) { return m.l + (L(v) - L(x0)) / (L(x1) - L(x0)) * iw; };
       var y = log ? function (v) { return m.t + (Math.log10(hi) - Math.log10(Math.max(v, lo))) / (Math.log10(hi) - Math.log10(lo)) * ih; }
                   : function (v) { return m.t + (hi - v) / (hi - lo) * ih; };
       var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img' });
@@ -340,6 +344,8 @@
           var tx = x(Date.UTC(yr, 0, 1)); if (tx < m.l + 4) continue;
           el('text', { x: tx, y: m.t + ih + 18, 'text-anchor': 'middle' }, ax).textContent = yr;
         }
+      } else if (xl) {
+        xs.forEach(function (v, k) { if (narrow && k % 2 && k !== xs.length - 1) return; el('text', { x: x(v), y: m.t + ih + 18, 'text-anchor': 'middle' }, ax).textContent = data.x[k]; });
       } else {
         niceTicks(x0, x1, narrow ? 4 : 8).ticks.forEach(function (v) { el('text', { x: x(v), y: m.t + ih + 18, 'text-anchor': 'middle' }, ax).textContent = data.xfmt === 'pct' ? pct(v, 0) : v; });
       }
@@ -347,9 +353,15 @@
       el('line', { x1: m.l, x2: m.l + iw, y1: m.t + ih, y2: m.t + ih, class: 'bc-base' }, ax);
       if (data.ref) {
         el('line', { x1: m.l, x2: m.l + iw, y1: y(data.ref.value), y2: y(data.ref.value), class: 'bc-ref' }, svg);
-        if (data.ref.label) el('text', { x: m.l + 4, y: y(data.ref.value) - 5, class: 'bc-note' }, svg).textContent = data.ref.label;
+        if (data.ref.label) el('text', { x: m.l + 4, y: y(data.ref.value) + (data.ref.below ? 14 : -5), class: 'bc-note' }, svg).textContent = data.ref.label;
       }
       var gs = el('g', { class: 'bc-series' }, svg);
+      S.forEach(function (s, i) {
+        if (!s.lo || !s.hi) return;
+        var up = [], dn = [];
+        xs.forEach(function (xv, k) { if (s.lo[k] == null || s.hi[k] == null) return; up.push(x(xv).toFixed(1) + ',' + y(s.hi[k]).toFixed(1)); dn.unshift(x(xv).toFixed(1) + ',' + y(s.lo[k]).toFixed(1)); });
+        if (up.length) el('path', { d: 'M' + up.join('L') + 'L' + dn.join('L') + 'Z', class: 'bc-area', style: 'fill: var(--' + cls(s, i) + ')' }, gs);
+      });
       S.forEach(function (s, i) {
         var d = '', pen = false;
         s.values.forEach(function (v, k) { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + x(xs[k]).toFixed(1) + ',' + y(v).toFixed(1); pen = true; });
@@ -376,7 +388,7 @@
       var hit = el('rect', { x: m.l, y: m.t, width: iw, height: ih, class: 'bc-hit' }, svg);
       function move(ev) {
         var rect = svg.getBoundingClientRect(), px = (ev.clientX - rect.left) * W / rect.width;
-        var t = x0 + (px - m.l) / iw * (x1 - x0), a = 0, b = xs.length - 1;
+        var lt = L(x0) + (px - m.l) / iw * (L(x1) - L(x0)), t = xl ? Math.exp(lt) : lt, a = 0, b = xs.length - 1;
         while (b - a > 1) { var md = (a + b) >> 1; if (xs[md] < t) a = md; else b = md; }
         var k = Math.abs(xs[a] - t) < Math.abs(xs[b] - t) ? a : b, cx = x(xs[k]), top = Infinity;
         hov.style.display = ''; vl.setAttribute('x1', cx); vl.setAttribute('x2', cx);

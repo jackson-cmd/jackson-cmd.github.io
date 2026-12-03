@@ -2,6 +2,7 @@
 title: "Which Industries Hold Up in Bear Markets? 27 U.S. Bear Markets since 1929"
 date: 2026-12-02 04:00:00 -0600
 blog_tab: finance
+topics: ["Stocks"]
 permalink: /blog/defensive-industries-in-bear-markets/
 description: "Twelve U.S. industry portfolios through all 27 S&P 500 bear markets from 1929 to 2022: consumer staples, health care and telecom lost about 10 points less than the market and did so in most bear markets, then lagged in the year after the low."
 card_image: /images/blog/defensive-industries-in-bear-markets.jpg

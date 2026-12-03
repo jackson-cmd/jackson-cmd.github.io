@@ -1,5 +1,6 @@
 ---
 blog_tab: finance
+topics: ["Long-term investing"]
 date: 2026-12-02 12:00:00 -0600
 title: "A 3x Nasdaq-100 Fund since 1985: Barely Ahead, After Losing 99.98%"
 permalink: /blog/leveraged-nasdaq-since-1985/

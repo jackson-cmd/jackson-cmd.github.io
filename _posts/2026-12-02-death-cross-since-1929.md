@@ -2,6 +2,7 @@
 title: "The Death Cross: What 50 Signals in the S&P 500 since 1929 Were Followed By"
 date: 2026-12-02 11:00:00 -0600
 blog_tab: trading
+topics: ["Market timing"]
 permalink: /blog/death-cross-since-1929/
 description: "Every S&P 500 death cross since 1929: a year later the index was higher 68% of the time with a median gain of 8.6%, about the same as after any random day. Since 1980, 18 of 22 death crosses were followed by gains."
 card_image: /images/blog/death-cross-since-1929.jpg

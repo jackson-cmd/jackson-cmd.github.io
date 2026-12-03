@@ -2,6 +2,7 @@
 title: "The Inverted Yield Curve: A Good Recession Signal Until 2022, and a Poor Signal to Sell Stocks"
 date: 2026-12-02 08:00:00 -0600
 blog_tab: finance
+topics: ["Bonds and the Fed"]
 permalink: /blog/yield-curve-inversion/
 description: "Every inversion of the 10-year minus 2-year Treasury spread since 1976, the recessions that followed, and the S&P 500 over the next one and two years. Five of six inversions came before a recession; the 2022–2024 inversion, the longest, has not."
 card_image: /images/blog/yield-curve-inversion.jpg

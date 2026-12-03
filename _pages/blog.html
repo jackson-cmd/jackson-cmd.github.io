@@ -12,6 +12,7 @@ description: "Blog by Mengxiao Wang: posts and short research notes on finance, 
 {% assign main_posts = site.posts | where_exp: "p", "p.note != true" %}
 {% assign notes = site.posts | where: "note", true | sort: "title" %}
 {% assign topics = notes | group_by: "topic" | sort: "size" | reverse %}
+{% assign post_topics = main_posts | map: "topics" | compact | join: "|" | split: "|" | uniq | sort %}
 {% assign tabs = "finance:Finance,trading:Trading,security:Security" | split: "," %}
 
 <div class="resources-container">
@@ -23,16 +24,26 @@ description: "Blog by Mengxiao Wang: posts and short research notes on finance, 
   {% for t in tabs %}{% assign kv = t | split: ":" %}{% assign n = site.posts | where: "blog_tab", kv[0] | size %}<button type="button" role="tab" data-tab="{{ kv[0] }}" aria-selected="false">{{ kv[1] }} <span>{{ n }}</span></button>{% endfor %}
 </div>
 
+<div class="blog-tools">
+  <input type="search" class="nl-search blog-search" id="blog-q" placeholder="Search {% if notes.size > 0 %}posts and notes{% else %}posts{% endif %}" aria-label="Search the blog" autocomplete="off" spellcheck="false" data-index="{{ '/blog/search.json' | relative_url }}">
+  {% if post_topics.size > 1 %}<div class="nl-chips blog-topics" id="blog-topics" role="group" aria-label="Filter posts by topic">
+    <button type="button" data-topic="" aria-pressed="true">All topics</button>
+    {% for t in post_topics %}{% if t == "" %}{% continue %}{% endif %}{% assign n =main_posts | where_exp: "p", "p.topics contains t" | size %}<button type="button" data-topic="{{ t | escape }}" aria-pressed="false">{{ t }} <span>{{ n }}</span></button>{% endfor %}
+  </div>{% endif %}
+  <p class="blog-count" id="blog-count" aria-live="polite" hidden></p>
+</div>
+
 <section id="blog-posts">
 <h2 class="res-group" id="posts">Posts</h2>
 <div class="res-hub blog-hub">
 {% for post in main_posts %}
-  <a class="res-card" href="{{ post.url | relative_url }}" data-tab="{{ post.blog_tab }}">
+  <a class="res-card" href="{{ post.url | relative_url }}" data-tab="{{ post.blog_tab }}" data-topics="{{ post.topics | join: '|' | escape }}">
     {% if post.card_image %}<img src="{{ post.card_image | relative_url }}" alt="{{ post.card_alt | escape }}" loading="lazy" width="800" height="450">{% endif %}
     <div class="res-body">
       <time class="blog-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
       <h2>{{ post.title }}</h2>
       <p>{{ post.card_text | default: post.excerpt | strip_html | truncate: 420 }}</p>
+      <p class="blog-hit" hidden></p>
       {% if post.card_chips %}<div class="res-chips">{% for c in post.card_chips %}<span>{{ c }}</span>{% endfor %}<span data-views="{{ post.url }}"></span></div>{% endif %}
       <span class="res-go">{{ post.card_go | default: "Read the post →" }}</span>
     </div>
@@ -47,15 +58,14 @@ description: "Blog by Mengxiao Wang: posts and short research notes on finance, 
 <p class="nl-lead">Short backtest notes, one market pattern each. Each note gives the result, the key numbers and the charts.</p>
 <div class="nl" id="nl">
   <div class="nl-controls">
-    <input type="search" class="nl-search" id="nl-search" placeholder="Search notes" aria-label="Search notes">
-    <div class="nl-chips" role="group" aria-label="Filter by topic">
+    <div class="nl-chips" id="nl-chips" role="group" aria-label="Filter notes by topic">
       <button type="button" data-topic="" aria-pressed="true">All topics</button>
       {% for t in topics %}{% assign first = t.items | first %}<button type="button" data-topic="{{ t.name | escape }}" data-tab="{{ first.blog_tab }}" aria-pressed="false">{{ t.name }} <span>{{ t.size }}</span></button>{% endfor %}
     </div>
   </div>
   <ul class="nl-list" id="nl-list">
   {% for n in notes %}
-    <li data-topic="{{ n.topic | escape }}" data-tab="{{ n.blog_tab }}">
+    <li data-topic="{{ n.topic | escape }}" data-tab="{{ n.blog_tab }}" data-url="{{ n.url | relative_url }}">
       <a href="{{ n.url | relative_url }}">{{ n.title }}</a>
       <span class="nl-topic">{{ n.topic }}</span>
       <p>{{ n.card_text | strip_html | truncate: 200 }}</p>
@@ -67,55 +77,126 @@ description: "Blog by Mengxiao Wang: posts and short research notes on finance, 
 </section>
 {% endif %}
 
-<p class="blog-empty" id="blog-empty" hidden>No posts in this section yet.</p>
+<p class="blog-empty" id="blog-empty" hidden></p>
 </div>
 
 <script>
 (function () {
-  var tabBtns = document.querySelectorAll('.blog-tabs [role="tab"]');
+  var $ = function (id) { return document.getElementById(id); };
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.blog-tabs [role="tab"]'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('#blog-posts .res-card'));
-  var nlList = document.getElementById('nl-list');
+  var topicBtns = Array.prototype.slice.call(document.querySelectorAll('#blog-topics button'));
+  var nlList = $('nl-list');
   var items = nlList ? Array.prototype.slice.call(nlList.children) : [];
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.nl-chips button'));
-  var q = document.getElementById('nl-search') || { value: '', addEventListener: function () {} };
-  var postsSec = document.getElementById('blog-posts'), notesSec = document.getElementById('blog-notes');
-  var tab = '', topic = '';
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#nl-chips button'));
+  var q = $('blog-q'), postsSec = $('blog-posts'), notesSec = $('blog-notes');
+  var tab = '', topic = '', noteTopic = '', full = {}, loading = null;
+
+  // what each card or note can be found by: title, summary, chips, topics; the full text arrives with the index
+  cards.forEach(function (c) { c._meta = c.textContent.toLowerCase() + ' ' + (c.dataset.topics || '').toLowerCase(); c._url = c.getAttribute('href'); c._hit = c.querySelector('.blog-hit'); });
+  items.forEach(function (li) { li._meta = li.textContent.toLowerCase(); li._url = li.dataset.url; });
+  function loadIndex() {
+    if (loading) return loading;
+    loading = fetch(q.dataset.index).then(function (r) { return r.json(); }).then(function (rows) {
+      rows.forEach(function (r) { full[r.url] = r.text; });
+      apply();
+    }).catch(function () {});
+    return loading;
+  }
+  function words() { return q.value.toLowerCase().split(/\s+/).filter(Boolean); }
+  function matches(el, ws) {
+    if (!ws.length) return true;
+    var body = (full[el._url] || '').toLowerCase();
+    return ws.every(function (w) { return el._meta.indexOf(w) >= 0 || body.indexOf(w) >= 0; });
+  }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // a short passage from the post around the first search word that the card itself does not show
+  function snippet(el, ws) {
+    var text = full[el._url]; if (!text || !ws.length) return '';
+    var low = text.toLowerCase(), w = null, at = -1;
+    for (var i = 0; i < ws.length; i++) { if (el._meta.indexOf(ws[i]) < 0 && (at = low.indexOf(ws[i])) >= 0) { w = ws[i]; break; } }
+    if (!w) return '';
+    var a = Math.max(0, at - 70), b = Math.min(text.length, at + w.length + 110);
+    var s = (a ? '…' : '') + text.slice(a, b) + (b < text.length ? '…' : '');
+    var re = new RegExp('(' + ws.map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'gi');
+    return esc(s).replace(re, '<mark>$1</mark>');
+  }
+  function inTab(el) { return !tab || el.dataset.tab === tab; }
+  function hasTopic(c, t) { return !t || ('|' + (c.dataset.topics || '') + '|').indexOf('|' + t + '|') >= 0; }
+
   function apply() {
-    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), shownNotes = 0, shownCards = 0;
-    cards.forEach(function (c) { var ok = !tab || c.dataset.tab === tab; c.hidden = !ok; if (ok) shownCards++; });
+    var ws = words(), shownCards = 0, shownNotes = 0, tabCards = 0;
+    cards.forEach(function (c) {
+      var base = inTab(c); if (base) tabCards++;
+      var ok = base && hasTopic(c, topic) && matches(c, ws);
+      c.hidden = !ok; if (ok) shownCards++;
+      var sn = ok ? snippet(c, ws) : '';
+      c._hit.innerHTML = sn; c._hit.hidden = !sn;
+    });
+    // topic chips: only topics present in the current section, with counts for that section
+    topicBtns.forEach(function (b) {
+      if (!b.dataset.topic) return;
+      var n = cards.filter(function (c) { return inTab(c) && hasTopic(c, b.dataset.topic); }).length;
+      b.hidden = n === 0; b.querySelector('span').textContent = n;
+    });
     items.forEach(function (li) {
-      var text = li.textContent.toLowerCase();
-      var ok = (!tab || li.dataset.tab === tab) && (!topic || li.dataset.topic === topic) &&
-        words.every(function (w) { return text.indexOf(w) >= 0; });
+      var ok = inTab(li) && (!noteTopic || li.dataset.topic === noteTopic) && matches(li, ws);
       li.hidden = !ok; if (ok) shownNotes++;
     });
     chips.forEach(function (b) { if (b.dataset.topic) b.hidden = !!tab && b.dataset.tab !== tab; });
-    var notesInTab = items.filter(function (li) { return !tab || li.dataset.tab === tab; }).length;
+    var notesInTab = items.filter(inTab).length;
     postsSec.hidden = shownCards === 0;
     if (notesSec) {
-      notesSec.hidden = notesInTab === 0;
-      document.getElementById('nl-count').textContent = notesInTab;
-      document.getElementById('nl-empty').hidden = shownNotes > 0 || notesInTab === 0;
+      notesSec.hidden = notesInTab === 0 || (ws.length > 0 && shownNotes === 0);
+      $('nl-count').textContent = notesInTab;
+      $('nl-empty').hidden = shownNotes > 0 || notesInTab === 0;
     }
-    document.getElementById('blog-empty').hidden = shownCards > 0 || notesInTab > 0;
+    var filtering = ws.length > 0 || !!topic;
+    var cnt = $('blog-count');
+    cnt.hidden = !filtering;
+    if (filtering) cnt.textContent = shownCards + (shownCards === 1 ? ' post' : ' posts') + (items.length ? ' and ' + shownNotes + (shownNotes === 1 ? ' note' : ' notes') : '') + ' match' + (shownCards + shownNotes === 1 ? 'es' : '') + '.';
+    var empty = $('blog-empty');
+    empty.hidden = shownCards > 0 || shownNotes > 0;
+    empty.textContent = (tabCards === 0 && notesInTab === 0) ? 'No posts in this section yet.' : 'Nothing matches. Try fewer words or another topic.';
+  }
+  function setUrl() {
+    var u = new URL(location.href);
+    if (q.value.trim()) u.searchParams.set('q', q.value.trim()); else u.searchParams.delete('q');
+    if (topic) u.searchParams.set('topic', topic); else u.searchParams.delete('topic');
+    u.hash = tab ? '#' + tab : '';
+    history.replaceState(null, '', u.pathname + u.search + u.hash);
   }
   function setTab(t, push) {
-    tab = t; topic = '';
+    tab = t; noteTopic = '';
     tabBtns.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'); });
     chips.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.topic === '' ? 'true' : 'false'); });
-    if (push) history.replaceState(null, '', t ? '#' + t : location.pathname);
-    apply();
+    if (topic && !cards.some(function (c) { return inTab(c) && hasTopic(c, topic); })) setTopic('');
+    apply(); if (push) setUrl();
+  }
+  function setTopic(t) {
+    topic = t;
+    topicBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.topic === t ? 'true' : 'false'); });
   }
   tabBtns.forEach(function (b) { b.addEventListener('click', function () { setTab(b.dataset.tab, true); }); });
+  topicBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setTopic(topic === b.dataset.topic ? '' : b.dataset.topic); apply(); setUrl(); });
+  });
   chips.forEach(function (b) {
     b.addEventListener('click', function () {
-      topic = b.dataset.topic;
+      noteTopic = b.dataset.topic;
       chips.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       apply();
     });
   });
-  q.addEventListener('input', apply);
-  var h = location.hash.replace('#', '');
+  q.addEventListener('focus', loadIndex);
+  q.addEventListener('input', function () { loadIndex(); apply(); setUrl(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== q && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); q.focus(); }
+  });
+
+  var params = new URLSearchParams(location.search), h = location.hash.replace('#', '');
+  if (params.get('q')) { q.value = params.get('q'); loadIndex(); }
+  if (params.get('topic') && topicBtns.some(function (b) { return b.dataset.topic === params.get('topic'); })) setTopic(params.get('topic'));
   setTab(['finance', 'trading', 'security'].indexOf(h) >= 0 ? h : '', false);
 })();
 </script>

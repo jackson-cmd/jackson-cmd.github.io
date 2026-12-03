@@ -2,6 +2,7 @@
 title: "Buying When the VIX Is High: S&P 500 Returns by Fear Level since 1990"
 date: 2026-12-02 10:00:00 -0600
 blog_tab: trading
+topics: ["Market timing"]
 permalink: /blog/vix-level-and-future-returns/
 description: "S&P 500 returns over the next 12 months, grouped by the VIX close, 1990–2026. Above 40 the index rose a year later 96% of the time, but those days come from only ten episodes; between 20 and 30 a third of days were followed by losses."
 card_image: /images/blog/vix-level-and-future-returns.jpg

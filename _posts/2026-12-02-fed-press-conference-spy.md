@@ -1,5 +1,6 @@
 ---
 blog_tab: trading
+topics: ["Bonds and the Fed"]
 date: 2026-12-02 12:00:00 -0600
 title: "Does the Stock Market Fall When the Fed Chair Speaks?"
 permalink: /blog/fed-press-conference-spy/

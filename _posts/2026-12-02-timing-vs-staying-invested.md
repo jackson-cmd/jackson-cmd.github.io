@@ -2,6 +2,7 @@
 title: "Staying Invested vs Timing the Market: Best Days, Worst Days, the 200-Day Rule and Dollar-Cost Averaging since 1988"
 date: 2026-12-02 06:00:00 -0600
 blog_tab: finance
+topics: ["Market timing", "Long-term investing"]
 permalink: /blog/timing-vs-staying-invested/
 description: "S&P 500 total returns 1988–2026: missing the 10 best days cut the result by more than half, but the best days sit next to the worst ones. A 200-day moving-average rule cut the worst drop from 55% to 21% and earned 2 points a year less. Lump sums beat 12-month dollar-cost averaging 78% of the time."
 card_image: /images/blog/timing-vs-staying-invested.jpg

@@ -2,6 +2,7 @@
 title: "Do Stocks Keep Moving after Earnings? 8,000 Reports from 200 Popular U.S. Stocks"
 date: 2026-12-02 02:00:00 -0600
 blog_tab: trading
+topics: ["Stocks"]
 permalink: /blog/stocks-after-earnings/
 description: "Market-adjusted returns over the 60 trading days after 8,015 quarterly earnings reports of 202 popular U.S. stocks, grouped by the earnings-day reaction. The classic post-earnings drift is weak: the median stock after a big jump beat the market by 1.2%, and after a big drop it lagged by 0.4%."
 card_image: /images/blog/stocks-after-earnings.jpg
