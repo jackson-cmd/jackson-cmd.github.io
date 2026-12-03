@@ -17,7 +17,7 @@
 # Fixed lines the doll says outside the FAQ.
 messages:
   name: "Mengxiao's doll"
-  greeting: "Hi! I'm Mengxiao's doll. Ask me anything about this site."
+  tagline: "Ask me anything, I am super intelligent."   # the small bubble that always sits next to the doll
   welcome: "Hi, I'm Mengxiao's doll. I answer questions about Mengxiao's research, papers, teaching and this site. Pick a question below or type your own."
   hello: "Hi! Ask me about Mengxiao's research, papers, teaching, service, resources or blog."
   thanks: "You're welcome. Anything else?"

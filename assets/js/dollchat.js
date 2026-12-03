@@ -489,6 +489,7 @@
     doll.setAttribute("aria-expanded", "false");
     doll.setAttribute("aria-label", "Chat with " + (doll.getAttribute("data-name") || "the doll"));
     if (returnFocus) doll.focus({ preventScroll: true });
+    showTagline();
   }
 
   doll.setAttribute("data-name", (doll.getAttribute("aria-label") || "").replace(/^Chat with /, ""));
@@ -552,36 +553,27 @@
   }
   function emitNotes() { emit("", 3, NOTE); }
 
-  var bubbleTimer = null;
-  function showBubble(text, ms) {
-    if (isNarrow() || isOpen() || !text) return;
-    bubble.textContent = text;
+  // The small speech bubble always sits next to the doll while the chat is closed (CSS hides it while the
+  // doll is tucked against the edge on phones). Clicking it opens the chat, like clicking the doll.
+  var TAGLINE = doll.getAttribute("data-tagline") || "";
+  function showTagline() {
+    if (isOpen() || !TAGLINE) return;
+    bubble.textContent = TAGLINE;
     bubble.hidden = false;
-    clearTimeout(bubbleTimer);
-    if (ms) bubbleTimer = setTimeout(hideBubble, ms);
   }
-  function hideBubble() { bubble.hidden = true; clearTimeout(bubbleTimer); }
-  bubble.setAttribute("aria-hidden", "true");
+  function hideBubble() { bubble.hidden = true; }
+  bubble.setAttribute("aria-hidden", "true"); // the doll button already says this to screen readers
   bubble.addEventListener("click", openPanel);
+  bubble.addEventListener("mouseenter", function () { loadData(); });
 
-  doll.addEventListener("mouseenter", function () {
-    if (bubble.hidden && !isOpen()) showBubble("Ask me a question", 0);
-  });
-  doll.addEventListener("mouseleave", function () {
-    if (bubble.textContent === "Ask me a question") hideBubble();
-  });
-
-  // Say hello once per visit.
-  if (!store.get("dc-greeted")) {
-    setTimeout(function () {
-      if (isOpen()) return;
-      doAction("wave");
-      showBubble(doll.getAttribute("data-greeting"), 6500);
-      store.set("dc-greeted", "1");
-    }, 2200);
-  } else if (!reduceMotion) {
-    setTimeout(function () { doAction("hop"); }, 1200);
-  }
+  // Say hello: a wave on the first page of a visit, a hop on later pages; the bubble pops in with it.
+  var greeted = !!store.get("dc-greeted");
+  setTimeout(function () {
+    if (isOpen()) return;
+    showTagline();
+    doAction(greeted ? "hop" : "wave");
+    store.set("dc-greeted", "1");
+  }, greeted ? 600 : 1200);
 
   // Idle: a small move every few seconds; falls asleep when the visitor has been still for a while.
   var lastActivity = Date.now();
