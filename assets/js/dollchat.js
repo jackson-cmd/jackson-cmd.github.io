@@ -878,14 +878,24 @@
   var SCENE_BASE = doll.getAttribute("data-scenes") || "";
   var scene = { running: false, kind: null, onActivity: null, lastEnd: 0, count: 0, actors: [], timers: [] };
   var stage = null;
-  var DW = 96, DH = 160;              // the doll's box in its corner (pose canvas 3:5)
+  // Sizes at the desktop doll size (96 x 160); measure() scales them to the doll's real box (smaller on phones).
+  var DW = 96, DH = 160, GAP = 12, K = 1;
   var DRAGON = { w: 210, h: 140 };    // dragon with rider, facing left
   var FIRE = { w: 212, h: 140 };      // same dragon breathing fire; right edges line up with DRAGON, flames start at its left edge
   var BOT = { w: 92, h: 92 };         // rogue AI robot, facing right
+  function measure() {
+    var cs = getComputedStyle(doll), rs = getComputedStyle(root);
+    DW = parseFloat(cs.width) || 96; DH = parseFloat(cs.height) || 160;
+    GAP = parseFloat(rs.bottom) || 12;
+    K = DH / 160;
+    DRAGON = { w: Math.round(210 * K), h: Math.round(140 * K) };
+    FIRE = { w: Math.round(212 * K), h: Math.round(140 * K) };
+    BOT = { w: Math.round(92 * K), h: Math.round(92 * K) };
+  }
   var INTERRUPT = { interrupted: true };
 
   function scenesOn() {
-    return !!SCENE_BASE && !reduceMotion && finePointer && mq("(min-width: 760px)");
+    return !!SCENE_BASE && !reduceMotion && innerWidth >= 300;
   }
   function sceneSrc(n) { return SCENE_BASE + n + ".webp"; }
   function preloadScenes() {
@@ -912,7 +922,7 @@
     scene.actors.push(a);
     return a;
   }
-  function size(a, w, h) { a.style.width = w + "px"; a.style.height = h + "px"; a._w = w; a._h = h; }
+  function size(a, w, h) { a.style.width = w + "px"; a.style.height = h + "px"; a.style.bottom = (a.classList.contains("is-flying") ? GAP + Math.round(40 * K) : GAP) + "px"; a._w = w; a._h = h; }
   function place(a, x) { a._x = x; a.style.transform = "translateX(" + Math.round(x) + "px)"; }
   function glide(a, toX, pxPerSec, easing) {
     var from = a._x, ms = Math.max(150, Math.abs(toX - from) / pxPerSec * 1000);
@@ -960,7 +970,8 @@
     setAway(false);
     showTagline();
   }
-  function homeX() { return innerWidth - 16 - DW; }
+  function homeX() { return innerWidth - (parseFloat(getComputedStyle(root).right) || 16) - DW; }
+  function speed(desktop) { return Math.max(150, desktop * Math.min(1, innerWidth / 1280) * 1.25); }
 
   function runFrames(a, on) {
     if (a._frames) { clearInterval(a._frames); a._frames = null; }
@@ -970,9 +981,9 @@
     a._img.src = sceneSrc("run1");
     a._frames = setInterval(function () { f = 3 - f; a._img.src = sceneSrc("run" + f); }, 150);
   }
-  function runTo(a, x, speed) {
+  function runTo(a, x, pxPerSec) {
     a.classList.toggle("is-left", x < a._x);
-    return glide(a, x, speed || 300);
+    return glide(a, x, pxPerSec || speed(300));
   }
 
   async function runScene() {
@@ -992,7 +1003,7 @@
       r.classList.remove("is-left");
       r._img.src = sceneSrc("rest");
       r.classList.add("is-resting");
-      var z = setInterval(function () { puff(r._x + DW * 0.62, DH * 0.42, "z", "dollstage__z"); }, 1800);
+      var z = setInterval(function () { puff(r._x + DW * 0.62, GAP + DH * 0.3, "z", "dollstage__z"); }, 1800);
       scene.timers.push(z);
       await new Promise(function (resolve) { scene.onActivity = resolve; });
       clearInterval(z);
@@ -1004,7 +1015,7 @@
     // back to the corner
     scene.onActivity = null;
     runFrames(r, true);
-    await runTo(r, homeX(), 520).catch(function () {});
+    await runTo(r, homeX(), speed(520)).catch(function () {});
     runFrames(r, false);
     finishScene();
     doAction("wave");
@@ -1022,13 +1033,13 @@
     var botStop = Math.round(fireLeft + 6 - BOT.w * 0.8);   // the robot's front just inside the flames
     place(d, W + 20); place(bot, -BOT.w - 10);
     setAway(true);
-    puff(homeX() + DW / 2, DH * 0.5, "!", "dollstage__z");
-    var walk = glide(bot, botStop, 150);
+    puff(homeX() + DW / 2, GAP + DH * 0.7, "!", "dollstage__z");
+    var walk = glide(bot, botStop, speed(150));
     await wait(900);
-    await glide(d, dragonStop, 420, "ease-out");
+    await glide(d, dragonStop, speed(420), "ease-out");
     await walk;
     bot.classList.remove("is-walking");
-    puff(botStop + BOT.w * 0.6, BOT.h + 6, "!", "dollstage__z");
+    puff(botStop + BOT.w * 0.6, GAP + BOT.h + 6, "!", "dollstage__z");
     await wait(500);
     // fire
     size(d, FIRE.w, FIRE.h); place(d, dragonStop + DRAGON.w - FIRE.w);
@@ -1037,7 +1048,7 @@
     await wait(450);
     bot._img.src = sceneSrc("rogue-burnt");
     bot.classList.add("is-hit");
-    for (var i = 0; i < 6; i++) scene.timers.push(setTimeout(function () { puff(botStop + BOT.w * (0.3 + Math.random() * 0.4), BOT.h * 0.8); }, i * 220));
+    for (var i = 0; i < 6; i++) scene.timers.push(setTimeout(function () { puff(botStop + BOT.w * (0.3 + Math.random() * 0.4), GAP + BOT.h * 0.8); }, i * 220));
     await wait(1000);
     d.classList.remove("is-firing");
     size(d, DRAGON.w, DRAGON.h); place(d, dragonStop);
@@ -1047,7 +1058,7 @@
     bot.remove();
     // fly back to the corner and land
     d.classList.add("is-left");          // the dragon art faces left; flip to face right on the way home
-    await glide(d, homeX() + DW - DRAGON.w, 360, "ease-in-out");
+    await glide(d, homeX() + DW - DRAGON.w, speed(360), "ease-in-out");
     d.classList.add("is-landing");
     await wait(350);
     finishScene();
@@ -1055,6 +1066,8 @@
   }
 
   function playScene(kind) {
+    root.classList.remove("is-tucked");
+    measure();
     scene.running = true; scene.kind = kind; scene.count += 1;
     lastIdle = "";
     var p = kind === "run" ? runScene() : dragonScene();
@@ -1065,7 +1078,8 @@
     if (Date.now() - lastActivity < 5000 || Date.now() - scene.lastEnd < 12000) return;
     playScene(scene.count % 2 === 0 ? "run" : "dragon");
   }, 1000);
-  window.addEventListener("resize", function () { if (scene.running) endSceneNow(); });
+  var lastW = innerWidth;   // phones resize the height while the address bar slides; only a new width ends a scene
+  window.addEventListener("resize", function () { if (innerWidth !== lastW) { lastW = innerWidth; if (scene.running) endSceneNow(); } });
 
   // Phones: tuck the doll against the edge while the visitor scrolls down to read, bring it back on scroll up.
   var lastY = window.scrollY;

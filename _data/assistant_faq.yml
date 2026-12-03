@@ -16,9 +16,9 @@
 
 # Fixed lines the doll says outside the FAQ.
 messages:
-  name: "Mengxiao's doll"
+  name: "Mengxiao's SI"
   tagline: "Ask me anything, I am super intelligent."   # the small bubble that always sits next to the doll
-  welcome: "Hi, I'm Mengxiao's doll. I answer questions about Mengxiao's research, papers, teaching and this site. Pick a question below or type your own."
+  welcome: "Hi, I'm Mengxiao's SI. I answer questions about Mengxiao's research, papers, teaching and this site. Pick a question below or type your own."
   hello: "Hi! Ask me about Mengxiao's research, papers, teaching, service, resources or blog."
   thanks: "You're welcome. Anything else?"
   bye: "Bye, and thanks for visiting."
@@ -314,6 +314,6 @@ faq:
     - "Are you a chatbot?"
     - "How does this chat work?"
     - "Is my message sent anywhere?"
-  keywords: [who, you, bot, chatbot, ai, assistant, doll, privacy, private, work, works]
+  keywords: [who, you, bot, chatbot, ai, si, assistant, doll, privacy, private, work, works]
   a: "I am a small help desk for this site. I reply only with fixed answers that restate what the site says. When your browser has a built-in AI, it only helps me pick which answer fits your question; nothing you type is sent to a server."
   links: []
