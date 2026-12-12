@@ -1,21 +1,65 @@
-The MIT License (MIT)
+Copyright (c) 2020-2026 Mengxiao Wang. All rights reserved.
 
-Copyright (c) 2016 Michael Rose
+This repository is the source of the website https://jackson-cmd.github.io.
+Different parts of it are under different terms.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Site content and site-specific code: all rights reserved
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+   Everything in this repository and on the published website that was
+   written or made for this site is copyright (c) 2020-2026 Mengxiao Wang,
+   all rights reserved, and is NOT licensed under the MIT License in
+   section 2. This includes the text of every page; the biography, CV,
+   publication, talk, teaching, service and news entries; blog posts;
+   photographs, avatars, drawings, comics, videos, figures and other
+   images; llms.txt; and the scripts, stylesheets and templates added for
+   this site that are not part of the upstream theme.
+
+   You may view the website, link to it, and quote short passages with
+   attribution and a link to the original page. Copying, republishing,
+   mirroring or hosting the website, any of its pages, or this content
+   under another domain, account or name, whether by hand or with
+   automated tools, requires prior written permission from Mengxiao Wang.
+   Nothing here limits fair use or other rights you have under applicable
+   law.
+
+   Papers, preprints and slides, and the figures in them, are also subject
+   to the rights of their co-authors and publishers.
+
+
+2. Theme code: MIT License
+
+   The site is built on the Academic Pages theme
+   (https://github.com/academicpages/academicpages.github.io), a fork of
+   Minimal Mistakes by Michael Rose. The files that come from that theme,
+   including the changes made to them here, remain under the MIT License
+   below. This license covers only that theme code. It does not cover the
+   material in section 1.
+
+   The MIT License (MIT)
+
+   Copyright (c) 2016 Michael Rose
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+
+3. Third-party material
+
+   Fonts, icon sets, JavaScript libraries, university logos and data from
+   outside sources keep their own licenses and terms.

@@ -19,6 +19,44 @@
 })();
 </script>
 
+<!-- A copy of this site served from another host shows a notice that links back to the original, and reports the
+     copy's address to the site's GoatCounter as an event named "copy: <host><path>". Archives, search caches and
+     translation proxies are left alone; *.localhost shows the notice without reporting, for local testing. -->
+<script>
+(function () {
+  var home = "jackson-cmd.github.io";
+  var host = (location.hostname || "").toLowerCase();
+  if (host === home || host === "" || host === "localhost" || host === "127.0.0.1" || host === "[::1]") return;
+  if (/(^|\.)(archive\.org|archive\.ph|archive\.today|archive\.is|translate\.goog|googleusercontent\.com|bingj\.com|baiducontent\.com|yandexwebcache\.net)$/.test(host)) return;
+
+  if (!document.getElementById("copy-notice")) {
+    var bar = document.createElement("div");
+    bar.id = "copy-notice";
+    bar.setAttribute("role", "note");
+    bar.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:1000;padding:.55em 1em;" +
+      "background:#222;color:#fff;font:500 15px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;text-align:center";
+    bar.appendChild(document.createTextNode("This page is a copy of Mengxiao Wang’s website. The original is at "));
+    var link = document.createElement("a");
+    link.href = "https://" + home + "/";
+    link.textContent = home;
+    link.style.cssText = "color:#fff;text-decoration:underline";
+    bar.appendChild(link);
+    bar.appendChild(document.createTextNode("."));
+    document.body.insertBefore(bar, document.body.firstChild);
+    var h = bar.offsetHeight;
+    var mast = document.querySelector(".masthead");
+    if (mast) mast.style.top = h + "px";
+    document.body.style.paddingTop = (parseFloat(getComputedStyle(document.body).paddingTop) || 0) + h + "px";
+  }
+
+  if (!/\.localhost$/.test(host)) {
+    var p = "copy: " + host + location.pathname;
+    new Image().src = "https://jackson-cmd.goatcounter.com/count?e=true&p=" + encodeURIComponent(p) +
+      "&t=" + encodeURIComponent(document.title || p) + "&rnd=" + Math.random().toString(36).slice(2);
+  }
+})();
+</script>
+
 <!-- Help-desk doll in the bottom-right corner; questions and answers live in _data/assistant_faq.yml -->
 {% include dollchat.html %}
 
