@@ -1,0 +1,6 @@
+# Deadlines checked by hand on the official call for papers, for venues where the public
+# trackers (sec-deadlines, ai-deadlines, se-deadlines, ccf-deadlines) are missing a cycle.
+# Keys are venue ids in assets/data/venue-planner.json. Remove an entry once a tracker has it.
+kdd:
+  - {year: 2027, kind: abstract, label: Cycle 2, date: "2027-01-18 23:59", tz: AoE, link: "https://kdd2027.kdd.org/research-track-call-for-papers/"}
+  - {year: 2027, kind: paper, label: Cycle 2, date: "2027-01-25 23:59", tz: AoE, link: "https://kdd2027.kdd.org/research-track-call-for-papers/"}

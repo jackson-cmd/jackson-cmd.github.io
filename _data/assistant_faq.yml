@@ -241,6 +241,17 @@ faq:
   links:
     - { label: "Conference deadlines", url: "/resources/security-conference-deadlines/" }
 
+- id: where-to-submit
+  q: "Where should I submit my paper?"
+  also:
+    - "Which conference fits my paper?"
+    - "Find a venue by topic"
+    - "CCF and CORE rankings"
+  keywords: [venue, venues, where, fit, ccf, core, ranking, rankings, tier, shortlist, choose]
+  a: "The Where to Submit page lets you type what your paper is about and lists the security, AI and software engineering conferences that fit (every CCF 2026 and ICORE 2026 ranked venue in these areas), with tiers, recent acceptance rates and the next deadline. Tick the ones you like, and the shortlist sorts them by the first deadline after your paper is ready."
+  links:
+    - { label: "Where to Submit", url: "/resources/where-to-submit/" }
+
 - id: pi-map
   q: "Who are the top security researchers?"
   also:

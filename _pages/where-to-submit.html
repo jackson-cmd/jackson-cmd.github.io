@@ -1,0 +1,102 @@
+---
+permalink: /resources/where-to-submit/
+title: "Where to Submit"
+author_profile: false
+description: "Find a venue for your paper: type what it is about, pick the security, AI and software engineering conferences that fit, and see them sorted by the next deadline, with CCF 2026 and ICORE 2026 tiers and recent acceptance rates."
+---
+
+<link rel="stylesheet" href="{{ '/assets/css/deadlines.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/venueplanner.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="resources-container vp">
+  <a class="res-back" href="{{ '/resources/' | relative_url }}">&larr; Resources</a><span class="res-views" data-views></span>
+
+  <p class="vp-intro">Type what your paper is about. The list shows the security, AI and software engineering conferences that fit, with their CCF 2026 and ICORE 2026 tiers, recent acceptance rates and next deadline. Tick the ones you would submit to, and your shortlist on the right puts them in deadline order.</p>
+
+  <div class="vp-search">
+    <label for="vp-q">What is your paper about?</label>
+    <input id="vp-q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. prompt injection in LLM agents, fuzzing, web privacy measurement, or a venue such as CCS">
+    <p class="vp-try">Examples:
+      <button type="button" data-q="prompt injection in LLM agents">prompt injection in LLM agents</button>
+      <button type="button" data-q="fuzzing and program repair">fuzzing and program repair</button>
+      <button type="button" data-q="web tracking and privacy measurement">web tracking and privacy measurement</button>
+      <button type="button" data-q="smart contracts and DeFi">smart contracts and DeFi</button>
+      <button type="button" data-q="LLM trading agents and financial markets">LLM trading agents</button>
+    </p>
+    <div class="vp-topics" id="vp-topics" aria-live="polite"></div>
+    <div class="vp-addtopic">
+      <label for="vp-add">Add a topic</label>
+      <select id="vp-add"><option value="">Choose…</option></select>
+    </div>
+  </div>
+
+  <div class="vp-filters">
+    <fieldset><legend>Area</legend>
+      <label><input type="checkbox" name="area" value="sec" checked> Security</label>
+      <label><input type="checkbox" name="area" value="ai" checked> AI</label>
+      <label><input type="checkbox" name="area" value="se" checked> Software</label>
+      <label><input type="checkbox" name="area" value="web" checked> Web and data</label>
+    </fieldset>
+    <fieldset><legend>CCF</legend>
+      <label><input type="checkbox" name="ccf" value="A" checked> A</label>
+      <label><input type="checkbox" name="ccf" value="B" checked> B</label>
+      <label><input type="checkbox" name="ccf" value="C" checked> C</label>
+      <label><input type="checkbox" name="ccf" value="-" checked> Not listed</label>
+    </fieldset>
+    <fieldset><legend>CORE</legend>
+      <label><input type="checkbox" name="core" value="A*" checked> A*</label>
+      <label><input type="checkbox" name="core" value="A" checked> A</label>
+      <label><input type="checkbox" name="core" value="B" checked> B</label>
+      <label><input type="checkbox" name="core" value="C" checked> C</label>
+      <label><input type="checkbox" name="core" value="-" checked> Not ranked</label>
+    </fieldset>
+    <fieldset><legend>Deadline</legend>
+      <label class="vp-ready">Paper ready by <input type="date" id="vp-ready"></label>
+      <label><input type="checkbox" id="vp-dated"> Only venues with a known date</label>
+    </fieldset>
+  </div>
+
+  <div class="vp-main">
+    <section class="vp-results" aria-label="Venues">
+      <div class="vp-bar">
+        <span id="vp-count"></span>
+        <label>Sort by
+          <select id="vp-sort">
+            <option value="rel">Best match</option>
+            <option value="date">Next deadline</option>
+            <option value="tier">Tier</option>
+            <option value="rate">Acceptance rate</option>
+          </select>
+        </label>
+      </div>
+      <div class="vp-tablewrap">
+        <table class="vp-table">
+          <thead><tr><th class="vp-pickcol"><span class="vp-sr">Pick</span></th><th>Venue</th><th>CCF</th><th>CORE</th><th>Acceptance</th><th>Next deadline</th></tr></thead>
+          <tbody id="vp-rows"></tbody>
+        </table>
+      </div>
+      <button type="button" class="vp-more" id="vp-more" hidden></button>
+    </section>
+
+    <aside class="vp-short" aria-label="Your shortlist">
+      <h2>Your shortlist <span id="vp-scount"></span></h2>
+      <p class="vp-empty" id="vp-empty">Tick venues in the list to add them here. They are sorted by the first deadline after the date your paper is ready.</p>
+      <ol id="vp-slist"></ol>
+      <div class="vp-sbtns" id="vp-sbtns" hidden>
+        <button type="button" id="vp-ics">Add to calendar (.ics)</button>
+        <button type="button" id="vp-share">Copy link</button>
+        <button type="button" id="vp-clear">Clear</button>
+      </div>
+    </aside>
+  </div>
+
+  <details class="vp-about">
+    <summary>Where the data comes from</summary>
+    <p><span id="vp-total"></span> Tiers: the <a href="https://www.ccf.org.cn/Academic_Evaluation/By_category/" target="_blank" rel="noopener">CCF list</a> (7th edition, 2026; conferences in Network and Information Security, Artificial Intelligence, and Software Engineering, Systems Software and Programming Languages) and <a href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener">ICORE 2026</a> (A*, A, B and C in Cybersecurity and Privacy, Software Engineering, Artificial Intelligence, Machine Learning, and Computer Vision), plus WWW, KDD, SIGIR, CIKM, WSDM, ICWSM and IMC, and two new venues not ranked yet (SaTML, SAIS).</p>
+    <p>Deadlines: <a href="https://sec-deadlines.github.io/" target="_blank" rel="noopener">sec-deadlines</a>, <a href="https://huggingface.co/spaces/huggingface/ai-deadlines" target="_blank" rel="noopener">AI Deadlines</a>, <a href="https://se-deadlines.github.io/" target="_blank" rel="noopener">SE Deadlines</a> and <a href="https://ccfddl.com/" target="_blank" rel="noopener">CCF Deadlines</a>, with a few dates checked on the official call for papers. When the next edition has not announced its dates, the last edition's dates are moved one year on and marked <em>expected</em>. Always confirm on the call for papers.</p>
+    <p>Acceptance rates: accepted over submitted papers, pooled over the last three editions with published numbers, from <a href="https://github.com/emeryberger/csconferences" target="_blank" rel="noopener">csconferences</a>, <a href="http://jianying.space/conference-ranking.html" target="_blank" rel="noopener">Jianying Zhou's security conference ranking</a>, CCF Deadlines and SE Deadlines. Hover over a rate to see the years. Topic matching is a keyword match against each venue's scope, so read the call for papers before you decide. Updated <span id="vp-updated"></span>.</p>
+  </details>
+</div>
+
+<script>window.VP_DATA = "{{ '/assets/data/venue-planner.json' | relative_url }}?v={{ site.time | date: '%s' }}";</script>
+<script src="{{ '/assets/js/venueplanner.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

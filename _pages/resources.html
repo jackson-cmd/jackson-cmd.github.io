@@ -2,7 +2,7 @@
 permalink: /resources/
 title: "Resources"
 author_profile: false
-description: "Resources by Mengxiao Wang. Security: conference deadlines (with AI and NLP venues), a map of the top security PIs and research groups, and every Best Paper and Distinguished Paper award at IEEE S&P, USENIX Security, CCS and NDSS."
+description: "Resources by Mengxiao Wang. Security: a venue finder that sorts security, AI and software engineering conferences by topic and next deadline, conference deadlines (with AI and NLP venues), a map of the top security PIs and research groups, and every Best Paper and Distinguished Paper award at IEEE S&P, USENIX Security, CCS and NDSS."
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/deadlines.css' | relative_url }}">
@@ -13,6 +13,15 @@ description: "Resources by Mengxiao Wang. Security: conference deadlines (with A
 
 <h2 class="res-group" id="security">Security</h2>
 <div class="res-hub">
+  <a class="res-card" href="{{ '/resources/where-to-submit/' | relative_url }}">
+    <img src="{{ '/images/resources/where-to-submit.jpg' | relative_url }}" alt="Preview of the Where to Submit page: a search box for the paper topic, a list of venues with CCF and CORE tiers, acceptance rates and next deadlines, and a shortlist sorted by deadline" loading="lazy" width="800" height="450">
+    <div class="res-body">
+      <h2>Where to Submit</h2>
+      <p>Type what your paper is about and see the security, AI and software engineering conferences that fit: every CCF 2026 A, B and C venue and every ICORE 2026 A*, A, B and C venue in these areas, with recent acceptance rates and the next deadline. Tick the ones you would submit to, and the shortlist puts them in deadline order after the date your paper is ready.</p>
+      <div class="res-chips"><span>{{ site.data.venue_planner_meta.total | default: "440+" }} conferences</span><span>Security · AI · Software</span><span>CCF &amp; CORE tiers</span><span data-views="/resources/where-to-submit/"></span></div>
+      <span class="res-go">Open the finder →</span>
+    </div>
+  </a>
   <a class="res-card" href="{{ '/resources/security-conference-deadlines/' | relative_url }}">
     <img src="{{ '/images/resources/security-conference-deadlines.jpg' | relative_url }}" alt="Preview of the security conference deadlines page: month cards listing conferences with CORE and CCF badges" loading="lazy" width="800" height="450">
     <div class="res-body">

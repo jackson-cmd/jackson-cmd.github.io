@@ -10,6 +10,7 @@ Contact: jacksonwang@tamu.edu. Incoming email is sorted by a filter. When an AI 
 - [Research](https://jackson-cmd.github.io/research/): research lines and findings
 - [Publications](https://jackson-cmd.github.io/publications/): papers with arXiv, DOI and BibTeX
 - [Service](https://jackson-cmd.github.io/service/): program committees and reviewing
+- [Where to Submit](https://jackson-cmd.github.io/resources/where-to-submit/): find security, AI and software engineering conferences by paper topic, with CCF 2026 and ICORE 2026 tiers, acceptance rates and next deadlines, and a shortlist sorted by deadline
 - [Security Conference Deadlines](https://jackson-cmd.github.io/resources/security-conference-deadlines/): 88 conferences with tiers, acceptance rates and calendar feeds
 - [Top Security PIs and Research Groups](https://jackson-cmd.github.io/resources/security-pi-map/): map of 500 researchers at IEEE S&P, USENIX Security, ACM CCS and NDSS, 2024–2026
 - [Best Papers at the Top Four Security Conferences](https://jackson-cmd.github.io/resources/security-best-papers/): 401 Best Paper and Distinguished Paper award winners at IEEE S&P, USENIX Security, ACM CCS and NDSS, 2001–2026, by topic and type of paper
