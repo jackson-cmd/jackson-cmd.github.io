@@ -102,7 +102,7 @@ def parse_when(s, tz):
 
 
 def sec_events():
-    data = yaml.safe_load(get(SEC_URL)) or []
+    data = yaml.safe_load(get(SEC_URL).replace("\t", "  ")) or []  # the file has stray tabs
     out = {}
     for c in data:
         tz = tzinfo(c.get("timezone"))
@@ -132,7 +132,7 @@ def ccf_events():
     def one(p):
         try:
             text = Path(p).read_text(encoding="utf-8") if local else get(p)
-            return yaml.safe_load(text) or []
+            return yaml.safe_load(text.replace("\t", "  ")) or []
         except Exception:
             return []
 

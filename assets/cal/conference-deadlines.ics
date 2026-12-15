@@ -9,230 +9,8 @@ X-WR-CALDESC:Upcoming paper deadlines. Source: https://jackson-cmd.github
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:codaspy-2027-paper-deadline-202611241159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20261124T112900Z
-DTEND:20261124T115900Z
-SUMMARY:CODASPY 2027 Paper deadline
-DESCRIPTION:Conference on Data and Application Security and Privacy 2027\
- nPaper deadline: 2026-11-23 23:59 UTC-12:00\nTrack: Security | Not in COR
- E | CCF C | acceptance 22%\nAbstract registration required (1 week before
-  deadline AoE).\nAlways confirm on the official call for papers.\nCalenda
- r: https://jackson-cmd.github.io/resources/security-conference-deadlines/
-URL:http://www.codaspy.org/2027/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:CODASPY deadline in 7 days
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:acisp-2027-paper-deadline-cycle-1-202612011159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20261201T112900Z
-DTEND:20261201T115900Z
-SUMMARY:ACISP 2027 Paper deadline (cycle 1)
-DESCRIPTION:Australasia Conference on Information Security and Privacy 20
- 27\nPaper deadline (cycle 1): 2026-11-30 23:59 UTC-12:00\nTrack: Security
-  | CORE B | CCF C | acceptance 29.6%\nAlways confirm on the official call
-  for papers.\nCalendar: https://jackson-cmd.github.io/resources/security-
- conference-deadlines/
-URL:https://acisp.org/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:ACISP deadline in 7 days
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:wisec-2027-paper-deadline-cycle-1-202612011159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20261201T112900Z
-DTEND:20261201T115900Z
-SUMMARY:WiSec 2027 Paper deadline (cycle 1)
-DESCRIPTION:ACM Conference on Security and Privacy in Wireless and Mobile
-  Networks 2027\nPaper deadline (cycle 1): 2026-11-30 23:59 UTC-12:00\nTra
- ck: Security | CORE B | CCF C | acceptance 20.6%\nAlways confirm on the o
- fficial call for papers.\nCalendar: https://jackson-cmd.github.io/resourc
- es/security-conference-deadlines/
-URL:https://ntu-dtc.github.io/wisec2027/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:WiSec deadline in 7 days
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:pets-2027-paper-deadline-issue-3-paper-submission-deadline-2026120111
- 59@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20261201T112959Z
-DTEND:20261201T115959Z
-SUMMARY:PETS 2027 Paper deadline (Issue 3 Paper Submission Deadline)
-DESCRIPTION:Privacy Enhancing Technologies Symposium 2027\nPaper deadline
-  (Issue 3 Paper Submission Deadline): 2026-11-30 23:59 UTC-12:00\nTrack: 
- Security | CORE A | CCF C | acceptance 23.1%\nIssue 3 Paper Submission De
- adline\nAlways confirm on the official call for papers.\nCalendar: https:
- //jackson-cmd.github.io/resources/security-conference-deadlines/
-URL:https://petsymposium.org/cfp27.php
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:PETS deadline in 7 days
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:blocksys-2027-paper-deadline-round-1-submission-deadline-202612011159
- @jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20261201T112959Z
-DTEND:20261201T115959Z
-SUMMARY:BlockSys 2027 Paper deadline (Round 1 Submission Deadline)
-DESCRIPTION:International Conference on Blockchain\, Artificial Intellige
- nce\, and Trustworthy Systems 2027\nPaper deadline (Round 1 Submission De
- adline): 2026-11-30 23:59 UTC-12:00\nTrack: Security | Not in CORE | CCF 
- C | acceptance 47.1%\nRound 1 Submission Deadline\nAlways confirm on the 
- official call for papers.\nCalendar: https://jackson-cmd.github.io/resour
- ces/security-conference-deadlines/
-URL:https://blocksys.info/2027/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:BlockSys deadline in 7 days
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:fse-2027-paper-deadline-202612021159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20261202T112959Z
-DTEND:20261202T115959Z
-SUMMARY:FSE 2027 Paper deadline
-DESCRIPTION:Fast Software Encryption 2027\nPaper deadline: 2026-12-01 23:
- 59 UTC-12:00\nTrack: Security | CORE B | CCF B | acceptance 26.3%\nToSC\,
-  Volume 2027\, Issue 1 Submission deadline\nAlways confirm on the officia
- l call for papers.\nCalendar: https://jackson-cmd.github.io/resources/sec
- urity-conference-deadlines/
-URL:https://fse.iacr.org/2027/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:FSE deadline in 7 days
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:dsn-2027-paper-deadline-202612031159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20261203T112900Z
-DTEND:20261203T115900Z
-SUMMARY:DSN 2027 Paper deadline
-DESCRIPTION:International Conference on Dependable Systems and Networks 2
- 027\nPaper deadline: 2026-12-02 23:59 UTC-12:00\nTrack: Security | CORE A
-  | CCF B | acceptance 20.1%\nAbstract registration required (1 week befor
- e deadline AoE).\nAlways confirm on the official call for papers.\nCalend
- ar: https://jackson-cmd.github.io/resources/security-conference-deadlines
- /
-URL:https://dsn2027-berlin.github.io/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:DSN deadline in 7 days
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:euros-p-2027-paper-deadline-202612031159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20261203T112900Z
-DTEND:20261203T115900Z
-SUMMARY:EuroS&P 2027 Paper deadline
-DESCRIPTION:IEEE European Symposium on Security and Privacy 2027\nPaper d
- eadline: 2026-12-02 23:59 UTC-12:00\nTrack: Security | CORE A | CCF C | a
- cceptance 19.3%\nAbstract registration required (1 week before deadline A
- oE).\nAlways confirm on the official call for papers.\nCalendar: https://
- jackson-cmd.github.io/resources/security-conference-deadlines/
-URL:https://eurosp2027.ieee-security.org/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:EuroS&P deadline in 7 days
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:icaps-2027-abstract-deadline-202612081159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20261208T112959Z
-DTEND:20261208T115959Z
-SUMMARY:ICAPS 2027 Abstract deadline
-DESCRIPTION:International Conference on Automated Planning and Scheduling
-  2027\nAbstract deadline: 2026-12-07 23:59 UTC-12:00\nTrack: AI | CORE A*
-  | CCF B | acceptance 23.2%\nAlways confirm on the official call for pape
- rs.\nCalendar: https://jackson-cmd.github.io/resources/security-conferenc
- e-deadlines/
-URL:https://icaps27.icaps-conference.org/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:ICAPS deadline in 7 days
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:dimva-2027-paper-deadline-cycle-1-202612111159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20261211T112900Z
-DTEND:20261211T115900Z
-SUMMARY:DIMVA 2027 Paper deadline (cycle 1)
-DESCRIPTION:Conference on Detection of Intrusions and Malware & Vulnerabi
- lity Assessment 2027\nPaper deadline (cycle 1): 2026-12-10 23:59 UTC-12:0
- 0\nTrack: Security | CORE B | CCF C | acceptance 26.5%\nAbstract registra
- tion required (1 week before deadline AoE).\nAlways confirm on the offici
- al call for papers.\nCalendar: https://jackson-cmd.github.io/resources/se
- curity-conference-deadlines/
-URL:https://www.dimva.org/dimva2027/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:DIMVA deadline in 7 days
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:asiaccs-2027-paper-deadline-cycle-2-202612121159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20261212T112900Z
-DTEND:20261212T115900Z
-SUMMARY:AsiaCCS 2027 Paper deadline (cycle 2)
-DESCRIPTION:ACM Asia Conference on Computer and Communications Security 2
- 027\nPaper deadline (cycle 2): 2026-12-11 23:59 UTC-12:00\nTrack: Securit
- y | CORE A | CCF C | acceptance 18.3%\nAlways confirm on the official cal
- l for papers.\nCalendar: https://jackson-cmd.github.io/resources/security
- -conference-deadlines/
-URL:https://asiaccs2027.cityu.edu.mo/home/index.html
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:AsiaCCS deadline in 7 days
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:aamas-2027-paper-deadline-202612121159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20261212T112959Z
-DTEND:20261212T115959Z
-SUMMARY:AAMAS 2027 Paper deadline
-DESCRIPTION:International Joint Conference on Autonomous Agents and Multi
- -agent Systems 2027\nPaper deadline: 2026-12-11 23:59 UTC-12:00\nTrack: A
- I | CORE A | CCF B | acceptance 25.3%\nAAAI fast track\; eligible AAAI-27
-  Main Technical Track resubmissions only\nAlways confirm on the official 
- call for papers.\nCalendar: https://jackson-cmd.github.io/resources/secur
- ity-conference-deadlines/
-URL:https://warwick.ac.uk/fac/sci/dcs/aamas2027/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:AAMAS deadline in 7 days
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:icaps-2027-paper-deadline-202612151159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20261215T112959Z
 DTEND:20261215T115959Z
 SUMMARY:ICAPS 2027 Paper deadline
@@ -250,7 +28,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sec-2027-paper-deadline-202612161159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20261216T112900Z
 DTEND:20261216T115900Z
 SUMMARY:SEC 2027 Paper deadline
@@ -269,7 +47,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:icdf2c-2027-paper-deadline-full-paper-submission-deadline-20261216115
  9@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20261216T112959Z
 DTEND:20261216T115959Z
 SUMMARY:ICDF2C 2027 Paper deadline (Full Paper Submission deadline)
@@ -288,7 +66,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:naacl-2027-paper-deadline-202612241159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20261224T112959Z
 DTEND:20261224T115959Z
 SUMMARY:NAACL 2027 Paper deadline
@@ -307,7 +85,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:coling-2027-paper-deadline-202612241159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20261224T112959Z
 DTEND:20261224T115959Z
 SUMMARY:COLING 2027 Paper deadline
@@ -325,7 +103,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ijcai-2027-abstract-deadline-202701051159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270105T112959Z
 DTEND:20270105T115959Z
 SUMMARY:IJCAI 2027 Abstract deadline
@@ -344,7 +122,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:acl-2027-paper-deadline-arr-submission-202701051159@jackson-cmd.githu
  b.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270105T112959Z
 DTEND:20270105T115959Z
 SUMMARY:ACL 2027 Paper deadline (ARR Submission)
@@ -361,38 +139,17 @@ TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ccs-2027-expected-abstract-deadline-202701081159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20270108T112959Z
-DTEND:20270108T115959Z
-SUMMARY:CCS 2027 Expected abstract deadline
-DESCRIPTION:ACM Conference on Computer and Communications Security 2027\n
- Expected abstract deadline: 2027-01-07 23:59 UTC-12:00\nTrack: Security |
-  CORE A* | CCF A | acceptance 20.5%\nNot announced yet\; date estimated f
- rom the 2026 edition.\nAlways confirm on the official call for papers.\nC
- alendar: https://jackson-cmd.github.io/resources/security-conference-dead
- lines/
-URL:https://www.sigsac.org/ccs/CCS2026/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:CCS deadline in 7 days
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:esorics-2027-expected-paper-deadline-winter-202701101159@jackson-cmd.
- github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20270110T112959Z
-DTEND:20270110T115959Z
-SUMMARY:ESORICS 2027 Expected paper deadline (Winter)
-DESCRIPTION:European Symposium on Research in Computer Security 2027\nExp
- ected paper deadline (Winter): 2027-01-09 23:59 UTC-12:00\nTrack: Securit
- y | CORE A | CCF B | acceptance 15.7%\nNot announced yet\; date estimated
-  from the 2026 edition.\nAlways confirm on the official call for papers.\
- nCalendar: https://jackson-cmd.github.io/resources/security-conference-de
- adlines/
-URL:https://sites.google.com/di.uniroma1.it/esorics2026/home
+UID:esorics-2027-paper-deadline-cycle-1-202701091159@jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20270109T112900Z
+DTEND:20270109T115900Z
+SUMMARY:ESORICS 2027 Paper deadline (cycle 1)
+DESCRIPTION:European Symposium on Research in Computer Security 2027\nPap
+ er deadline (cycle 1): 2027-01-08 23:59 UTC-12:00\nTrack: Security | CORE
+  A | CCF B | acceptance 15.7%\nAlways confirm on the official call for pa
+ pers.\nCalendar: https://jackson-cmd.github.io/resources/security-confere
+ nce-deadlines/
+URL:https://www.esorics2027.org/call-for/papers
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:ESORICS deadline in 7 days
@@ -401,7 +158,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ijcai-2027-paper-deadline-202701121159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270112T112959Z
 DTEND:20270112T115959Z
 SUMMARY:IJCAI 2027 Paper deadline
@@ -419,7 +176,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:icml-2027-abstract-deadline-202701151159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270115T112959Z
 DTEND:20270115T115959Z
 SUMMARY:ICML 2027 Abstract deadline
@@ -435,19 +192,18 @@ TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ccs-2027-expected-paper-deadline-cycle-1-202701151159@jackson-cmd.git
- hub.io
-DTSTAMP:20261120T230449Z
-DTSTART:20270115T112959Z
-DTEND:20270115T115959Z
-SUMMARY:CCS 2027 Expected paper deadline (Cycle 1)
+UID:ccs-2027-paper-deadline-cycle-1-202701161159@jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20270116T112900Z
+DTEND:20270116T115900Z
+SUMMARY:CCS 2027 Paper deadline (cycle 1)
 DESCRIPTION:ACM Conference on Computer and Communications Security 2027\n
- Expected paper deadline (Cycle 1): 2027-01-14 23:59 UTC-12:00\nTrack: Sec
- urity | CORE A* | CCF A | acceptance 20.5%\nNot announced yet\; date esti
- mated from the 2026 edition.\nAlways confirm on the official call for pap
- ers.\nCalendar: https://jackson-cmd.github.io/resources/security-conferen
- ce-deadlines/
-URL:https://www.sigsac.org/ccs/CCS2026/
+ Paper deadline (cycle 1): 2027-01-15 23:59 UTC-12:00\nTrack: Security | C
+ ORE A* | CCF A | acceptance 20.5%\nBased on draft CFP. Abstract registrat
+ ion required (Jan. 11 for cycle1\, Apr. 12 for cycle 2).\nAlways confirm 
+ on the official call for papers.\nCalendar: https://jackson-cmd.github.io
+ /resources/security-conference-deadlines/
+URL:https://www.sigsac.org/ccs/CCS2027/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:CCS deadline in 7 days
@@ -457,7 +213,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ches-2027-paper-deadline-schedule-for-tches-volume-2027-3-20270116115
  9@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270116T112959Z
 DTEND:20270116T115959Z
 SUMMARY:CHES 2027 Paper deadline (Schedule for TCHES Volume 2027/3)
@@ -476,7 +232,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gecco-2027-abstract-deadline-202701191159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270119T112959Z
 DTEND:20270119T115959Z
 SUMMARY:GECCO 2027 Abstract deadline
@@ -493,7 +249,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:acns-2027-paper-deadline-cycle-2-202701221159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270122T112900Z
 DTEND:20270122T115900Z
 SUMMARY:ACNS 2027 Paper deadline (cycle 2)
@@ -511,7 +267,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:icml-2027-paper-deadline-202701231159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270123T112959Z
 DTEND:20270123T115959Z
 SUMMARY:ICML 2027 Paper deadline
@@ -528,7 +284,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gecco-2027-paper-deadline-202701261159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270126T112959Z
 DTEND:20270126T115959Z
 SUMMARY:GECCO 2027 Paper deadline
@@ -546,7 +302,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:usenix-security-2027-paper-deadline-cycle-2-202701271159@jackson-cmd.
  github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270127T112900Z
 DTEND:20270127T115900Z
 SUMMARY:USENIX Security 2027 Paper deadline (cycle 2)
@@ -564,7 +320,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:csfw-2027-paper-deadline-cycle-3-202701291159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270129T112900Z
 DTEND:20270129T115900Z
 SUMMARY:CSFW 2027 Paper deadline (cycle 3)
@@ -582,7 +338,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:colt-2027-paper-deadline-202701301159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270130T112959Z
 DTEND:20270130T115959Z
 SUMMARY:COLT 2027 Paper deadline
@@ -601,7 +357,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ijcnn-2027-paper-deadline-202702011159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270201T112959Z
 DTEND:20270201T115959Z
 SUMMARY:IJCNN 2027 Paper deadline
@@ -619,7 +375,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:blocksys-2027-paper-deadline-round-2-submission-deadline-202702011159
  @jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270201T112959Z
 DTEND:20270201T115959Z
 SUMMARY:BlockSys 2027 Paper deadline (Round 2 Submission Deadline)
@@ -639,7 +395,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:securecomm-2027-paper-deadline-cycle-1-202702021159@jackson-cmd.githu
  b.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270202T112900Z
 DTEND:20270202T115900Z
 SUMMARY:SecureComm 2027 Paper deadline (cycle 1)
@@ -656,18 +412,16 @@ TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:sac-2027-expected-paper-deadline-cycle-1-202702031159@jackson-cmd.git
- hub.io
-DTSTAMP:20261120T230449Z
-DTSTART:20270203T112959Z
-DTEND:20270203T115959Z
-SUMMARY:SAC 2027 Expected paper deadline (Cycle 1)
-DESCRIPTION:Selected Areas in Cryptography 2027\nExpected paper deadline 
- (Cycle 1): 2027-02-02 23:59 UTC-12:00\nTrack: Security | CORE B | CCF C |
-  acceptance 26.7%\nNot announced yet\; date estimated from the 2026 editi
- on.\nAlways confirm on the official call for papers.\nCalendar: https://j
- ackson-cmd.github.io/resources/security-conference-deadlines/
-URL:https://sacworkshop.org/SAC26/
+UID:sac-2027-paper-deadline-cycle-1-202702091159@jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20270209T112900Z
+DTEND:20270209T115900Z
+SUMMARY:SAC 2027 Paper deadline (cycle 1)
+DESCRIPTION:Selected Areas in Cryptography 2027\nPaper deadline (cycle 1)
+ : 2027-02-08 23:59 UTC-12:00\nTrack: Security | CORE B | CCF C | acceptan
+ ce 26.7%\nAlways confirm on the official call for papers.\nCalendar: http
+ s://jackson-cmd.github.io/resources/security-conference-deadlines/
+URL:https://sacworkshop.org/SAC27/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:SAC deadline in 7 days
@@ -676,7 +430,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sacmat-2027-paper-deadline-cycle-2-202702131159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270213T112900Z
 DTEND:20270213T115900Z
 SUMMARY:SACMAT 2027 Paper deadline (cycle 2)
@@ -694,7 +448,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:crypto-2027-expected-paper-deadline-202702131159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270213T112959Z
 DTEND:20270213T115959Z
 SUMMARY:CRYPTO 2027 Expected paper deadline
@@ -713,7 +467,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:soups-2027-expected-abstract-deadline-202702131159@jackson-cmd.github
  .io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270213T112959Z
 DTEND:20270213T115959Z
 SUMMARY:SOUPS 2027 Expected abstract deadline
@@ -731,7 +485,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wisec-2027-paper-deadline-cycle-2-202702161159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270216T112900Z
 DTEND:20270216T115900Z
 SUMMARY:WiSec 2027 Paper deadline (cycle 2)
@@ -749,7 +503,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:dimva-2027-paper-deadline-cycle-2-202702191159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270219T112900Z
 DTEND:20270219T115900Z
 SUMMARY:DIMVA 2027 Paper deadline (cycle 2)
@@ -768,7 +522,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:soups-2027-expected-paper-deadline-202702201159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270220T112959Z
 DTEND:20270220T115959Z
 SUMMARY:SOUPS 2027 Expected paper deadline
@@ -786,7 +540,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conll-2027-expected-paper-deadline-202702201159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270220T112959Z
 DTEND:20270220T115959Z
 SUMMARY:CoNLL 2027 Expected paper deadline
@@ -803,27 +557,9 @@ TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:uai-2027-expected-paper-deadline-202702261159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20270226T112959Z
-DTEND:20270226T115959Z
-SUMMARY:UAI 2027 Expected paper deadline
-DESCRIPTION:Conference on Uncertainty in Artificial Intelligence 2027\nEx
- pected paper deadline: 2027-02-25 23:59 UTC-12:00\nTrack: AI | CORE A | C
- CF B | acceptance 28.2%\nNot announced yet\; date estimated from the 2026
-  edition.\nAlways confirm on the official call for papers.\nCalendar: htt
- ps://jackson-cmd.github.io/resources/security-conference-deadlines/
-URL:https://www.auai.org/uai2026/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:UAI deadline in 7 days
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:eccv-2027-expected-abstract-deadline-202702262200@jackson-cmd.github.
  io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270226T213000Z
 DTEND:20270226T220000Z
 SUMMARY:ECCV 2027 Expected abstract deadline
@@ -841,7 +577,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:icdar-2027-abstract-deadline-202702271159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270227T112959Z
 DTEND:20270227T115959Z
 SUMMARY:ICDAR 2027 Abstract deadline
@@ -858,8 +594,25 @@ TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:uai-2027-paper-deadline-202702271159@jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20270227T112959Z
+DTEND:20270227T115959Z
+SUMMARY:UAI 2027 Paper deadline
+DESCRIPTION:Conference on Uncertainty in Artificial Intelligence 2027\nPa
+ per deadline: 2027-02-26 23:59 UTC-12:00\nTrack: AI | CORE A | CCF B | ac
+ ceptance 28.2%\nAlways confirm on the official call for papers.\nCalendar
+ : https://jackson-cmd.github.io/resources/security-conference-deadlines/
+URL:https://www.auai.org/uai2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:UAI deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:icics-2027-paper-deadline-cycle-1-202703011159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270301T112900Z
 DTEND:20270301T115900Z
 SUMMARY:ICICS 2027 Paper deadline (cycle 1)
@@ -877,7 +630,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ieee-cec-2027-paper-deadline-202703011159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270301T112959Z
 DTEND:20270301T115959Z
 SUMMARY:IEEE CEC 2027 Paper deadline
@@ -895,7 +648,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:pets-2027-paper-deadline-issue-4-paper-submission-deadline-2027030111
  59@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270301T112959Z
 DTEND:20270301T115959Z
 SUMMARY:PETS 2027 Paper deadline (Issue 4 Paper Submission Deadline)
@@ -913,7 +666,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ksem-2027-expected-paper-deadline-202703011159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270301T112959Z
 DTEND:20270301T115959Z
 SUMMARY:KSEM 2027 Expected paper deadline
@@ -932,7 +685,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:acisp-2027-paper-deadline-cycle-2-202703021159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270302T112900Z
 DTEND:20270302T115900Z
 SUMMARY:ACISP 2027 Paper deadline (cycle 2)
@@ -950,7 +703,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:icpr-2027-abstract-deadline-202703021159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270302T112959Z
 DTEND:20270302T115959Z
 SUMMARY:ICPR 2027 Abstract deadline
@@ -969,7 +722,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iros-2027-paper-deadline-202703021159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270302T112959Z
 DTEND:20270302T115959Z
 SUMMARY:IROS 2027 Paper deadline
@@ -989,7 +742,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ih-mmsec-2027-expected-paper-deadline-202703031159@jackson-cmd.github
  .io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270303T112959Z
 DTEND:20270303T115959Z
 SUMMARY:IH&MMSec 2027 Expected paper deadline
@@ -1009,7 +762,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:iccv-2027-expected-abstract-deadline-202703040959@jackson-cmd.github.
  io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270304T092959Z
 DTEND:20270304T095959Z
 SUMMARY:ICCV 2027 Expected abstract deadline
@@ -1027,7 +780,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eccv-2027-expected-paper-deadline-202703052200@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270305T213000Z
 DTEND:20270305T220000Z
 SUMMARY:ECCV 2027 Expected paper deadline
@@ -1046,7 +799,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:icdar-2027-paper-deadline-conference-track-202703061159@jackson-cmd.g
  ithub.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270306T112959Z
 DTEND:20270306T115959Z
 SUMMARY:ICDAR 2027 Paper deadline (Conference track)
@@ -1064,7 +817,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iccv-2027-expected-paper-deadline-202703080959@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270308T092959Z
 DTEND:20270308T095959Z
 SUMMARY:ICCV 2027 Expected paper deadline
@@ -1082,7 +835,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:icpr-2027-paper-deadline-202703091159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270309T112959Z
 DTEND:20270309T115959Z
 SUMMARY:ICPR 2027 Paper deadline
@@ -1100,9 +853,44 @@ TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:icann-2027-paper-deadline-202703171159@jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20270317T112959Z
+DTEND:20270317T115959Z
+SUMMARY:ICANN 2027 Paper deadline
+DESCRIPTION:International Conference on Artificial Neural Networks 2027\n
+ Paper deadline: 2027-03-16 23:59 UTC-12:00\nTrack: AI | CORE C | CCF C | 
+ acceptance 45.2%\nAlways confirm on the official call for papers.\nCalend
+ ar: https://jackson-cmd.github.io/resources/security-conference-deadlines
+ /
+URL:https://e-nns.org/icann2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ICANN deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sac-2027-paper-deadline-cycle-2-202703181159@jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20270318T112900Z
+DTEND:20270318T115900Z
+SUMMARY:SAC 2027 Paper deadline (cycle 2)
+DESCRIPTION:Selected Areas in Cryptography 2027\nPaper deadline (cycle 2)
+ : 2027-03-17 23:59 UTC-12:00\nTrack: Security | CORE B | CCF C | acceptan
+ ce 26.7%\nAlways confirm on the official call for papers.\nCalendar: http
+ s://jackson-cmd.github.io/resources/security-conference-deadlines/
+URL:https://sacworkshop.org/SAC27/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:SAC deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:iccbr-2027-expected-abstract-deadline-202703211159@jackson-cmd.github
  .io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270321T112959Z
 DTEND:20270321T115959Z
 SUMMARY:ICCBR 2027 Expected abstract deadline
@@ -1120,7 +908,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iccbr-2027-expected-paper-deadline-202703281159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270328T112959Z
 DTEND:20270328T115959Z
 SUMMARY:ICCBR 2027 Expected paper deadline
@@ -1138,7 +926,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ppsn-2027-expected-paper-deadline-202703291159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270329T112959Z
 DTEND:20270329T115959Z
 SUMMARY:PPSN 2027 Expected paper deadline
@@ -1155,31 +943,13 @@ TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:icann-2027-expected-paper-deadline-202703311159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20270331T112959Z
-DTEND:20270331T115959Z
-SUMMARY:ICANN 2027 Expected paper deadline
-DESCRIPTION:International Conference on Artificial Neural Networks 2027\n
- Expected paper deadline: 2027-03-30 23:59 UTC-12:00\nTrack: AI | CORE C |
-  CCF C | acceptance 45.2%\nNot announced yet\; date estimated from the 20
- 26 edition.\nAlways confirm on the official call for papers.\nCalendar: h
- ttps://jackson-cmd.github.io/resources/security-conference-deadlines/
-URL:https://e-nns.org/icann2026/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:ICANN deadline in 7 days
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ijcb-2027-paper-deadline-202704111159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20270411T112959Z
-DTEND:20270411T115959Z
+UID:ijcb-2027-paper-deadline-202704101159@jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20270410T112959Z
+DTEND:20270410T115959Z
 SUMMARY:IJCB 2027 Paper deadline
 DESCRIPTION:International Joint Conference on Biometrics 2027\nPaper dead
- line: 2027-04-10 23:59 UTC-12:00\nTrack: AI | CORE B | CCF C | acceptance
+ line: 2027-04-09 23:59 UTC-12:00\nTrack: AI | CORE B | CCF C | acceptance
   36.2%\nAlways confirm on the official call for papers.\nCalendar: https:
  //jackson-cmd.github.io/resources/security-conference-deadlines/
 URL:https://ijcb2027.ieee-biometrics.org/
@@ -1190,26 +960,9 @@ TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ecai-2027-paper-deadline-202704151159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20270415T112959Z
-DTEND:20270415T115959Z
-SUMMARY:ECAI 2027 Paper deadline
-DESCRIPTION:European Conference on Artificial Intelligence 2027\nPaper de
- adline: 2027-04-14 23:59 UTC-12:00\nTrack: AI | CORE A | CCF B | acceptan
- ce 19.0%\nAlways confirm on the official call for papers.\nCalendar: http
- s://jackson-cmd.github.io/resources/security-conference-deadlines/
-URL:https://ecai2027.org/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:ECAI deadline in 7 days
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:securecomm-2027-paper-deadline-cycle-2-202704161159@jackson-cmd.githu
  b.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270416T112900Z
 DTEND:20270416T115900Z
 SUMMARY:SecureComm 2027 Paper deadline (cycle 2)
@@ -1228,7 +981,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ches-2027-paper-deadline-schedule-for-tches-volume-2027-4-20270416115
  9@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270416T112959Z
 DTEND:20270416T115959Z
 SUMMARY:CHES 2027 Paper deadline (Schedule for TCHES Volume 2027/4)
@@ -1247,7 +1000,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:raid-2027-expected-paper-deadline-202704171159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270417T112959Z
 DTEND:20270417T115959Z
 SUMMARY:RAID 2027 Expected paper deadline
@@ -1265,38 +1018,18 @@ TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:esorics-2027-expected-paper-deadline-spring-202704221159@jackson-cmd.
- github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20270422T112959Z
-DTEND:20270422T115959Z
-SUMMARY:ESORICS 2027 Expected paper deadline (Spring)
-DESCRIPTION:European Symposium on Research in Computer Security 2027\nExp
- ected paper deadline (Spring): 2027-04-21 23:59 UTC-12:00\nTrack: Securit
- y | CORE A | CCF B | acceptance 15.7%\nNot announced yet\; date estimated
-  from the 2026 edition.\nAlways confirm on the official call for papers.\
- nCalendar: https://jackson-cmd.github.io/resources/security-conference-de
- adlines/
-URL:https://sites.google.com/di.uniroma1.it/esorics2026/home
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:ESORICS deadline in 7 days
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ccs-2027-expected-abstract-deadline-202704231159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
-DTSTART:20270423T112959Z
-DTEND:20270423T115959Z
-SUMMARY:CCS 2027 Expected abstract deadline
+UID:ccs-2027-paper-deadline-cycle-2-202704201159@jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20270420T112900Z
+DTEND:20270420T115900Z
+SUMMARY:CCS 2027 Paper deadline (cycle 2)
 DESCRIPTION:ACM Conference on Computer and Communications Security 2027\n
- Expected abstract deadline: 2027-04-22 23:59 UTC-12:00\nTrack: Security |
-  CORE A* | CCF A | acceptance 20.5%\nNot announced yet\; date estimated f
- rom the 2026 edition.\nAlways confirm on the official call for papers.\nC
- alendar: https://jackson-cmd.github.io/resources/security-conference-dead
- lines/
-URL:https://www.sigsac.org/ccs/CCS2026/
+ Paper deadline (cycle 2): 2027-04-19 23:59 UTC-12:00\nTrack: Security | C
+ ORE A* | CCF A | acceptance 20.5%\nBased on draft CFP. Abstract registrat
+ ion required (Jan. 11 for cycle1\, Apr. 12 for cycle 2).\nAlways confirm 
+ on the official call for papers.\nCalendar: https://jackson-cmd.github.io
+ /resources/security-conference-deadlines/
+URL:https://www.sigsac.org/ccs/CCS2027/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:CCS deadline in 7 days
@@ -1304,8 +1037,26 @@ TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:esorics-2027-paper-deadline-cycle-2-202704211159@jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20270421T112900Z
+DTEND:20270421T115900Z
+SUMMARY:ESORICS 2027 Paper deadline (cycle 2)
+DESCRIPTION:European Symposium on Research in Computer Security 2027\nPap
+ er deadline (cycle 2): 2027-04-20 23:59 UTC-12:00\nTrack: Security | CORE
+  A | CCF B | acceptance 15.7%\nAlways confirm on the official call for pa
+ pers.\nCalendar: https://jackson-cmd.github.io/resources/security-confere
+ nce-deadlines/
+URL:https://www.esorics2027.org/call-for/papers
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ESORICS deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kr-2027-abstract-deadline-202704241159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270424T112959Z
 DTEND:20270424T115959Z
 SUMMARY:KR 2027 Abstract deadline
@@ -1323,8 +1074,26 @@ TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:ecai-2027-abstract-deadline-202704271159@jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20270427T112959Z
+DTEND:20270427T115959Z
+SUMMARY:ECAI 2027 Abstract deadline
+DESCRIPTION:European Conference on Artificial Intelligence 2027\nAbstract
+  deadline: 2027-04-26 23:59 UTC-12:00\nTrack: AI | CORE A | CCF B | accep
+ tance 19.0%\nMain track\; phase 1 notification June 11\; author response 
+ June 26-30.\nAlways confirm on the official call for papers.\nCalendar: h
+ ttps://jackson-cmd.github.io/resources/security-conference-deadlines/
+URL:https://ecai2027.org/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ECAI deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kr-2027-paper-deadline-202704291159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270429T112959Z
 DTEND:20270429T115959Z
 SUMMARY:KR 2027 Paper deadline
@@ -1342,29 +1111,27 @@ TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ccs-2027-expected-paper-deadline-cycle-2-202704301159@jackson-cmd.git
- hub.io
-DTSTAMP:20261120T230449Z
-DTSTART:20270430T112959Z
-DTEND:20270430T115959Z
-SUMMARY:CCS 2027 Expected paper deadline (Cycle 2)
-DESCRIPTION:ACM Conference on Computer and Communications Security 2027\n
- Expected paper deadline (Cycle 2): 2027-04-29 23:59 UTC-12:00\nTrack: Sec
- urity | CORE A* | CCF A | acceptance 20.5%\nNot announced yet\; date esti
- mated from the 2026 edition.\nAlways confirm on the official call for pap
- ers.\nCalendar: https://jackson-cmd.github.io/resources/security-conferen
- ce-deadlines/
-URL:https://www.sigsac.org/ccs/CCS2026/
+UID:ecai-2027-paper-deadline-202705011159@jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20270501T112959Z
+DTEND:20270501T115959Z
+SUMMARY:ECAI 2027 Paper deadline
+DESCRIPTION:European Conference on Artificial Intelligence 2027\nPaper de
+ adline: 2027-04-30 23:59 UTC-12:00\nTrack: AI | CORE A | CCF B | acceptan
+ ce 19.0%\nMain track\; phase 1 notification June 11\; author response Jun
+ e 26-30.\nAlways confirm on the official call for papers.\nCalendar: http
+ s://jackson-cmd.github.io/resources/security-conference-deadlines/
+URL:https://ecai2027.org/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:CCS deadline in 7 days
+DESCRIPTION:ECAI deadline in 7 days
 TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:srds-2027-expected-abstract-deadline-202705021159@jackson-cmd.github.
  io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270502T112959Z
 DTEND:20270502T115959Z
 SUMMARY:SRDS 2027 Expected abstract deadline
@@ -1384,9 +1151,9 @@ END:VEVENT
 BEGIN:VEVENT
 UID:neurips-2027-expected-abstract-deadline-202705051159@jackson-cmd.gith
  ub.io
-DTSTAMP:20261120T230449Z
-DTSTART:20270505T112900Z
-DTEND:20270505T115900Z
+DTSTAMP:20261215T062557Z
+DTSTART:20270505T112959Z
+DTEND:20270505T115959Z
 SUMMARY:NeurIPS 2027 Expected abstract deadline
 DESCRIPTION:Conference on Neural Information Processing Systems 2027\nExp
  ected abstract deadline: 2027-05-05 11:59 UTC\nTrack: AI | CORE A* | CCF 
@@ -1403,7 +1170,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:neurips-2027-expected-paper-deadline-202705071159@jackson-cmd.github.
  io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270507T112959Z
 DTEND:20270507T115959Z
 SUMMARY:NeurIPS 2027 Expected paper deadline
@@ -1421,7 +1188,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ndss-2028-expected-paper-deadline-202705071159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270507T112959Z
 DTEND:20270507T115959Z
 SUMMARY:NDSS 2028 Expected paper deadline
@@ -1440,7 +1207,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:inscrypt-2027-expected-paper-deadline-1st-round-202705091159@jackson-
  cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270509T112959Z
 DTEND:20270509T115959Z
 SUMMARY:Inscrypt 2027 Expected paper deadline (1st Round)
@@ -1458,27 +1225,8 @@ TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:sac-2027-expected-paper-deadline-cycle-2-202705121159@jackson-cmd.git
- hub.io
-DTSTAMP:20261120T230449Z
-DTSTART:20270512T112959Z
-DTEND:20270512T115959Z
-SUMMARY:SAC 2027 Expected paper deadline (Cycle 2)
-DESCRIPTION:Selected Areas in Cryptography 2027\nExpected paper deadline 
- (Cycle 2): 2027-05-11 23:59 UTC-12:00\nTrack: Security | CORE B | CCF C |
-  acceptance 26.7%\nNot announced yet\; date estimated from the 2026 editi
- on.\nAlways confirm on the official call for papers.\nCalendar: https://j
- ackson-cmd.github.io/resources/security-conference-deadlines/
-URL:https://sacworkshop.org/SAC26/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:SAC deadline in 7 days
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:nspw-2027-expected-paper-deadline-202705151159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270515T112959Z
 DTEND:20270515T115959Z
 SUMMARY:NSPW 2027 Expected paper deadline
@@ -1496,7 +1244,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tcc-2027-expected-paper-deadline-202705201159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270520T112959Z
 DTEND:20270520T115959Z
 SUMMARY:TCC 2027 Expected paper deadline
@@ -1515,7 +1263,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:asiacrypt-2027-expected-paper-deadline-202705221159@jackson-cmd.githu
  b.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270522T112959Z
 DTEND:20270522T115959Z
 SUMMARY:ASIACRYPT 2027 Expected paper deadline
@@ -1535,7 +1283,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:bmvc-2027-expected-abstract-deadline-202705231159@jackson-cmd.github.
  io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270523T112959Z
 DTEND:20270523T115959Z
 SUMMARY:BMVC 2027 Expected abstract deadline
@@ -1554,7 +1302,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:emnlp-2027-expected-paper-deadline-arr-submission-202705261159@jackso
  n-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270526T112959Z
 DTEND:20270526T115959Z
 SUMMARY:EMNLP 2027 Expected paper deadline (ARR Submission)
@@ -1573,7 +1321,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:acsac-2027-expected-paper-deadline-202705271159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270527T112959Z
 DTEND:20270527T115959Z
 SUMMARY:ACSAC 2027 Expected paper deadline
@@ -1591,7 +1339,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bmvc-2027-expected-paper-deadline-202705301159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270530T112959Z
 DTEND:20270530T115959Z
 SUMMARY:BMVC 2027 Expected paper deadline
@@ -1609,7 +1357,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:icics-2027-paper-deadline-cycle-2-202705311159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270531T112900Z
 DTEND:20270531T115900Z
 SUMMARY:ICICS 2027 Paper deadline (cycle 2)
@@ -1627,7 +1375,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iconip-2027-expected-paper-deadline-202706011159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270601T112959Z
 DTEND:20270601T115959Z
 SUMMARY:ICONIP 2027 Expected paper deadline
@@ -1645,7 +1393,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:s-p-2028-expected-abstract-deadline-202706051159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270605T112959Z
 DTEND:20270605T115959Z
 SUMMARY:S&P 2028 Expected abstract deadline
@@ -1664,7 +1412,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:s-p-2028-expected-paper-deadline-first-paper-submission-deadline-2027
  06121159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270612T112959Z
 DTEND:20270612T115959Z
 SUMMARY:S&P 2028 Expected paper deadline (First Paper submission deadline)
@@ -1684,7 +1432,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:nlpcc-2027-expected-paper-deadline-notification-expected-to-be-unchan
  ged-202706201559@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270620T152959Z
 DTEND:20270620T155959Z
 SUMMARY:NLPCC 2027 Expected paper deadline (Notification expected to be u
@@ -1705,7 +1453,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:acml-2027-expected-paper-deadline-journal-track-202706211159@jackson-
  cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270621T112959Z
 DTEND:20270621T115959Z
 SUMMARY:ACML 2027 Expected paper deadline (Journal Track)
@@ -1723,7 +1471,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pricai-2027-expected-paper-deadline-202706281159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270628T112959Z
 DTEND:20270628T115959Z
 SUMMARY:PRICAI 2027 Expected paper deadline
@@ -1742,7 +1490,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:isc-2027-expected-paper-deadline-202707031159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270703T112959Z
 DTEND:20270703T115959Z
 SUMMARY:ISC 2027 Expected paper deadline
@@ -1761,7 +1509,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:accv-2027-expected-abstract-deadline-202707032359@jackson-cmd.github.
  io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270703T232959Z
 DTEND:20270703T235959Z
 SUMMARY:ACCV 2027 Expected abstract deadline
@@ -1779,7 +1527,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:accv-2027-expected-paper-deadline-202707052359@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270705T232959Z
 DTEND:20270705T235959Z
 SUMMARY:ACCV 2027 Expected paper deadline
@@ -1798,7 +1546,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:acml-2027-expected-paper-deadline-conference-track-202707061159@jacks
  on-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270706T112959Z
 DTEND:20270706T115959Z
 SUMMARY:ACML 2027 Expected paper deadline (Conference Track)
@@ -1816,7 +1564,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ictai-2027-expected-paper-deadline-202707221159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270722T112959Z
 DTEND:20270722T115959Z
 SUMMARY:ICTAI 2027 Expected paper deadline
@@ -1836,7 +1584,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:aaai-2028-expected-abstract-deadline-202707221159@jackson-cmd.github.
  io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270722T112959Z
 DTEND:20270722T115959Z
 SUMMARY:AAAI 2028 Expected abstract deadline
@@ -1854,7 +1602,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aaai-2028-expected-paper-deadline-202707291159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270729T112959Z
 DTEND:20270729T115959Z
 SUMMARY:AAAI 2028 Expected paper deadline
@@ -1872,7 +1620,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:emnlp-2027-expected-paper-deadline-202708031159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270803T112959Z
 DTEND:20270803T115959Z
 SUMMARY:EMNLP 2027 Expected paper deadline
@@ -1891,7 +1639,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:dai-2027-expected-paper-deadline-202708041159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270804T112959Z
 DTEND:20270804T115959Z
 SUMMARY:DAI 2027 Expected paper deadline
@@ -1910,7 +1658,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pkc-2028-expected-paper-deadline-202708171159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270817T112959Z
 DTEND:20270817T115959Z
 SUMMARY:PKC 2028 Expected paper deadline
@@ -1929,7 +1677,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ndss-2028-expected-paper-deadline-202708201159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270820T112959Z
 DTEND:20270820T115959Z
 SUMMARY:NDSS 2028 Expected paper deadline
@@ -1946,9 +1694,29 @@ TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:asiaccs-2028-expected-paper-deadline-1st-round-deadline-202708221159@
+ jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20270822T112959Z
+DTEND:20270822T115959Z
+SUMMARY:AsiaCCS 2028 Expected paper deadline (1st round Deadline)
+DESCRIPTION:ACM Asia Conference on Computer and Communications Security 2
+ 028\nExpected paper deadline (1st round Deadline): 2027-08-21 23:59 UTC-1
+ 2:00\nTrack: Security | CORE A | CCF C | acceptance 18.3%\nNot announced 
+ yet\; date estimated from the 2027 edition.\nAlways confirm on the offici
+ al call for papers.\nCalendar: https://jackson-cmd.github.io/resources/se
+ curity-conference-deadlines/
+URL:https://asiaccs2027.cityu.edu.mo/index.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:AsiaCCS deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:trustcom-2027-expected-paper-deadline-firm-submission-deadline-202708
  251559@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270825T152959Z
 DTEND:20270825T155959Z
 SUMMARY:TrustCom 2027 Expected paper deadline (Firm submission deadline)
@@ -1966,9 +1734,27 @@ TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:fse-2028-expected-paper-deadline-202709021159@jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20270902T112959Z
+DTEND:20270902T115959Z
+SUMMARY:FSE 2028 Expected paper deadline
+DESCRIPTION:Fast Software Encryption 2028\nExpected paper deadline: 2027-
+ 09-01 23:59 UTC-12:00\nTrack: Security | CORE B | CCF B | acceptance 26.3
+ %\nNot announced yet\; date estimated from the 2027 edition.\nAlways conf
+ irm on the official call for papers.\nCalendar: https://jackson-cmd.githu
+ b.io/resources/security-conference-deadlines/
+URL:https://fse.iacr.org/2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FSE deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:cscloud-2027-expected-paper-deadline-202709161159@jackson-cmd.github.
  io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270916T112959Z
 DTEND:20270916T115959Z
 SUMMARY:CSCloud 2027 Expected paper deadline
@@ -1988,7 +1774,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:icra-2028-expected-paper-deadline-extended-submission-deadline-202709
  170759@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270917T072959Z
 DTEND:20270917T075959Z
 SUMMARY:ICRA 2028 Expected paper deadline (Extended submission deadline)
@@ -2008,7 +1794,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:eurocrypt-2028-expected-paper-deadline-202709181159@jackson-cmd.githu
  b.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270918T112959Z
 DTEND:20270918T115959Z
 SUMMARY:EUROCRYPT 2028 Expected paper deadline
@@ -2028,7 +1814,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:iclr-2028-expected-abstract-deadline-202709191159@jackson-cmd.github.
  io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270919T112959Z
 DTEND:20270919T115959Z
 SUMMARY:ICLR 2028 Expected abstract deadline
@@ -2047,7 +1833,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:satml-2028-expected-abstract-deadline-202709231159@jackson-cmd.github
  .io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270923T112959Z
 DTEND:20270923T115959Z
 SUMMARY:SaTML 2028 Expected abstract deadline
@@ -2067,7 +1853,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:fc-2028-expected-paper-deadline-submission-deadline-202709251159@jack
  son-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270925T112959Z
 DTEND:20270925T115959Z
 SUMMARY:FC 2028 Expected paper deadline (Submission deadline)
@@ -2086,7 +1872,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iclr-2028-expected-paper-deadline-202709261159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270926T112959Z
 DTEND:20270926T115959Z
 SUMMARY:ICLR 2028 Expected paper deadline
@@ -2104,7 +1890,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:satml-2028-expected-paper-deadline-202709301159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270930T112959Z
 DTEND:20270930T115959Z
 SUMMARY:SaTML 2028 Expected paper deadline
@@ -2124,7 +1910,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:aistats-2028-expected-abstract-deadline-202709301159@jackson-cmd.gith
  ub.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20270930T112959Z
 DTEND:20270930T115959Z
 SUMMARY:AISTATS 2028 Expected abstract deadline
@@ -2142,9 +1928,29 @@ TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:aamas-2028-expected-abstract-deadline-202710021159@jackson-cmd.github
+ .io
+DTSTAMP:20261215T062557Z
+DTSTART:20271002T112959Z
+DTEND:20271002T115959Z
+SUMMARY:AAMAS 2028 Expected abstract deadline
+DESCRIPTION:International Joint Conference on Autonomous Agents and Multi
+ -agent Systems 2028\nExpected abstract deadline: 2027-10-01 23:59 UTC-12:
+ 00\nTrack: AI | CORE A | CCF B | acceptance 25.3%\nNot announced yet\; da
+ te estimated from the 2027 edition.\nAlways confirm on the official call 
+ for papers.\nCalendar: https://jackson-cmd.github.io/resources/security-c
+ onference-deadlines/
+URL:https://warwick.ac.uk/fac/sci/dcs/aamas2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:AAMAS deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:dfrws-2028-expected-abstract-deadline-202710031159@jackson-cmd.github
  .io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20271003T112959Z
 DTEND:20271003T115959Z
 SUMMARY:DFRWS 2028 Expected abstract deadline
@@ -2161,9 +1967,27 @@ TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:fse-2028-expected-paper-deadline-202710031159@jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20271003T112959Z
+DTEND:20271003T115959Z
+SUMMARY:FSE 2028 Expected paper deadline
+DESCRIPTION:Fast Software Encryption 2028\nExpected paper deadline: 2027-
+ 10-02 23:59 UTC-12:00\nTrack: Security | CORE B | CCF B | acceptance 26.3
+ %\nNot announced yet\; date estimated from the 2027 edition.\nAlways conf
+ irm on the official call for papers.\nCalendar: https://jackson-cmd.githu
+ b.io/resources/security-conference-deadlines/
+URL:https://conf.researchr.org/home/fse-2027
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FSE deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:aistats-2028-expected-paper-deadline-202710071159@jackson-cmd.github.
  io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20271007T112959Z
 DTEND:20271007T115959Z
 SUMMARY:AISTATS 2028 Expected paper deadline
@@ -2181,9 +2005,29 @@ TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:aamas-2028-expected-paper-deadline-main-track-202710091159@jackson-cm
+ d.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20271009T112959Z
+DTEND:20271009T115959Z
+SUMMARY:AAMAS 2028 Expected paper deadline (Main track)
+DESCRIPTION:International Joint Conference on Autonomous Agents and Multi
+ -agent Systems 2028\nExpected paper deadline (Main track): 2027-10-08 23:
+ 59 UTC-12:00\nTrack: AI | CORE A | CCF B | acceptance 25.3%\nNot announce
+ d yet\; date estimated from the 2027 edition.\nAlways confirm on the offi
+ cial call for papers.\nCalendar: https://jackson-cmd.github.io/resources/
+ security-conference-deadlines/
+URL:https://warwick.ac.uk/fac/sci/dcs/aamas2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:AAMAS deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:dfrws-2028-expected-paper-deadline-extended-deadlines-202710101159@ja
  ckson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20271010T112959Z
 DTEND:20271010T115959Z
 SUMMARY:DFRWS 2028 Expected paper deadline (Extended deadlines)
@@ -2202,7 +2046,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alt-2028-expected-paper-deadline-202710131159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20271013T112959Z
 DTEND:20271013T115959Z
 SUMMARY:ALT 2028 Expected paper deadline
@@ -2221,7 +2065,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:hotsec-2027-expected-paper-deadline-extended-202710131159@jackson-cmd
  .github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20271013T112959Z
 DTEND:20271013T115959Z
 SUMMARY:HotSec 2027 Expected paper deadline (Extended)
@@ -2240,7 +2084,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pam-2028-expected-abstract-deadline-202710161159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20271016T112959Z
 DTEND:20271016T115959Z
 SUMMARY:PAM 2028 Expected abstract deadline
@@ -2258,7 +2102,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pam-2028-expected-paper-deadline-202710161159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20271016T112959Z
 DTEND:20271016T115959Z
 SUMMARY:PAM 2028 Expected paper deadline
@@ -2277,7 +2121,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ct-rsa-2028-expected-paper-deadline-paper-submission-deadline-2027102
  31159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20271023T112959Z
 DTEND:20271023T115959Z
 SUMMARY:CT-RSA 2028 Expected paper deadline (Paper submission deadline)
@@ -2296,7 +2140,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fg-2028-expected-abstract-deadline-202710241159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20271024T112959Z
 DTEND:20271024T115959Z
 SUMMARY:FG 2028 Expected abstract deadline
@@ -2316,7 +2160,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ifip-wg-11-9-2028-expected-paper-deadline-submission-deadline-2027102
  61159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20271026T112959Z
 DTEND:20271026T115959Z
 SUMMARY:IFIP WG 11.9 2028 Expected paper deadline (Submission Deadline)
@@ -2335,7 +2179,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fg-2028-expected-paper-deadline-202710311159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20271031T112959Z
 DTEND:20271031T115959Z
 SUMMARY:FG 2028 Expected paper deadline
@@ -2355,7 +2199,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cvpr-2028-expected-abstract-deadline-202711111159@jackson-cmd.github.
  io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20271111T112959Z
 DTEND:20271111T115959Z
 SUMMARY:CVPR 2028 Expected abstract deadline
@@ -2374,7 +2218,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:s-p-2028-expected-abstract-deadline-202711111159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20271111T112959Z
 DTEND:20271111T115959Z
 SUMMARY:S&P 2028 Expected abstract deadline
@@ -2392,7 +2236,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cvpr-2028-expected-paper-deadline-202711171159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20271117T112959Z
 DTEND:20271117T115959Z
 SUMMARY:CVPR 2028 Expected paper deadline
@@ -2412,7 +2256,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:s-p-2028-expected-paper-deadline-second-paper-submission-deadline-202
  711181159@jackson-cmd.github.io
-DTSTAMP:20261120T230449Z
+DTSTAMP:20261215T062557Z
 DTSTART:20271118T112959Z
 DTEND:20271118T115959Z
 SUMMARY:S&P 2028 Expected paper deadline (Second Paper submission deadlin
@@ -2427,6 +2271,179 @@ URL:https://sp2027.ieee-security.org/index.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:S&P deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dsn-2028-expected-abstract-deadline-202711261159@jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20271126T112959Z
+DTEND:20271126T115959Z
+SUMMARY:DSN 2028 Expected abstract deadline
+DESCRIPTION:International Conference on Dependable Systems and Networks 2
+ 028\nExpected abstract deadline: 2027-11-25 23:59 UTC-12:00\nTrack: Secur
+ ity | CORE A | CCF B | acceptance 20.1%\nNot announced yet\; date estimat
+ ed from the 2027 edition.\nAlways confirm on the official call for papers
+ .\nCalendar: https://jackson-cmd.github.io/resources/security-conference-
+ deadlines/
+URL:https://dsn2027-berlin.github.io/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DSN deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:euros-p-2028-expected-abstract-deadline-202711261159@jackson-cmd.gith
+ ub.io
+DTSTAMP:20261215T062557Z
+DTSTART:20271126T112959Z
+DTEND:20271126T115959Z
+SUMMARY:EuroS&P 2028 Expected abstract deadline
+DESCRIPTION:IEEE European Symposium on Security and Privacy 2028\nExpecte
+ d abstract deadline: 2027-11-25 23:59 UTC-12:00\nTrack: Security | CORE A
+  | CCF C | acceptance 19.3%\nNot announced yet\; date estimated from the 
+ 2027 edition.\nAlways confirm on the official call for papers.\nCalendar:
+  https://jackson-cmd.github.io/resources/security-conference-deadlines/
+URL:https://eurosp2027.ieee-security.org/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:EuroS&P deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:codaspy-2028-expected-abstract-deadline-202712011159@jackson-cmd.gith
+ ub.io
+DTSTAMP:20261215T062557Z
+DTSTART:20271201T112959Z
+DTEND:20271201T115959Z
+SUMMARY:CODASPY 2028 Expected abstract deadline
+DESCRIPTION:Conference on Data and Application Security and Privacy 2028\
+ nExpected abstract deadline: 2027-11-30 23:59 UTC-12:00\nTrack: Security 
+ | Not in CORE | CCF C | acceptance 22%\nNot announced yet\; date estimate
+ d from the 2027 edition.\nAlways confirm on the official call for papers.
+ \nCalendar: https://jackson-cmd.github.io/resources/security-conference-d
+ eadlines/
+URL:https://www.codaspy.org/2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CODASPY deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fse-2028-expected-paper-deadline-202712021159@jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20271202T112959Z
+DTEND:20271202T115959Z
+SUMMARY:FSE 2028 Expected paper deadline
+DESCRIPTION:Fast Software Encryption 2028\nExpected paper deadline: 2027-
+ 12-01 23:59 UTC-12:00\nTrack: Security | CORE B | CCF B | acceptance 26.3
+ %\nNot announced yet\; date estimated from the 2027 edition.\nAlways conf
+ irm on the official call for papers.\nCalendar: https://jackson-cmd.githu
+ b.io/resources/security-conference-deadlines/
+URL:https://fse.iacr.org/2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FSE deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dsn-2028-expected-paper-deadline-202712031159@jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20271203T112959Z
+DTEND:20271203T115959Z
+SUMMARY:DSN 2028 Expected paper deadline
+DESCRIPTION:International Conference on Dependable Systems and Networks 2
+ 028\nExpected paper deadline: 2027-12-02 23:59 UTC-12:00\nTrack: Security
+  | CORE A | CCF B | acceptance 20.1%\nNot announced yet\; date estimated 
+ from the 2027 edition.\nAlways confirm on the official call for papers.\n
+ Calendar: https://jackson-cmd.github.io/resources/security-conference-dea
+ dlines/
+URL:https://dsn2027-berlin.github.io/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DSN deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:euros-p-2028-expected-paper-deadline-202712031159@jackson-cmd.github.
+ io
+DTSTAMP:20261215T062557Z
+DTSTART:20271203T112959Z
+DTEND:20271203T115959Z
+SUMMARY:EuroS&P 2028 Expected paper deadline
+DESCRIPTION:IEEE European Symposium on Security and Privacy 2028\nExpecte
+ d paper deadline: 2027-12-02 23:59 UTC-12:00\nTrack: Security | CORE A | 
+ CCF C | acceptance 19.3%\nNot announced yet\; date estimated from the 202
+ 7 edition.\nAlways confirm on the official call for papers.\nCalendar: ht
+ tps://jackson-cmd.github.io/resources/security-conference-deadlines/
+URL:https://eurosp2027.ieee-security.org/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:EuroS&P deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:codaspy-2028-expected-paper-deadline-202712081159@jackson-cmd.github.
+ io
+DTSTAMP:20261215T062557Z
+DTSTART:20271208T112959Z
+DTEND:20271208T115959Z
+SUMMARY:CODASPY 2028 Expected paper deadline
+DESCRIPTION:Conference on Data and Application Security and Privacy 2028\
+ nExpected paper deadline: 2027-12-07 23:59 UTC-12:00\nTrack: Security | N
+ ot in CORE | CCF C | acceptance 22%\nNot announced yet\; date estimated f
+ rom the 2027 edition.\nAlways confirm on the official call for papers.\nC
+ alendar: https://jackson-cmd.github.io/resources/security-conference-dead
+ lines/
+URL:https://www.codaspy.org/2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CODASPY deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:aamas-2028-expected-paper-deadline-202712121159@jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20271212T112959Z
+DTEND:20271212T115959Z
+SUMMARY:AAMAS 2028 Expected paper deadline
+DESCRIPTION:International Joint Conference on Autonomous Agents and Multi
+ -agent Systems 2028\nExpected paper deadline: 2027-12-11 23:59 UTC-12:00\
+ nTrack: AI | CORE A | CCF B | acceptance 25.3%\nNot announced yet\; date 
+ estimated from the 2027 edition.\nAlways confirm on the official call for
+  papers.\nCalendar: https://jackson-cmd.github.io/resources/security-conf
+ erence-deadlines/
+URL:https://warwick.ac.uk/fac/sci/dcs/aamas2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:AAMAS deadline in 7 days
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:asiaccs-2028-expected-paper-deadline-2nd-round-deadline-202712121159@
+ jackson-cmd.github.io
+DTSTAMP:20261215T062557Z
+DTSTART:20271212T112959Z
+DTEND:20271212T115959Z
+SUMMARY:AsiaCCS 2028 Expected paper deadline (2nd round Deadline)
+DESCRIPTION:ACM Asia Conference on Computer and Communications Security 2
+ 028\nExpected paper deadline (2nd round Deadline): 2027-12-11 23:59 UTC-1
+ 2:00\nTrack: Security | CORE A | CCF C | acceptance 18.3%\nNot announced 
+ yet\; date estimated from the 2027 edition.\nAlways confirm on the offici
+ al call for papers.\nCalendar: https://jackson-cmd.github.io/resources/se
+ curity-conference-deadlines/
+URL:https://asiaccs2027.cityu.edu.mo/index.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:AsiaCCS deadline in 7 days
 TRIGGER:-P7D
 END:VALARM
 END:VEVENT

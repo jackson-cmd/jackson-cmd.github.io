@@ -1,0 +1,51 @@
+# Weekly refresh of conference deadlines for /resources/where-to-submit/ and the calendar
+# feeds on /resources/security-conference-deadlines/. Commits only when a date or rate changed.
+name: Update conference deadlines
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-deadlines
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Rebuild the venue finder data
+        run: python3 scripts/build_venue_planner.py --fetch --src "$RUNNER_TEMP/venue-src"
+      - name: Rebuild the calendar feeds
+        run: CCF_DIR="$RUNNER_TEMP/venue-src/ccf-deadlines" python3 scripts/build_deadline_ics.py
+      - name: Commit if anything changed
+        id: commit
+        run: |
+          # Ignore lines that change on every run (calendar time stamps, build dates).
+          if git diff --quiet -I'^DTSTAMP' -I'^updated:'; then
+            echo "No deadline changes this week."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/venue-planner.json _data/venue_planner_meta.yml assets/cal _data/deadline_feed.yml
+          git commit -m "Update conference deadlines"
+          git push
+          echo "pushed=1" >> "$GITHUB_OUTPUT"
+      - name: Rebuild the site
+        # Pushes made with the workflow token do not start a Pages build on their own.
+        if: steps.commit.outputs.pushed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

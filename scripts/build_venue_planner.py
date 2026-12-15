@@ -9,14 +9,17 @@ Machine Learning (4611) and Computer Vision (4603), and a few web and data
 venues (WWW, KDD, SIGIR, CIKM, WSDM, ICWSM, IMC).
 
 Sources (all public):
-  ccf2026.html       https://ccf.atom.im/  (CCF list, 7th edition, March 2026)
-  icore2026.csv      https://portal.core.edu.au/conf-ranks/  (ICORE2026 export)
+  scripts/data/ccf2026_conferences.csv   CCF list, 7th edition (March 2026), from https://ccf.atom.im/
+  scripts/data/icore2026.csv             https://portal.core.edu.au/conf-ranks/  (ICORE2026 export)
+                     (both snapshots; refresh with --fetch-ranks when a new edition comes out)
   ccf-deadlines/     https://github.com/ccfddl/ccf-deadlines   (deadlines, acceptance rates)
   sec-deadlines/     https://github.com/sec-deadlines/sec-deadlines.github.io
   ai-deadlines/      https://github.com/huggingface/ai-deadlines
   se-deadlines/      https://github.com/se-deadlines/se-deadlines.github.io
   csconferences/     https://github.com/emeryberger/csconferences  (acceptance rates)
-  optional: --zhou confrank_years.csv  (Jianying Zhou's security ranking, parsed)
+  scripts/data/security_acceptance_zhou.csv  (Jianying Zhou's security ranking, parsed;
+                     refresh by hand from http://jianying.space/conference-ranking.html)
+Scheduled by .github/workflows/update-deadlines.yml (weekly).
 
 Run from the repository root:
   python3 scripts/build_venue_planner.py --src /tmp/venue-src --fetch
@@ -76,6 +79,8 @@ EXTRA = [
     ("sais", "SAIS", "USENIX Conference on Secure Agentic-AI Systems", "sec"),
 ]
 OVERRIDES = ROOT / "scripts/venue_planner_overrides.yml"
+CCF_CSV = ROOT / "scripts/data/ccf2026_conferences.csv"     # abbr, name, rank, type, field
+CORE_CSV = ROOT / "scripts/data/icore2026.csv"              # ICORE2026 export
 # Zhou's names -> key
 ZHOU = {"IEEE S&P": "sp", "USENIX Sec": "usenixsecurity", "ACM CCS": "ccs", "NDSS": "ndss",
         "Eurocrypt": "eurocrypt", "Crypto": "crypto", "CHES": "ches", "FC": "fc", "IEEE EuroS&P": "eurosp",
@@ -312,6 +317,7 @@ def get(url):
 
 
 def fetch(src):
+    """Deadline and acceptance-rate sources change weekly; fetch them every run."""
     src.mkdir(parents=True, exist_ok=True)
     for name, url in REPOS.items():
         d = src / name
@@ -319,26 +325,36 @@ def fetch(src):
             subprocess.run(["git", "-C", str(d), "pull", "-q", "--ff-only"], check=False)
         else:
             subprocess.run(["git", "clone", "-q", "--depth", "1", url, str(d)], check=True)
-    (src / "ccf2026.html").write_bytes(get(CCF_URL))
-    (src / "icore2026.csv").write_bytes(get(CORE_URL))
 
 
-# ------------------------------------------------------------------------- rank lists
-def ccf_list(src):
-    t = (src / "ccf2026.html").read_text(encoding="utf-8", errors="replace")
+def fetch_ranks():
+    """The CCF and CORE lists change every few years; refresh the snapshots by hand."""
+    t = get(CCF_URL).decode("utf-8", errors="replace")
     if "第七版" not in t:
-        sys.exit("ccf.atom.im no longer shows the 7th edition; check the CCF list before building")
+        sys.exit("ccf.atom.im no longer shows the 7th edition; check the CCF list first")
     rows = []
     for r in re.findall(r"<tr[^>]*>(.*?)</tr>", t, re.S):
         cells = [htmlmod.unescape(re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)]
-        if len(cells) == 6 and cells[0] != "序号" and cells[4] == "会议":
-            rows.append(dict(abbr=cells[1], name=cells[2], rank=cells[3], field=cells[5]))
+        if len(cells) == 6 and cells[0] != "序号":
+            rows.append(cells[1:])
+    with open(CCF_CSV, "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows(rows)
+    CORE_CSV.write_bytes(get(CORE_URL))
+
+
+# ------------------------------------------------------------------------- rank lists
+def ccf_list():
+    rows = []
+    with open(CCF_CSV, encoding="utf-8") as f:
+        for abbr, name, rank, kind, field in csv.reader(f):
+            if kind == "会议":
+                rows.append(dict(abbr=abbr, name=name, rank=rank, field=field))
     return rows
 
 
-def core_list(src):
+def core_list():
     rows = []
-    with open(src / "icore2026.csv", encoding="utf-8", errors="replace") as f:
+    with open(CORE_CSV, encoding="utf-8", errors="replace") as f:
         for r in csv.reader(f):
             if len(r) < 6:
                 continue
@@ -584,10 +600,14 @@ def summarize_rate(years, now_year):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True, type=Path)
-    ap.add_argument("--fetch", action="store_true")
-    ap.add_argument("--zhou", default="")
+    ap.add_argument("--fetch", action="store_true", help="clone or update the deadline and rate sources into --src")
+    ap.add_argument("--fetch-ranks", action="store_true", help="refresh the CCF and ICORE snapshots in scripts/data")
+    ap.add_argument("--zhou", default=str(ROOT / "scripts/data/security_acceptance_zhou.csv"),
+                    help="Jianying Zhou's per-year security acceptance numbers (parsed snapshot of jianying.space)")
     ap.add_argument("--today", default="")
     args = ap.parse_args()
+    if args.fetch_ranks:
+        fetch_ranks()
     if args.fetch:
         fetch(args.src)
     now = dt.datetime.now(dt.timezone.utc)
@@ -595,8 +615,8 @@ def main():
         now = dt.datetime.fromisoformat(args.today).replace(tzinfo=dt.timezone.utc)
     horizon = now + dt.timedelta(days=550)
 
-    ccf = ccf_list(args.src)
-    core = core_list(args.src)
+    ccf = ccf_list()
+    core = core_list()
     core_by_key = {}
     for r in core:
         if r["rank"] in CORE_RANKS or True:
@@ -824,6 +844,16 @@ def main():
                 areas=AREAS,
                 topics=[dict(id=t[0], label=t[1], area=t[2], kw=[x.strip() for x in t[3].split(",") if x.strip()]) for t in TOPICS],
                 venues=out)
+    # Keep the old file (and its date) when nothing but the build date would change, so the
+    # scheduled workflow commits only real updates.
+    if OUT.exists():
+        try:
+            old = json.loads(OUT.read_text(encoding="utf-8"))
+            if {k: v for k, v in old.items() if k != "updated"} == json.loads(json.dumps({k: v for k, v in meta.items() if k != "updated"}, ensure_ascii=False)):
+                print("no change")
+                return 0
+        except ValueError:
+            pass
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (ROOT / "_data/venue_planner_meta.yml").write_text(yaml.safe_dump(dict(updated=meta["updated"], **meta["counts"]), sort_keys=False), encoding="utf-8")
