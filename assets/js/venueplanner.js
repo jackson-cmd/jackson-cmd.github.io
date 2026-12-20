@@ -1,5 +1,6 @@
 /* Where to Submit: venue finder and deadline shortlist. Data: assets/data/venue-planner.json
-   (built by scripts/build_venue_planner.py). */
+   (built by scripts/build_venue_planner.py) and assets/data/venue-topic-vectors.json
+   (built by scripts/build_topic_vectors.mjs). */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -33,9 +34,88 @@
     return t;
   }
 
+  // Matching by meaning. A small text-embedding model (all-MiniLM-L6-v2: about 23 MB, plus a
+  // 4.6 MB runtime, cached by the browser after the first visit) runs on the visitor's device.
+  // It turns the query into a vector and compares it with precomputed topic vectors, so
+  // "stealing secrets from CPU caches" finds systems security without any keyword. What the
+  // visitor types never leaves the page. Keyword matching works on its own while the model
+  // loads, and alone if the model cannot run.
+  var LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js';
+  var SEM_MIN = 0.36, SEM_GAP = 0.10, SEM_MAX = 3;
+  var SEM = { state: 'idle', cache: {}, busy: false };
+
+  function semKey() { return $('vp-q').value.trim().toLowerCase(); }
+
+  function semLoad() {
+    if (SEM.state !== 'idle') return;
+    var c = navigator.connection;
+    if (!window.VP_VEC || typeof WebAssembly !== 'object' || (c && c.saveData)) { SEM.state = 'off'; return; }
+    SEM.state = 'loading';
+    var load = new Function('u', 'return import(u)');
+    Promise.all([fetch(window.VP_VEC).then(function (r) { return r.json(); }), load(LIB)]).then(function (res) {
+      var V = res[0], T = res[1], raw = atob(V.vectors);
+      SEM.dim = V.dim; SEM.pooling = V.pooling; SEM.topics = V.topics; SEM.scale = V.scale;
+      SEM.vec = new Int8Array(raw.length);
+      for (var i = 0; i < raw.length; i++) SEM.vec[i] = raw.charCodeAt(i) << 24 >> 24;
+      T.env.allowLocalModels = false;
+      return T.pipeline('feature-extraction', V.model, { dtype: V.dtype, revision: V.revision });
+    }).then(function (ext) {
+      SEM.ext = ext; SEM.state = 'ready';
+      if (semKey()) semAsk(); else render();
+    }).catch(function (e) {
+      SEM.state = 'off'; render();
+      if (window.console) console.warn('Where to Submit: matching by meaning is off (' + ((e && e.message) || e) + ')');
+    });
+  }
+
+  // Topic -> weight: the best topic, plus up to two more that score close to it.
+  function semTopics(v) {
+    var best = {}, d = SEM.dim, i, j, x, id;
+    for (i = 0; i < SEM.topics.length; i++) {
+      id = SEM.topics[i];
+      if (!TOPIC[id]) continue;
+      for (x = 0, j = 0; j < d; j++) x += v[j] * SEM.vec[i * d + j];
+      x *= SEM.scale[i];
+      if (!(best[id] >= x)) best[id] = x;
+    }
+    var ids = Object.keys(best).sort(function (a, b) { return best[b] - best[a]; });
+    var top = best[ids[0]], out = {};
+    ids.slice(0, SEM_MAX).forEach(function (k) {
+      if (best[k] >= SEM_MIN && best[k] >= top - SEM_GAP) out[k] = 1 - (top - best[k]) * 5;
+    });
+    return out;
+  }
+
+  function semAsk() {
+    var q = semKey();
+    if (!q || SEM.cache[q]) return;
+    if (SEM.state === 'idle') semLoad();
+    if (SEM.state !== 'ready' || SEM.busy) return;
+    SEM.busy = true;
+    SEM.ext([q], { pooling: SEM.pooling, normalize: true }).then(function (out) {
+      SEM.cache[q] = semTopics(out.data);
+    }, function () { SEM.cache[q] = {}; }).then(function () {
+      SEM.busy = false;
+      if (semKey() === q) render(); else semAsk();
+    });
+  }
+
+  // Keywords first. Without a keyword hit the model's topics are used as they are; with one,
+  // the model adds only its best topic, so a precise query is not diluted.
+  function detectAll(q) {
+    var t = detect(q), s = SEM.cache[q.trim().toLowerCase()];
+    if (!s) return t;
+    var kw = Object.keys(t).length > 0;
+    Object.keys(s).forEach(function (k, i) {
+      if (kw && i > 0) return;
+      t[k] = Math.max(t[k] || 0, kw ? 0.8 * s[k] : s[k]);
+    });
+    return t;
+  }
+
   function activeTopics() {
     var q = $('vp-q').value.trim();
-    var t = detect(q);
+    var t = detectAll(q);
     Object.keys(manual).forEach(function (k) { t[k] = 1; });
     Object.keys(removed).forEach(function (k) { delete t[k]; });
     return t;
@@ -115,6 +195,7 @@
   }
 
   function render() {
+    semAsk();
     var q = $('vp-q').value.trim().toLowerCase();
     var qTokens = q.split(/[\s,;/]+/).filter(Boolean);
     var topics = activeTopics();
@@ -167,14 +248,18 @@
 
   function renderTopics(topics) {
     var box = $('vp-topics');
-    var ids = Object.keys(topics);
-    var gone = Object.keys(removed).filter(function (k) { return detect($('vp-q').value)[k] || manual[k]; });
-    if (!ids.length && !gone.length) { box.innerHTML = $('vp-q').value.trim() ? '<span class="vp-muted">No topic recognised; searching venue names instead. Add a topic below.</span>' : ''; return; }
+    var q = $('vp-q').value.trim();
+    var ids = Object.keys(topics), kw = detect(q);
+    var gone = Object.keys(removed).filter(function (k) { return detectAll(q)[k] || manual[k]; });
+    var bySem = ids.filter(function (id) { return !kw[id] && !manual[id]; });
+    var note = q && SEM.state === 'loading' ? ' <span class="vp-muted vp-semnote">Loading a small language model to match by meaning (about 28 MB, first visit only)…</span>'
+      : bySem.length ? ' <span class="vp-muted vp-semnote">· ' + (bySem.length === ids.length ? 'matched' : 'some matched') + ' by meaning, with a language model that runs in your browser</span>' : '';
+    if (!ids.length && !gone.length) { box.innerHTML = q ? '<span class="vp-muted">No topic recognised; searching venue names instead. Add a topic below.</span>' + note : ''; return; }
     box.innerHTML = '<span class="vp-muted">Matching on:</span> ' + ids.map(function (id) {
-      return '<button type="button" class="vp-topic" data-rm="' + id + '" title="Remove this topic">' + esc(TOPIC[id].label) + ' <span aria-hidden="true">×</span></button>';
+      return '<button type="button" class="vp-topic" data-rm="' + id + '" title="' + (bySem.indexOf(id) >= 0 ? 'Matched by meaning. ' : '') + 'Remove this topic">' + esc(TOPIC[id].label) + ' <span aria-hidden="true">×</span></button>';
     }).join(' ') + gone.map(function (id) {
       return ' <button type="button" class="vp-topic is-off" data-back="' + id + '" title="Use this topic again">' + esc(TOPIC[id].label) + '</button>';
-    }).join('');
+    }).join('') + note;
   }
 
   function renderShort(from) {
@@ -265,6 +350,7 @@
     else { try { picked = (JSON.parse(localStorage.getItem(KEY) || '[]') || []).filter(function (id) { return DATA.byId[id]; }); } catch (e) { picked = []; } }
 
     var timer;
+    $('vp-q').addEventListener('focus', semLoad);
     $('vp-q').addEventListener('input', function () { removed = {}; limit = 60; clearTimeout(timer); timer = setTimeout(render, 120); });
     document.querySelector('.vp-try').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-q]'); if (!b) return;

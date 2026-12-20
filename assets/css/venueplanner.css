@@ -75,7 +75,8 @@ html[data-theme="dark"] .vp {
 .vp-topic.is-off { color: var(--vp-faint); border-style: dashed; text-decoration: line-through; }
 .vp-muted { color: var(--vp-muted); font-size: 0.8rem; }
 .vp-addtopic { margin-top: 0.5rem; display: flex; gap: 0.5rem; align-items: center; font-size: 0.82rem; color: var(--vp-ink-3); }
-.vp-addtopic select { padding: 0.2rem; border: 1px solid var(--vp-line-2); border-radius: 3px; max-width: 100%; }
+.vp-addtopic label { white-space: nowrap; }
+.vp-addtopic select { min-width: 0; padding: 0.2rem; border: 1px solid var(--vp-line-2); border-radius: 3px; max-width: 100%; }
 
 .vp-filters { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0.9rem 0 0.4rem; }
 .vp-filters fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.75rem; align-items: center; }
