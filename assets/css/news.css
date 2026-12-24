@@ -42,25 +42,29 @@ html[data-theme="dark"] .news-item:first-child::before { background: #c46a6a; bo
   color: var(--global-text-color-light, inherit);
 }
 .news-text a { text-decoration-thickness: 1px; }
+.news-text a::after { content: ""; position: absolute; inset: 0; }   /* the whole row opens the paper or tool */
+.news-item:hover { background: var(--global-code-background-color, rgba(128, 128, 128, 0.1)); }
 @media (max-width: 600px) {
   .news-item { grid-template-columns: 1fr; gap: 0.1em; }
 }
 
-/* Wide screens: News sits in a right-hand column next to the text, outside the reading column. */
+/* Wide screens: News sits in a right-hand column next to the text, outside the reading column.
+   On narrower screens it stays where about.md includes it, after the introduction. */
 @media (min-width: 1280px) {
+  .page__content { position: relative; }
   .news {
     --news-w: min(calc(50vw - 460px), 300px);
-    float: right;
+    position: absolute;
+    top: 0;
+    left: calc(100% + 28px);
     width: var(--news-w);
-    margin: 0.3em calc(-1 * var(--news-w) - 28px) 1em 0;
+    margin: 0.3em 0 0;
     font-size: 0.92em;
   }
   .news h1 {
     margin: 0 0 0.5em;
     padding-bottom: 0.3em;
     font-size: 1.15em;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     border-bottom: 1px solid var(--global-border-color);
   }
   .news-box { max-height: 30em; }

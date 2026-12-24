@@ -1,26 +1,37 @@
 # Items for the News box on the About page (newest first). `text` is Markdown.
-# The box is switched off in _pages/about.md (Liquid comment) until there is news worth showing.
+# For now: papers (arXiv releases and published papers) and the four Resources tools. Everything else stays
+# commented out. Each item has exactly one link; the whole row is clickable and opens it (assets/css/news.css).
 - date: 2026-12-21
-  text: "New preprint: [M(IS)USE](/publication/2026-12-misuse), led by Wanda Guo, measures what proactive AI assistants read and do beyond the task they were given."
+  text: "New preprint, led by Wanda Guo: [M(IS)USE](/publication/2026-12-misuse) measures what AI assistants read and do beyond the task."
 - date: 2026-12-19
-  text: "New preprint: [PhantomMail](/publication/2026-12-phantommail) misleads LLM email assistants with text the user cannot see and with impostor replies."
+  text: "New preprint: [PhantomMail](/publication/2026-12-phantommail) misleads LLM email assistants with text the user cannot see."
 - date: 2026-12-16
-  text: "New preprint: [Pre-Q-Day Watch](/publication/2026-12-pre-q-day-watch) tracks the post-quantum transition of 15,103 websites every day."
-- date: 2026-11-28
-  text: "Released [ROGUE-AI Bench](https://jackson-cmd.github.io/rogue-ai-bench/), an open benchmark built from replications of real rogue AI agent incidents."
+  text: "New preprint: [Pre-Q-Day Watch](/publication/2026-12-pre-q-day-watch) tests 15,103 websites daily through the post-quantum transition."
+- date: 2026-12-15
+  text: "New tool: [Where to Submit](/resources/where-to-submit/) finds conferences that fit your paper."
+# - date: 2026-11-28
+#   text: "Released [ROGUE-AI Bench](https://jackson-cmd.github.io/rogue-ai-bench/), an open benchmark built from replications of real rogue AI agent incidents."
+- date: 2026-11-25
+  text: "New tool: [Best Papers](/resources/security-best-papers/) at the top four security conferences."
 - date: 2026-11-19
-  text: "New preprint: [ROGUE-AI](/publication/2026-11-rogue-ai) rebuilds reported rogue AI agent incidents offline and tests the cause each report blames."
+  text: "New preprint: [ROGUE-AI](/publication/2026-11-rogue-ai) replicates real rogue AI agent incidents and tests their cause."
+- date: 2026-11-15
+  text: "New tool: [Top Security PIs](/resources/security-pi-map/), a map of 500 researchers."
 - date: 2026-10-19
-  text: "New preprint: [Fake News, Real Crashes](/publication/2026-10-fake-news-real-crashes) shows that planted news steers LLM trading agents far more often than prompt injection."
+  text: "New preprint: [Fake News, Real Crashes](/publication/2026-10-fake-news-real-crashes) attacks LLM trading agents with planted news."
 - date: 2026-10-16
-  text: "New preprint: [Unbounded Losses, Unchecked Inputs](/publication/2026-10-options-trading-agents), the first measurement of the safeguards in LLM options-trading agents."
+  text: "New preprint: [Unbounded Losses, Unchecked Inputs](/publication/2026-10-options-trading-agents) measures the safeguards of options-trading agents."
+- date: 2026-10-07
+  text: "New tool: [Security Conference Deadlines](/resources/security-conference-deadlines/), with calendar feeds."
 - date: 2026-09-17
-  text: "New preprint: [Trading Agents or Market Crashers?](/publication/2026-09-trading-agents-market-crashers) rates 15 academic trading-agent designs on robustness and security."
+  text: "New preprint: [Trading Agents or Market Crashers?](/publication/2026-09-trading-agents-market-crashers) rates 15 academic trading-agent designs."
 - date: 2026-06-01
-  text: "Our paper on [Progressive Web App permission systems](/publication/2026-03-pwa-permissions) appeared at DSN 2026, supported by a Texas A&M CSE travel grant."
+  text: "Our paper on [Progressive Web App permission systems](/publication/2026-03-pwa-permissions) appeared at DSN 2026."
 - date: 2025-09-16
-  text: "New preprint: [GuardianPWA](/publication/2025-09-guardian-pwa) secures the Progressive Web App installation lifecycle."
+  text: "New preprint: [GuardianPWA](/publication/2025-09-guardian-pwa) secures Progressive Web App installation."
+- date: 2025-09-16
+  text: "New preprint: [Progressive Web App permission systems](/publication/2026-03-pwa-permissions) and how browsers enforce them."
 - date: 2025-08-28
-  text: "New preprint: [PromptSleuth](/publication/2025-08-promptsleuth) detects prompt injection by the intent of the injected task."
+  text: "New preprint: [PromptSleuth](/publication/2025-08-promptsleuth) detects prompt injection by its intent."
 - date: 2025-04-28
   text: "Our paper on [homoglyph attacks through ENS name normalization](/publication/2025-05-ens-normalization) appeared at WWW 2025."
