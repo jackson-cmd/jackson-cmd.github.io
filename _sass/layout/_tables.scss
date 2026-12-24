@@ -20,6 +20,11 @@ thead {
   border-bottom: 1px solid var(--global-border-color);
 }
 
+/* the border color is light gray in dark mode, too light behind white header text */
+html[data-theme="dark"] thead {
+  background-color: #333333;
+}
+
 th {
   padding: 0.5em;
   font-weight: bold;

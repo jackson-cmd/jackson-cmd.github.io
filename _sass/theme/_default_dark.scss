@@ -41,11 +41,12 @@ html[data-theme="dark"] {
     --global-footer-bg-color            : #{$background};
     --global-border-color               : #{$light-gray};
     --global-dark-border-color          : #{$background-light};
-    --global-code-background-color      : #fafafa;
-    --global-code-text-color            : #{$darker-gray};
+    /* light text on a dark box: code sits on the dark page, so both must work on $background */
+    --global-code-background-color      : #333333;
+    --global-code-text-color            : #f3f3f3;
     --global-fig-caption-color          : #{$light-gray};
-    --global-link-color                 : #{$link};
-    --global-link-color-hover           : #{$link-dark};
+    --global-link-color                 : #{$link-light};
+    --global-link-color-hover           : #{mix(#fff, $link, 55%)};
     --global-link-color-visited         : #{$link-light};
     --global-masthead-link-color        : #{$text};
     --global-masthead-link-color-hover  : #{$primary-color};

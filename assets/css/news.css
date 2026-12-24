@@ -39,11 +39,12 @@ html[data-theme="dark"] .news-item:first-child::before { background: #c46a6a; bo
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   white-space: nowrap;
-  color: var(--global-text-color-light, inherit);
+  opacity: 0.75;      /* the theme's "light" text color is too pale on white */
 }
 .news-text a { text-decoration-thickness: 1px; }
 .news-text a::after { content: ""; position: absolute; inset: 0; }   /* the whole row opens the paper or tool */
-.news-item:hover { background: var(--global-code-background-color, rgba(128, 128, 128, 0.1)); }
+.news-item:hover { background: rgba(127, 127, 127, 0.14); }
+html[data-theme="dark"] .news-item:hover { background: rgba(0, 0, 0, 0.25); }
 @media (max-width: 600px) {
   .news-item { grid-template-columns: 1fr; gap: 0.1em; }
 }
