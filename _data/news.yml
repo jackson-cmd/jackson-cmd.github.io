@@ -1,5 +1,11 @@
 # Items for the News box on the About page (newest first). `text` is Markdown.
 # The box is switched off in _pages/about.md (Liquid comment) until there is news worth showing.
+- date: 2026-12-21
+  text: "New preprint: [M(IS)USE](/publication/2026-12-misuse), led by Wanda Guo, measures what proactive AI assistants read and do beyond the task they were given."
+- date: 2026-12-19
+  text: "New preprint: [PhantomMail](/publication/2026-12-phantommail) misleads LLM email assistants with text the user cannot see and with impostor replies."
+- date: 2026-12-16
+  text: "New preprint: [Pre-Q-Day Watch](/publication/2026-12-pre-q-day-watch) tracks the post-quantum transition of 15,103 websites every day."
 - date: 2026-11-28
   text: "Released [ROGUE-AI Bench](https://jackson-cmd.github.io/rogue-ai-bench/), an open benchmark built from replications of real rogue AI agent incidents."
 - date: 2026-11-19
