@@ -2,13 +2,17 @@
 permalink: /service/
 title: "Service"
 author_profile: false
-last_modified_at: 2026-12-01
+last_modified_at: 2026-12-26
 ---
 
 Awards &amp; Grants
 ======
 * **Department of Computer Science and Engineering Travel Grant, Texas A&amp;M University** ($1,000, DSN 2026) &mdash; 2026
 * **OpenAI Researcher Access Program Grant** &mdash; 2025
+
+Invited Talks
+======
+* **FinHorizons Seminar, FinHorizons Foundation** (online) &mdash; "Fake News, Real Crashes: How LLM Trading Agents Can Be Manipulated," 2026
 
 Certifications
 ======
@@ -24,23 +28,14 @@ Program Committee
 
 **Workshops**
 
-* **LLM Agents Under Threat@AAAI** &mdash; 2027
-* **SAFE@AAAI** &mdash; 2027
-* **FinFM@AAAI** &mdash; 2027
-* **Agentic Labs@AAAI** &mdash; 2027
-* **TEA-OS@AAAI** &mdash; 2027
-* **Social Sim@AAAI** &mdash; 2027
-* **AgenticSE@AAAI** &mdash; 2027
-* **DiMiGenAIS@AAAI** &mdash; 2027
-* **Loyal Agents@AAAI** &mdash; 2027
-* **SPF-LLM@AAAI** &mdash; 2027
-* **Making Sense@AAAI** &mdash; 2027
-* **BRAID@AAAI Bridge Program** &mdash; 2027
-* **HCRS@WWW** &mdash; 2027
-* **SynWeb@WWW** &mdash; 2027
-* **SRW@NAACL** &mdash; 2027
-* **Management of Agentic Systems@WSDM** &mdash; 2027
-* **Data4VFM@WACV** &mdash; 2027
+* **AAAI 2027:** LLM Agents Under Threat, SAFE, FinFM, Agentic Labs, TEA-OS, Social Sim, AgenticSE, DiMiGenAIS, Loyal Agents, SPF-LLM, Making Sense; Bridge Program: BRAID, Bench2Evidence
+* **WWW 2027:** HCRS, SynWeb, GreenWeb
+* **WSDM 2027:** Management of Agentic Systems, Context4Agents
+* **IEEE S&amp;P 2027:** CyberBio
+* **ICLR 2027:** CAO
+* **COLING 2027:** TrustNLP
+* **NAACL 2027:** SRW
+* **WACV 2027:** Data4VFM
 
 Artifact Evaluation Committee
 ======
@@ -57,6 +52,10 @@ External Reviewer and Sub-reviewer
 * **Network and Distributed System Security Symposium (NDSS)** &mdash; external reviewer 2025, sub-reviewer 2026
 * **ACM Conference on Computer and Communications Security (CCS)** &mdash; sub-reviewer 2025
 * **USENIX Security Symposium** &mdash; sub-reviewer 2024
+
+Hackathon Judge and Mentor
+======
+* **Rogue AI: Early Warning &amp; Attribution Hackathon, Apart Research** &mdash; 2026
 
 Mentoring
 ======
